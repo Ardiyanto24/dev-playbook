@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Command } from "commander";
+import { runForm } from "./commands/form.js";
 import { runInit } from "./commands/init.js";
 import { runList } from "./commands/list.js";
 import { runReconfigure } from "./commands/reconfigure.js";
@@ -29,23 +30,51 @@ export function createProgram(io: CommandIO = defaultIO): Command {
   program
     .command("init")
     .description("Initialize guides, .guides.json, and AGENTS.md in the current project")
+    .option("-c, --config <path>", "Initialize from PLAYBOOK_FORM.md or playbook.form.yaml")
     .option("-p, --preset <id>", "Use a predefined preset")
     .option("-d, --domains <csv>", "Comma-separated active domains (frontend,backend,database,git,ops)")
     .option("-m, --modules <csv>", "Comma-separated module IDs to select")
-    .option("-o, --out <dir>", "Output directory for generated guides", "docs/guide")
-    .option("--prd <path>", "Path to project PRD/Spec for AGENTS.md", "docs/PRD.md")
+    .option("-o, --out <dir>", "Output directory for generated guides (default: docs/guide)")
+    .option("--prd <path>", "Path to project PRD/Spec for AGENTS.md (default: docs/PRD.md)")
     .option("-y, --yes", "Run non-interactively without prompts")
+    .option("--dry-run", "Validate and preview output without writing files")
     .option("--force-agents", "Overwrite existing AGENTS.md")
     .option("--catalog <dir>", "Override catalog root directory")
     .action(async (opts) => {
       const code = await runInit({
+        config: opts.config,
         preset: opts.preset,
         domains: opts.domains,
         modules: opts.modules,
         out: opts.out,
         prd: opts.prd,
         yes: opts.yes,
+        dryRun: opts.dryRun,
         forceAgents: opts.forceAgents,
+        catalogDir: opts.catalog,
+        io,
+      });
+      process.exitCode = code;
+    });
+
+  program
+    .command("form")
+    .description("Generate a fillable PLAYBOOK_FORM.md, playbook.form.yaml, or standalone HTML form")
+    .option("-f, --format <format>", "Form format: md, yaml, or web", "md")
+    .option("-p, --preset <id>", "Pre-fill form checkboxes from a preset")
+    .option("-o, --out <path>", "Output file path")
+    .option("--guide-out <dir>", "Default guide output folder written into the form", "docs/guide")
+    .option("--prd <path>", "Default PRD/Spec path written into the form", "docs/PRD.md")
+    .option("--force", "Overwrite existing form file")
+    .option("--catalog <dir>", "Override catalog root directory")
+    .action((opts) => {
+      const code = runForm({
+        format: opts.format,
+        preset: opts.preset,
+        out: opts.out,
+        guideOut: opts.guideOut,
+        prd: opts.prd,
+        force: opts.force,
         catalogDir: opts.catalog,
         io,
       });

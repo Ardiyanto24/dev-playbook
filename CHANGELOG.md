@@ -2,6 +2,19 @@
 
 Semua perubahan penting pada repositori `dev-playbook` dicatat di dokumen ini mengikuti format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-09
+
+### Added
+- **Formulir Pemilihan & Diskusi Awal (Auto-Generated dari Katalog):**
+  - `PLAYBOOK_FORM.md` (formulir Markdown checklist `- [ ]` / `- [x]` lengkap dengan deskripsi opsi, syarat kompatibilitas, tabel preset, dan ruang catatan diskusi tim).
+  - `playbook.form.yaml` (formulir YAML berkomentar penuh untuk developer dan otomasi).
+  - `docs/index.html` (Web Form interaktif 1 file mandiri siap offline maupun GitHub Pages, dengan filter kompatibilitas real-time, mode terang/gelap, panel ringkasan file, unduh MD/YAML, dan salin perintah CLI).
+- **Perintah & Flag CLI Baru:**
+  - `dev-playbook form [--format md|yaml|web] [--preset <id>] [--out <path>] [--force]`.
+  - `dev-playbook init --config <PLAYBOOK_FORM.md | playbook.form.yaml>` untuk mengompilasi langsung dari hasil formulir diskusi.
+  - `dev-playbook init --dry-run` untuk memvalidasi kompatibilitas dan melihat pratinjau daftar file/modul tanpa menulis file ke disk.
+- **CI Drift Check:** `pnpm generate-forms` otomatis dijalankan di GitHub Actions CI untuk memastikan `PLAYBOOK_FORM.md`, `playbook.form.yaml`, dan `docs/index.html` selalu sinkron dengan katalog modul.
+
 ## [1.0.0] - 2026-12-09
 
 ### Added

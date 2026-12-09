@@ -1,33 +1,15 @@
 import * as clack from "@clack/prompts";
 import type { Catalog } from "../core/catalog.js";
+import {
+  DOMAIN_META,
+  DOMAIN_SECTION_ORDER,
+  isMultiSelectGroup,
+  sortGroupNames,
+} from "../core/groups.js";
 import { filterCompatibleOptions } from "../core/resolver.js";
-import { DOMAINS, type Domain, type ModuleDomain } from "../core/schema.js";
+import { DOMAINS, type Domain } from "../core/schema.js";
 
-const WIZARD_DOMAIN_ORDER: readonly ModuleDomain[] = [
-  "backend",
-  "frontend",
-  "database",
-  "bridge",
-  "git",
-  "ops",
-];
-
-const MULTI_SELECT_GROUPS = new Set([
-  "frontend/styling",
-  "frontend/state",
-  "frontend/addons",
-  "database/addons",
-  "bridge/realtime",
-  "ops/secrets",
-]);
-
-const DOMAIN_LABELS: Readonly<Record<Domain, { label: string; hint: string }>> = {
-  frontend: { label: "Frontend", hint: "FRONTEND_GUIDE.md" },
-  backend: { label: "Backend", hint: "BACKEND_GUIDE.md" },
-  database: { label: "Database", hint: "DATABASE_GUIDE.md" },
-  git: { label: "Git & CI/CD", hint: "GIT_GUIDE.md" },
-  ops: { label: "Infra & Ops", hint: "OPS_GUIDE.md" },
-};
+const WIZARD_DOMAIN_ORDER = DOMAIN_SECTION_ORDER;
 
 export interface SelectOption<T extends string> {
   value: T;
@@ -186,8 +168,8 @@ export async function runWizard(
     message: "Pilih domain panduan yang aktif untuk proyek ini:",
     options: DOMAINS.map((domain) => ({
       value: domain,
-      label: DOMAIN_LABELS[domain].label,
-      hint: DOMAIN_LABELS[domain].hint,
+      label: DOMAIN_META[domain].label,
+      hint: DOMAIN_META[domain].hint,
     })),
     initialValues: initialDomains,
     required: true,
@@ -217,7 +199,10 @@ export async function runWizard(
       continue;
     }
 
-    const groups = catalog.getGroupsForDomain(domain).filter((g) => g !== "_core");
+    const groups = sortGroupNames(
+      domain,
+      catalog.getGroupsForDomain(domain).filter((g) => g !== "_core"),
+    );
 
     for (const group of groups) {
       const groupModules = domainModules.filter((m) => m.frontmatter.group === group);
@@ -232,8 +217,7 @@ export async function runWizard(
         continue;
       }
 
-      const groupKey = `${domain}/${group}`;
-      const isMulti = MULTI_SELECT_GROUPS.has(groupKey);
+      const isMulti = isMultiSelectGroup(domain, group);
       const promptOptions: SelectOption<string>[] = compatible.map((mod) => ({
         value: mod.frontmatter.id,
         label: mod.frontmatter.title,

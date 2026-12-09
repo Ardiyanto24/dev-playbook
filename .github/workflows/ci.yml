@@ -36,5 +36,8 @@ jobs:
       - name: Build CLI bundle
         run: pnpm build
 
-      - name: Verify committed cli/dist is up to date
-        run: git diff --exit-code cli/dist
+      - name: Regenerate forms and interactive web form
+        run: pnpm generate-forms
+
+      - name: Verify committed cli/dist and generated forms are up to date
+        run: git diff --exit-code cli/dist PLAYBOOK_FORM.md playbook.form.yaml docs/index.html

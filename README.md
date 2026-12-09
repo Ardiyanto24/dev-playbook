@@ -13,6 +13,27 @@
 
 ---
 
+## Formulir Diskusi & Pemilih Kombinasi Awal (Disarankan untuk Proyek Baru)
+
+Sebelum mengompilasi panduan, Anda atau tim (termasuk AI coding agent) bisa **mengunduh atau membuka formulir awal** yang memuat seluruh 114 opsi beserta syarat kompatibilitasnya sebagai bahan diskusi arsitektur:
+
+- **Web Form Interaktif (Visual & Real-Time Filter):** Buka [Web Form `dev-playbook`](https://ardiyanto24.github.io/dev-playbook/) (atau unduh file mandiri [docs/index.html](./docs/index.html) untuk dibuka offline), pilih kombinasi stack, lalu unduh `PLAYBOOK_FORM.md` / `playbook.form.yaml` atau salin perintah CLI-nya.
+- **Formulir Markdown Diskusi:** Unduh langsung [PLAYBOOK_FORM.md](./PLAYBOOK_FORM.md) atau buat di proyek lewat CLI, centang opsi `- [x]`, lalu pratinjau dan kompilasi:
+  ```bash
+  # 1. Buat formulir diskusi (opsional: pre-fill dari preset)
+  pnpm dlx github:Ardiyanto24/dev-playbook form
+  pnpm dlx github:Ardiyanto24/dev-playbook form --preset go-nextjs-pg-monolith
+
+  # 2. Pratinjau kombinasi & daftar file tanpa menulis file apa pun
+  pnpm dlx github:Ardiyanto24/dev-playbook init --config PLAYBOOK_FORM.md --dry-run
+
+  # 3. Kompilasi panduan sesuai formulir yang disepakati
+  pnpm dlx github:Ardiyanto24/dev-playbook init --config PLAYBOOK_FORM.md
+  ```
+- **Formulir YAML:** Tersedia juga [playbook.form.yaml](./playbook.form.yaml) (atau `dev-playbook form --format yaml`) dan didukung langsung oleh `--config playbook.form.yaml`.
+
+---
+
 ## Penggunaan Cepat (`pnpm dlx`)
 
 Prasyarat: **Node.js >= 20** dan **`pnpm`**.
@@ -49,7 +70,8 @@ pnpm dlx github:Ardiyanto24/dev-playbook list --domain bridge --json
 
 | Perintah | Deskripsi | Flag Utama |
 |---|---|---|
-| `init` | Membuat `*_GUIDE.md`, `.guides.json`, dan `AGENTS.md` (hanya jika belum ada) | `--preset <id>`, `--domains <csv>`, `--modules <csv>`, `--out <dir>`, `--prd <path>`, `--yes`, `--force-agents` |
+| `form` | Membuat formulir awal `PLAYBOOK_FORM.md`, `playbook.form.yaml`, atau HTML mandiri untuk bahan diskusi kombinasi aturan | `--format <md\|yaml\|web>`, `--preset <id>`, `--out <path>`, `--guide-out <dir>`, `--prd <path>`, `--force` |
+| `init` | Membuat `*_GUIDE.md`, `.guides.json`, dan `AGENTS.md` (hanya jika belum ada) | `--config <file>`, `--dry-run`, `--preset <id>`, `--domains <csv>`, `--modules <csv>`, `--out <dir>`, `--prd <path>`, `--yes`, `--force-agents` |
 | `update` | Mengompilasi ulang seluruh panduan aktif dari `.guides.json` menggunakan katalog terbaru (**tidak menyentuh `AGENTS.md`**) | `--catalog <dir>` |
 | `reconfigure` | Memuat pilihan dari `.guides.json`, mengubah domain/modul, lalu mengompilasi ulang panduan (**tidak menyentuh `AGENTS.md`**) | `--add <csv>`, `--remove <csv>`, `--domains <csv>`, `--out <dir>`, `--yes` |
 | `list` | Menampilkan daftar preset dan modul per domain/grup | `--domain <domain\|bridge>`, `--json` |
@@ -159,6 +181,7 @@ pnpm typecheck
 pnpm validate
 pnpm test
 pnpm build
+pnpm generate-forms
 ```
 
 ---

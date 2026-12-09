@@ -1,6 +1,6 @@
 {
   "name": "dev-playbook",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Modular multi-stack engineering playbook & CLI composer for AI coding agents. | Katalog panduan teknis modular lintas-stack & CLI composer untuk AI coding agent.",
   "repository": {
     "type": "git",
@@ -19,12 +19,16 @@
     "modules",
     "presets",
     "templates",
+    "docs",
+    "PLAYBOOK_FORM.md",
+    "playbook.form.yaml",
     "README.md",
     "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsup",
     "dev": "tsx cli/src/index.ts",
+    "generate-forms": "tsx cli/src/scripts/generate-forms.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "validate": "tsx cli/src/index.ts validate"

@@ -1,0 +1,190 @@
+# dev-playbook-form:yaml | catalog v1.1.0
+# Dihasilkan otomatis dari katalog dev-playbook (114 modul, 4 preset).
+# Cara pakai:
+#   1. Hapus tanda komentar (#) pada modul yang ingin dipakai (atau isi field preset).
+#   2. Preview: pnpm dlx github:Ardiyanto24/dev-playbook init --config playbook.form.yaml --dry-run
+#   3. Compile: pnpm dlx github:Ardiyanto24/dev-playbook init --config playbook.form.yaml
+
+out_dir: docs/guide
+prd_path: docs/PRD.md
+
+# Opsional: isi salah satu preset di bawah jika tidak memilih modules manual:
+#   - go-nextjs-pg-monolith: Stack produksi ketat dengan Go Echo, Modular Monolith, Next.js BFF, OpenAPI Contract-First, DB Session Cookie, Postgres Multi-Role/Multi-Schema, sqlc, goose, River, dan Caddy
+#   - go-vite-sqlite-lite: Stack ringan untuk MVP/solo dengan Go Chi, Monolith Klasik, React+Vite Direct API, JWT Bearer, SQLite WAL, raw SQL, goose, dan Caddy di 1 VPS
+#   - nestjs-nextjs-pg: Stack fullstack TypeScript dengan NestJS Modular Monolith, Prisma, Next.js di balik Reverse Proxy Nginx (/api/*), JWT Cookie, camelCase, Redis/Valkey, dan Sentry
+#   - nextjs-supabase-mvp: Stack MVP cepat 4 domain tanpa custom backend terpisah, memakai Next.js App Router, Supabase Direct SDK + RLS, Managed Auth, dan Vercel
+preset: null
+
+domains:
+  - frontend # FRONTEND_GUIDE.md
+  - backend # BACKEND_GUIDE.md
+  - database # DATABASE_GUIDE.md
+  - git # GIT_GUIDE.md
+  - ops # OPS_GUIDE.md
+
+modules:
+
+  # === Backend ===
+  # Bahasa & Framework Backend (pilih 1)
+  # - backend/framework/go-echo # Go + Echo
+  # - backend/framework/go-chi # Go + Chi
+  # - backend/framework/node-nestjs # Node.js + NestJS (TypeScript)
+  # - backend/framework/go-nethttp # Go net/http (Standard Library 1.22+)
+  # - backend/framework/go-gin # Go + Gin
+  # Topologi Layanan (pilih 1)
+  # - backend/topology/monolith-layered # Monolith Klasik (By-Layer)
+  # - backend/topology/modular-monolith # Modular Monolith
+  # - backend/topology/microservices # Microservices
+  # Pola Kode Internal (pilih 1)
+  # - backend/pattern/three-layer # Controller/Handler - Service - Repository (3-Layer)
+  # - backend/pattern/clean-architecture # Clean Architecture (Domain / Usecase / Adapter)
+  # Level Testing Backend (pilih 1)
+  # - backend/testing/light # Testing Backend Ringan (MVP)
+  # - backend/testing/standard # Testing Backend Standar
+  # - backend/testing/strict # Testing Backend Ketat (Production Critical)
+  # Monitoring Eksternal (pilih 1)
+  # - backend/monitoring/none # Monitoring Lokal (Structured Logs Only)
+  # - backend/monitoring/sentry # Sentry (Error Tracking)
+  # - backend/monitoring/metrics-stack # Metrics Stack (Prometheus + Sentry, opsional OpenTelemetry)
+  # Core (pilih 1)
+  # - backend/_core # Backend Core
+
+  # === Frontend ===
+  # Framework Frontend (pilih 1)
+  # - frontend/framework/nextjs # Next.js (App Router)
+  # - frontend/framework/react-vite # React + Vite (SPA)
+  # - frontend/framework/native-web # Native HTML / CSS / JS (Vanilla Modular)
+  # Topologi Aplikasi Frontend (pilih 1)
+  # - frontend/topology/single-app # Single App
+  # - frontend/topology/multi-app-monorepo # Multi-App Monorepo (pnpm Workspace)
+  # - frontend/topology/mfe-isolated # Micro-Frontend Terisolasi Penuh (Zero Internal Shared Package)
+  # - frontend/topology/mfe-shared # Micro-Frontend dengan Shared Package Terbatas
+  # Styling & CSS (multi-select)
+  # - frontend/styling/css-modules # CSS Modules
+  # - frontend/styling/tailwind # Tailwind CSS (+ Primitif Radix / shadcn)
+  # State, Form & Data Fetching (multi-select)
+  # - frontend/state/rsc-server-fetch # RSC Server Fetch (Next.js) [syarat: frontend/framework/nextjs]
+  # - frontend/state/tanstack-query # TanStack Query (Server State Klien) [syarat: fe:react]
+  # - frontend/state/rhf-zod # React Hook Form + Zod [syarat: fe:react]
+  # - frontend/state/global-store # Client State Global (Zustand / Redux Toolkit) [syarat: fe:react]
+  # Level Testing Frontend (pilih 1)
+  # - frontend/testing/light # Testing Frontend Ringan (MVP)
+  # - frontend/testing/standard # Testing Frontend Standar (Vitest + Testing Library)
+  # - frontend/testing/strict # Testing Frontend Ketat (Vitest + Testing Library + Playwright E2E)
+  # Target Deploy Frontend (pilih 1)
+  # - frontend/deploy/docker # Deploy Frontend via Docker
+  # - frontend/deploy/vercel # Deploy Frontend via Vercel
+  # - frontend/deploy/vps-direct # Deploy Frontend Langsung di VPS (Nginx / Node / PM2)
+  # - frontend/deploy/cloudflare # Deploy Frontend via Cloudflare Pages / Workers
+  # Add-ons & Bahasa Frontend (multi-select)
+  # - frontend/addons/single-locale # Single Locale (1 Bahasa Tanpa Framework i18n)
+  # - frontend/addons/rich-content # Rich-Content Renderer Aman (Markdown + KaTeX)
+  # - frontend/addons/offline-indexeddb # Offline Resilience (Antrean IndexedDB)
+  # - frontend/addons/i18n # Multi-Bahasa (i18n)
+  # Core (pilih 1)
+  # - frontend/_core # Frontend Core
+
+  # === Database ===
+  # Engine Database (pilih 1)
+  # - database/engine/postgres-vps # PostgreSQL Self-Hosted (VPS)
+  # - database/engine/sqlite-local # SQLite Lokal (WAL Mode)
+  # - database/engine/supabase # Supabase (Managed PostgreSQL)
+  # Lapisan Akses Data (pilih 1)
+  # - database/access/go-sqlc # Go sqlc + pgx [syarat: lang:go]
+  # - database/access/go-raw # Go Raw SQL (pgx / database/sql) [syarat: lang:go]
+  # - database/access/node-prisma # Node.js Prisma ORM [syarat: lang:node]
+  # - database/access/go-gorm # Go GORM [syarat: lang:go]
+  # - database/access/go-ent # Go Ent (Entity Framework) [syarat: lang:go]
+  # - database/access/go-query-builder # Go Query Builder (Squirrel / Jet) [syarat: lang:go]
+  # - database/access/node-drizzle # Node.js Drizzle ORM [syarat: lang:node]
+  # - database/access/node-typeorm # Node.js TypeORM [syarat: lang:node]
+  # - database/access/node-kysely # Node.js Kysely (Type-Safe SQL Query Builder) [syarat: lang:node]
+  # Model Koneksi & Isolasi Hak Akses (pilih 1)
+  # - database/isolation/single-role # Single Role (1 Connection Pool)
+  # - database/isolation/multi-role # Multi-Role Isolation (db_owner + svc_*) [syarat: db:postgres-like]
+  # - database/isolation/rls # Row Level Security (RLS) [syarat: db:postgres-like]
+  # Tata Letak Skema (pilih 1)
+  # - database/schema/single-schema # Single Schema (public / default)
+  # - database/schema/multi-schema # Multi-Schema Modular (Per Domain) [syarat: db:postgres-like]
+  # Model Tenancy (pilih 1)
+  # - database/tenancy/single-tenant # Single-Tenant
+  # - database/tenancy/multi-tenant # Multi-Tenant (Shared DB + tenant_id)
+  # Tool Migrasi Skema (pilih 1)
+  # - database/migration/goose # Migrasi SQL-First (goose)
+  # - database/migration/prisma-migrate # Migrasi ORM-Driven (Prisma Migrate) [syarat: database/access/node-prisma]
+  # - database/migration/golang-migrate # Migrasi SQL-First (golang-migrate)
+  # - database/migration/dbmate # Migrasi SQL-First (dbmate)
+  # - database/migration/typeorm-migration # Migrasi ORM-Driven (TypeORM Migration) [syarat: database/access/node-typeorm]
+  # Pola Penghapusan Data (pilih 1)
+  # - database/deletion/soft-delete # Soft Delete (deleted_at + Partial Unique Index)
+  # - database/deletion/hard-delete # Hard Delete + Anonimisasi Akun
+  # Pengelolaan Kolom updated_at (pilih 1)
+  # - database/timestamp/db-trigger # Strategi updated_at via Trigger Database [syarat: db:postgres-like]
+  # - database/timestamp/app-managed # Strategi updated_at Dikelola ORM / Aplikasi
+  # Caching & Background Jobs (pilih 1)
+  # - database/cache-jobs/none # Tanpa Cache / Broker Eksternal
+  # - database/cache-jobs/db-queue-river # DB-Backed Queue (River di PostgreSQL) [syarat: db:postgres-like, lang:go]
+  # - database/cache-jobs/redis-valkey # Redis / Valkey (Caching, Rate Limit & Queue)
+  # Level Disiplin Performa & Uji DB (pilih 1)
+  # - database/discipline/light # Disiplin Performa & Uji DB Ringan
+  # - database/discipline/strict # Disiplin Performa & Uji DB Ketat
+  # Add-ons Database (multi-select)
+  # - database/addons/connection-pooler # Connection Pooler (PgBouncer / Supavisor) [syarat: db:postgres-like]
+  # - database/addons/read-write-split # Read/Write Split (Primary + Read Replica) [syarat: db:postgres-like]
+  # - database/addons/audit-log-ledger # Append-Only Audit Log & Ledger
+  # - database/addons/column-encryption # Enkripsi Kolom Sensitif (AES-256-GCM + Key Rotation)
+  # Core (pilih 1)
+  # - database/_core # Database Core
+
+  # === Komunikasi Lintas-Domain (Bridges) ===
+  # Jalur Akses Jaringan (FE <-> BE) (pilih 1)
+  # - bridges/access/direct-api # Direct API (+ CORS)
+  # - bridges/access/bff # BFF (Backend-for-Frontend) [syarat: fe:bff-capable]
+  # - bridges/access/reverse-proxy # Reverse Proxy Same-Origin (/api/*)
+  # - bridges/access/baas-direct # BaaS Direct SDK (Supabase) [syarat: db:supabase, database/isolation/rls]
+  # Gaya & Protokol API (pilih 1)
+  # - bridges/protocol/rest-code-first # REST JSON (Code-First)
+  # - bridges/protocol/rest-contract-first # REST JSON (Contract-First OpenAPI)
+  # - bridges/protocol/graphql # GraphQL (Schema + DataLoader + Codegen)
+  # - bridges/protocol/trpc # tRPC (End-to-End TypeScript RPC) [syarat: lang:node]
+  # - bridges/protocol/grpc-connect # gRPC / ConnectRPC (Protobuf + Buf)
+  # Pelengkap Realtime (multi-select)
+  # - bridges/realtime/none # Tanpa Realtime (Request-Response Standar)
+  # - bridges/realtime/polling # Polling Terkendali
+  # - bridges/realtime/sse # SSE (Server-Sent Events)
+  # - bridges/realtime/websocket # WebSocket (Bidirectional Realtime)
+  # Transport Autentikasi & Sesi (pilih 1)
+  # - bridges/auth/db-session-cookie # DB Session + HttpOnly Cookie
+  # - bridges/auth/jwt-cookie # JWT (Access + Refresh) via HttpOnly Cookie
+  # - bridges/auth/jwt-bearer # JWT via Header Authorization Bearer
+  # - bridges/auth/managed-oauth-oidc # Managed Auth / OAuth / OIDC
+  # Konvensi Key JSON (pilih 1)
+  # - bridges/conventions/json-snake-case # Konvensi Key JSON snake_case
+  # - bridges/conventions/json-camel-case # Konvensi Key JSON camelCase
+  # Core (pilih 1)
+  # - bridges/conventions/_core # Bridge Conventions Core
+
+  # === Git & CI/CD ===
+  # Strategi Branching (pilih 1)
+  # - git/branching/main-staging # Branching main + staging
+  # - git/branching/trunk-main # Trunk-Based Development (main + feature branch pendek)
+  # Skala Tim & Alur PR (pilih 1)
+  # - git/team/solo # Tim Solo / Kecil (PR & Self-Review Ringan)
+  # - git/team/multi-role # Tim Multi-Role (CODEOWNERS & Review Lintas Domain)
+  # Strategi Tag Versioning (pilih 1)
+  # - git/versioning/unified # Unified Versioning (Satu Tag SemVer Monorepo)
+  # - git/versioning/scoped # Scoped Versioning (Tag Independen per Unit)
+  # Core (pilih 1)
+  # - git/_core # Git & CI/CD Core
+
+  # === Infra & Ops ===
+  # Reverse Proxy VPS (pilih 1)
+  # - ops/proxy/caddy # Reverse Proxy Caddy
+  # - ops/proxy/nginx # Reverse Proxy Nginx
+  # - ops/proxy/none # Tanpa Reverse Proxy VPS (Platform Edge Managed)
+  # Manajemen Secret (multi-select)
+  # - ops/secrets/env-vps # Secret Management Level 1 (Env VPS + GitHub Secrets)
+  # - ops/secrets/platform-managed # Secret Management Level 2 (Platform-Managed Env)
+  # - ops/secrets/secret-manager # Secret Management Level 3 (Infisical / Doppler / Vault)
+  # Core (pilih 1)
+  # - ops/_core # Infra & Ops Core

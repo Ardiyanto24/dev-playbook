@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dev-playbook | Formulir Pemilihan Standar Proyek</title>
+  <meta name="description" content="Formulir interaktif dan bahan diskusi arsitektur untuk memilih kombinasi aturan dev-playbook lintas Frontend, Backend, Database, Git, dan Ops.">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #FAF8F4;
+      --surface: #FFFFFF;
+      --tint: #F2EFE9;
+      --ink: #171614;
+      --muted: #57534E;
+      --border: #847D73;
+      --rule: #DFD9CE;
+      --accent: #A63A17;
+      --accent-hover: #8C3012;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #FBF0EC;
+      --ok-bg: #EDF7F0;
+      --ok-ink: #166534;
+      --err-bg: #FDF2F0;
+      --err-ink: #991B1B;
+      --warn-bg: #FEF7E6;
+      --warn-ink: #854D0E;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --shadow-lift: 0 8px 24px rgba(23, 22, 20, 0.08);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #141413;
+      --surface: #1E1D1B;
+      --tint: #272522;
+      --ink: #F4F1EA;
+      --muted: #B5AFA6;
+      --border: #787269;
+      --rule: #35322D;
+      --accent: #F07D54;
+      --accent-hover: #F59673;
+      --accent-ink: #141413;
+      --accent-soft: #2D1D17;
+      --ok-bg: #14261B;
+      --ok-ink: #6EE7A0;
+      --err-bg: #2B1615;
+      --err-ink: #FCA5A5;
+      --warn-bg: #2A2111;
+      --warn-ink: #FCD34D;
+      --shadow-lift: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Base interactive affordances (R-39) */
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    label:has(input:not(:disabled)),
+    input[type="checkbox"]:not(:disabled),
+    input[type="radio"]:not(:disabled) {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    input:disabled,
+    select:disabled,
+    label:has(input:disabled) {
+      cursor: not-allowed;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 12px 16px;
+      font-weight: 600;
+      z-index: 100;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Masthead */
+    .masthead {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-meta {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.925rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover {
+      border-color: var(--rule);
+      background: var(--tint);
+    }
+
+    .btn-ghost,
+    .btn-secondary,
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.925rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--tint);
+      border-color: var(--ink);
+    }
+
+    .btn-ghost:active:not(:disabled) {
+      background: var(--rule);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--tint);
+      border-color: var(--ink);
+    }
+
+    .btn-secondary:active:not(:disabled) {
+      background: var(--rule);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    .btn-primary:disabled,
+    .btn-secondary:disabled,
+    .btn-ghost:disabled {
+      opacity: 0.55;
+    }
+
+    /* Editorial Intro Band */
+    .intro-band {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .intro-lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 60ch;
+    }
+
+    .preset-strip-label {
+      margin: 0 0 10px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-height: 44px;
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      text-align: left;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .preset-btn:hover {
+      background: var(--tint);
+      border-color: var(--ink);
+    }
+
+    .preset-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .preset-btn-title {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .preset-btn-sub {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Project Settings Box */
+    .settings-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .settings-box-title {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .text-input,
+    .notes-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+
+    .notes-textarea {
+      font-family: var(--font-sans);
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .settings-actions {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .settings-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Domain Control Bar */
+    .domain-bar {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+      background: var(--tint);
+    }
+
+    .domain-bar-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .domain-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .domain-bar-title {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .domain-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .domain-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .domain-toggle:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .domain-toggle input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      margin: 0;
+    }
+
+    .domain-toggle-file {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .section-jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 10px;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .jump-link:hover {
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      padding: 28px 0 88px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(320px, 0.95fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Search & Filter Toolbar */
+    .filter-bar {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .search-field {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+    }
+
+    .compat-filter-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .compat-filter-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      margin: 0;
+    }
+
+    .filter-count {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+      width: 100%;
+    }
+
+    /* Domain Sections */
+    .spec-section {
+      margin-bottom: 36px;
+      padding-top: 8px;
+    }
+
+    .spec-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .spec-section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2vw, 1.55rem);
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .spec-index {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .spec-core-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .group-block {
+      margin-bottom: 24px;
+    }
+
+    .group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .group-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .group-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .group-mode {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .group-clear {
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .group-clear:hover {
+      background: var(--tint);
+      border-color: var(--rule);
+    }
+
+    .group-desc {
+      margin: 0 0 12px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .option-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      min-height: 44px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      transition: border-color 120ms ease, background-color 120ms ease;
+      min-width: 0;
+    }
+
+    .option-card:hover:not(.is-disabled) {
+      border-color: var(--border);
+      background: var(--tint);
+    }
+
+    .option-card.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .option-card.is-auto {
+      border-color: var(--ok-ink);
+      background: var(--ok-bg);
+    }
+
+    .option-card.is-disabled {
+      opacity: 0.62;
+      background: var(--tint);
+      border-style: dashed;
+    }
+
+    .option-card input {
+      flex: 0 0 auto;
+      width: 19px;
+      height: 19px;
+      margin: 2px 0 0;
+      accent-color: var(--accent);
+    }
+
+    .option-body {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .option-title {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .option-id {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .option-desc {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .option-note {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .option-note-req {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
+    .option-note-auto {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .option-note-err {
+      background: var(--err-bg);
+      color: var(--err-ink);
+    }
+
+    /* Team Notes Section */
+    .notes-section {
+      margin-top: 28px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+    }
+
+    .notes-section h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+    }
+
+    .notes-section p {
+      margin: 0 0 12px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* Empty State (R-27) */
+    .empty-state {
+      padding: 28px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+    }
+
+    .empty-state h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    /* Right Sticky Ledger Panel */
+    .ledger {
+      position: sticky;
+      top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-lift);
+    }
+
+    .ledger-title {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--ink);
+    }
+
+    .ledger-sub {
+      margin: 0 0 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .status-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      font-size: 0.875rem;
+    }
+
+    .status-ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid var(--ok-ink);
+    }
+
+    .status-err {
+      background: var(--err-bg);
+      color: var(--err-ink);
+      border: 1px solid var(--err-ink);
+    }
+
+    .status-warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid var(--warn-ink);
+    }
+
+    .status-box strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .status-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .status-list li {
+      margin-bottom: 4px;
+    }
+
+    .counts-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .count-cell {
+      padding: 10px;
+      background: var(--tint);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--rule);
+    }
+
+    .count-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .count-label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .ledger-block {
+      margin-bottom: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .ledger-block h3 {
+      margin: 0 0 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .file-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .file-list li {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .file-tag {
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+
+    .cli-preview {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 132px;
+    }
+
+    .export-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .export-stack button {
+      width: 100%;
+    }
+
+    .feedback-line {
+      min-height: 22px;
+      margin: 8px 0 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ok-ink);
+    }
+
+    details.selected-details summary {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 8px 0;
+    }
+
+    .selected-chip-list {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .selected-chip-list li {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    /* Mobile Bottom Summary Bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      padding: 20px 0 28px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner a {
+      color: var(--accent);
+      font-weight: 600;
+      text-underline-offset: 2px;
+    }
+
+    /* Tablet Breakpoint (2nd layout state) */
+    @media (max-width: 1079px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+        padding-bottom: 104px;
+      }
+
+      .ledger {
+        position: static;
+      }
+
+      .desktop-only-link {
+        display: none;
+      }
+
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.1);
+        z-index: 50;
+      }
+
+      .mobile-bar-text {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .site-footer {
+        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    /* Phone Breakpoint (3rd layout state) */
+    @media (max-width: 639px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .intro-band {
+        padding: 22px 0 20px;
+      }
+
+      .field-grid,
+      .option-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .counts-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .preset-btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#form-main">Lompat ke formulir pemilihan</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand">
+        <span class="brand-mark">dev-playbook</span>
+        <span class="brand-meta">Katalog v1.1.0 · 114 modul · 4 preset</span>
+      </div>
+      <div class="masthead-actions">
+        <a class="nav-link" href="https://github.com/Ardiyanto24/dev-playbook" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-link desktop-only-link" href="#summary-panel">Ringkasan &amp; Unduh</a>
+        <button id="theme-toggle" type="button" class="btn-ghost" aria-pressed="false">Mode Gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="intro-band" aria-labelledby="page-title">
+    <div class="container intro-grid">
+      <div>
+        <h1 id="page-title">Formulir Kombinasi Standar Proyek</h1>
+        <p class="intro-lead">
+          Pilih kombinasi arsitektur, stack, dan alur kerja untuk proyek baru. Gunakan hasil formulir ini sebagai bahan diskusi tim atau AI coding agent sebelum menjalankan kompilasi panduan.
+        </p>
+        <p class="preset-strip-label">Mulai cepat dari preset (lalu ubah seperlunya):</p>
+        <div id="preset-row" class="preset-row" role="group" aria-label="Pilihan preset cepat"></div>
+      </div>
+
+      <div class="settings-box">
+        <h2 class="settings-box-title">Pengaturan Proyek</h2>
+        <div class="field-grid">
+          <div class="field">
+            <label for="input-outdir">Folder output guide</label>
+            <input id="input-outdir" class="text-input" type="text" value="docs/guide" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="input-prdpath">Path PRD / Spec</label>
+            <input id="input-prdpath" class="text-input" type="text" value="docs/PRD.md" autocomplete="off">
+          </div>
+        </div>
+        <div class="settings-actions">
+          <p class="settings-note">Nilai ini masuk ke PLAYBOOK_FORM.md, YAML, dan AGENTS.md.</p>
+          <button id="btn-reset" type="button" class="btn-ghost">Kosongkan Pilihan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="domain-bar" aria-label="Domain panduan aktif">
+    <div class="container domain-bar-inner">
+      <div class="domain-bar-top">
+        <p class="domain-bar-title">Domain Aktif (tentukan file *_GUIDE.md yang akan dibuat):</p>
+        <div id="section-jumps" class="section-jumps"></div>
+      </div>
+      <div id="domain-toggles" class="domain-toggles"></div>
+    </div>
+  </nav>
+
+  <div class="container workspace">
+    <main id="form-main">
+      <div class="filter-bar">
+        <div class="field search-field">
+          <label for="module-search">Cari modul atau teknologi</label>
+          <input id="module-search" class="search-input" type="search" placeholder="Contoh: echo, prisma, supabase, bff, caddy, docker">
+        </div>
+        <label class="compat-filter-label" for="toggle-compatible-only">
+          <input id="toggle-compatible-only" type="checkbox">
+          <span>Sembunyikan opsi yang tidak kompatibel</span>
+        </label>
+        <p id="filter-count" class="filter-count" aria-live="polite"></p>
+      </div>
+
+      <div id="form-sections"></div>
+
+      <section class="notes-section" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Catatan Diskusi Tim (Opsional)</h2>
+        <p>Tuliskan alasan pemilihan stack atau pengecualian khusus. Catatan ini otomatis ikut masuk ke file PLAYBOOK_FORM.md yang Anda unduh.</p>
+        <div class="field">
+          <label for="team-notes">Ringkasan keputusan arsitektur</label>
+          <textarea id="team-notes" class="notes-textarea" placeholder="Contoh: Pilih SQLite lokal untuk fase MVP agar deploy 1 VPS sederhana, lalu migrasi ke Postgres di fase berikutnya."></textarea>
+        </div>
+      </section>
+    </main>
+
+    <aside id="summary-panel" class="ledger" aria-labelledby="ledger-heading">
+      <h2 id="ledger-heading" class="ledger-title">Ringkasan Kombinasi</h2>
+      <p id="ledger-preset-label" class="ledger-sub">Konfigurasi custom</p>
+
+      <div id="status-box" class="status-box status-ok" role="status" aria-live="polite"></div>
+
+      <div class="counts-row" aria-label="Statistik modul aktif">
+        <div class="count-cell">
+          <span id="count-selected" class="count-num">0</span>
+          <span class="count-label">Dipilih</span>
+        </div>
+        <div class="count-cell">
+          <span id="count-auto" class="count-num">0</span>
+          <span class="count-label">Otomatis</span>
+        </div>
+        <div class="count-cell">
+          <span id="count-total" class="count-num">0</span>
+          <span class="count-label">Total aktif</span>
+        </div>
+      </div>
+
+      <div class="ledger-block">
+        <h3>File yang Akan Dihasilkan</h3>
+        <ul id="output-files" class="file-list"></ul>
+      </div>
+
+      <div class="ledger-block">
+        <h3>Perintah CLI Langsung</h3>
+        <pre id="cli-preview" class="cli-preview"></pre>
+        <div class="export-stack">
+          <button id="btn-download-md" type="button" class="btn-primary">Unduh PLAYBOOK_FORM.md</button>
+          <button id="btn-download-yaml" type="button" class="btn-secondary">Unduh playbook.form.yaml</button>
+          <button id="btn-copy-cli" type="button" class="btn-ghost">Salin Perintah CLI</button>
+        </div>
+        <p id="export-feedback" class="feedback-line" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="ledger-block">
+        <details class="selected-details">
+          <summary id="details-summary">Lihat daftar modul aktif</summary>
+          <ul id="selected-module-list" class="selected-chip-list"></ul>
+        </details>
+      </div>
+    </aside>
+  </div>
+
+  <div class="mobile-bar" role="region" aria-label="Ringkasan cepat">
+    <span id="mobile-bar-text" class="mobile-bar-text">0 modul dipilih</span>
+    <a class="btn-primary" href="#summary-panel">Lihat &amp; Unduh</a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>dev-playbook v1.1.0 (114 modul tervalidasi)</span>
+      <span>
+        Jalankan lokal atau lewat CLI:
+        <a href="https://github.com/Ardiyanto24/dev-playbook#readme" target="_blank" rel="noopener noreferrer">Dokumentasi README</a>
+      </span>
+    </div>
+  </footer>
+
+  <script id="catalog-data" type="application/json">{"version":"1.1.0","repoUrl":"https://github.com/Ardiyanto24/dev-playbook","cliPrefix":"pnpm dlx github:Ardiyanto24/dev-playbook","domains":["frontend","backend","database","git","ops"],"domainGuideFiles":{"frontend":"FRONTEND_GUIDE.md","backend":"BACKEND_GUIDE.md","database":"DATABASE_GUIDE.md","git":"GIT_GUIDE.md","ops":"OPS_GUIDE.md"},"domainMeta":{"backend":{"id":"backend","label":"Backend","hint":"BACKEND_GUIDE.md","description":"Bahasa, framework HTTP, topologi layanan, pola kode, testing, dan monitoring.","guideFile":"BACKEND_GUIDE.md"},"frontend":{"id":"frontend","label":"Frontend","hint":"FRONTEND_GUIDE.md","description":"Framework UI, topologi aplikasi, styling, state management, testing, deploy, dan add-ons.","guideFile":"FRONTEND_GUIDE.md"},"database":{"id":"database","label":"Database","hint":"DATABASE_GUIDE.md","description":"Engine DB, lapisan akses data, isolasi hak akses, migrasi, cache/queue, dan add-ons.","guideFile":"DATABASE_GUIDE.md"},"bridge":{"id":"bridge","label":"Komunikasi Lintas-Domain (Bridges)","hint":"Sinkronisasi FE \u003c-\u003e BE \u003c-\u003e DB \u003c-\u003e Ops","description":"Aturan berpasangan antar-domain: jalur akses jaringan, protokol API, realtime, transport autentikasi, dan konvensi JSON.","guideFile":null},"git":{"id":"git","label":"Git \u0026 CI/CD","hint":"GIT_GUIDE.md","description":"Strategi branching, alur PR tim, dan strategi versioning tag rilis.","guideFile":"GIT_GUIDE.md"},"ops":{"id":"ops","label":"Infra \u0026 Ops","hint":"OPS_GUIDE.md","description":"Reverse proxy VPS dan manajemen secret lintas environment.","guideFile":"OPS_GUIDE.md"}},"capabilityLabels":{"lang:go":"Backend Go","lang:node":"Backend Node.js (NestJS)","db:postgres-like":"Database PostgreSQL atau Supabase","fe:react":"Frontend React (Next.js / Vite)","fe:bff-capable":"Frontend Next.js (mendukung BFF)"},"presets":[{"id":"go-nextjs-pg-monolith","title":"Go Echo + Next.js BFF + PostgreSQL VPS (Modular Monolith)","description":"Stack produksi ketat dengan Go Echo, Modular Monolith, Next.js BFF, OpenAPI Contract-First, DB Session Cookie, Postgres Multi-Role/Multi-Schema, sqlc, goose, River, dan Caddy","domains":["frontend","backend","database","git","ops"],"modules":["backend/framework/go-echo","backend/topology/modular-monolith","backend/pattern/three-layer","backend/testing/strict","backend/monitoring/metrics-stack","frontend/framework/nextjs","frontend/topology/single-app","frontend/styling/tailwind","frontend/styling/css-modules","frontend/state/rsc-server-fetch","frontend/state/tanstack-query","frontend/state/rhf-zod","frontend/testing/standard","frontend/deploy/docker","frontend/addons/single-locale","bridges/access/bff","bridges/protocol/rest-contract-first","bridges/auth/db-session-cookie","bridges/conventions/json-snake-case","database/engine/postgres-vps","database/access/go-sqlc","database/isolation/multi-role","database/schema/multi-schema","database/tenancy/single-tenant","database/deletion/hard-delete","database/migration/goose","database/timestamp/db-trigger","database/cache-jobs/db-queue-river","database/discipline/strict","git/branching/main-staging","git/team/multi-role","git/versioning/unified","ops/proxy/caddy","ops/secrets/env-vps"]},{"id":"go-vite-sqlite-lite","title":"Go Chi + React Vite + SQLite (MVP Ringan)","description":"Stack ringan untuk MVP/solo dengan Go Chi, Monolith Klasik, React+Vite Direct API, JWT Bearer, SQLite WAL, raw SQL, goose, dan Caddy di 1 VPS","domains":["frontend","backend","database","git","ops"],"modules":["backend/framework/go-chi","backend/topology/monolith-layered","backend/pattern/three-layer","backend/testing/light","backend/monitoring/none","frontend/framework/react-vite","frontend/topology/single-app","frontend/styling/tailwind","frontend/state/tanstack-query","frontend/state/rhf-zod","frontend/testing/light","frontend/deploy/docker","frontend/addons/single-locale","bridges/access/direct-api","bridges/protocol/rest-code-first","bridges/auth/jwt-bearer","bridges/conventions/json-snake-case","database/engine/sqlite-local","database/access/go-raw","database/isolation/single-role","database/schema/single-schema","database/tenancy/single-tenant","database/deletion/hard-delete","database/migration/goose","database/timestamp/app-managed","database/cache-jobs/none","database/discipline/light","git/branching/trunk-main","git/team/solo","git/versioning/unified","ops/proxy/caddy","ops/secrets/env-vps"]},{"id":"nestjs-nextjs-pg","title":"NestJS + Next.js Same-Origin Proxy + PostgreSQL + Prisma + Redis","description":"Stack fullstack TypeScript dengan NestJS Modular Monolith, Prisma, Next.js di balik Reverse Proxy Nginx (/api/*), JWT Cookie, camelCase, Redis/Valkey, dan Sentry","domains":["frontend","backend","database","git","ops"],"modules":["backend/framework/node-nestjs","backend/topology/modular-monolith","backend/pattern/three-layer","backend/testing/standard","backend/monitoring/sentry","frontend/framework/nextjs","frontend/topology/single-app","frontend/styling/tailwind","frontend/state/rsc-server-fetch","frontend/state/tanstack-query","frontend/state/rhf-zod","frontend/testing/standard","frontend/deploy/docker","frontend/addons/single-locale","bridges/access/reverse-proxy","bridges/protocol/rest-code-first","bridges/auth/jwt-cookie","bridges/conventions/json-camel-case","database/engine/postgres-vps","database/access/node-prisma","database/isolation/single-role","database/schema/single-schema","database/tenancy/single-tenant","database/deletion/soft-delete","database/migration/prisma-migrate","database/timestamp/app-managed","database/cache-jobs/redis-valkey","database/discipline/light","git/branching/main-staging","git/team/multi-role","git/versioning/unified","ops/proxy/nginx","ops/secrets/env-vps"]},{"id":"nextjs-supabase-mvp","title":"Next.js + Supabase RLS + Vercel (4 Domain BaaS MVP)","description":"Stack MVP cepat 4 domain tanpa custom backend terpisah, memakai Next.js App Router, Supabase Direct SDK + RLS, Managed Auth, dan Vercel","domains":["frontend","database","git","ops"],"modules":["frontend/framework/nextjs","frontend/topology/single-app","frontend/styling/tailwind","frontend/state/rsc-server-fetch","frontend/state/rhf-zod","frontend/testing/light","frontend/deploy/vercel","frontend/addons/single-locale","bridges/access/baas-direct","bridges/auth/managed-oauth-oidc","database/engine/supabase","database/isolation/rls","database/schema/single-schema","database/tenancy/single-tenant","database/deletion/soft-delete","database/timestamp/db-trigger","database/discipline/light","git/branching/trunk-main","git/team/solo","git/versioning/unified","ops/proxy/none"]}],"sections":[{"index":"01","domain":"backend","label":"Backend","hint":"BACKEND_GUIDE.md","description":"Bahasa, framework HTTP, topologi layanan, pola kode, testing, dan monitoring.","guideFile":"BACKEND_GUIDE.md","groups":[{"key":"backend/framework","domain":"backend","group":"framework","title":"Bahasa \u0026 Framework Backend","description":"Ekosistem runtime dan HTTP framework utama.","multiple":false,"modules":[{"id":"backend/framework/go-echo","domain":"backend","group":"framework","title":"Go + Echo","description":"HTTP layer tipis berbasis Go dan Echo dengan middleware terstruktur dan isolasi dari domain bisnis","order":20,"provides":["lang:go"],"requires":[],"conflicts":["backend/framework/go-chi","backend/framework/go-nethttp","backend/framework/go-gin","backend/framework/node-nestjs"],"auto_include":[]},{"id":"backend/framework/go-chi","domain":"backend","group":"framework","title":"Go + Chi","description":"Router HTTP ringan dan idiomatik berbasis net/http standar dengan go-chi/chi","order":21,"provides":["lang:go"],"requires":[],"conflicts":["backend/framework/go-echo","backend/framework/go-nethttp","backend/framework/go-gin","backend/framework/node-nestjs"],"auto_include":[]},{"id":"backend/framework/node-nestjs","domain":"backend","group":"framework","title":"Node.js + NestJS (TypeScript)","description":"Framework backend TypeScript terstruktur dengan modul DI NestJS, validasi DTO, dan exception filter terpusat","order":22,"provides":["lang:node"],"requires":[],"conflicts":["backend/framework/go-echo","backend/framework/go-chi","backend/framework/go-nethttp","backend/framework/go-gin"],"auto_include":[]},{"id":"backend/framework/go-nethttp","domain":"backend","group":"framework","title":"Go net/http (Standard Library 1.22+)","description":"HTTP layer murni tanpa framework eksternal memakai Go 1.22+ ServeMux routing (method + path parameter) dan middleware komposabel","order":23,"provides":["lang:go"],"requires":[],"conflicts":["backend/framework/go-echo","backend/framework/go-chi","backend/framework/go-gin","backend/framework/node-nestjs"],"auto_include":[]},{"id":"backend/framework/go-gin","domain":"backend","group":"framework","title":"Go + Gin","description":"HTTP layer performa tinggi berbasis Gin dengan mode produksi eksplisit, trusted proxies ketat, dan isolasi penuh dari service layer","order":24,"provides":["lang:go"],"requires":[],"conflicts":["backend/framework/go-echo","backend/framework/go-chi","backend/framework/go-nethttp","backend/framework/node-nestjs"],"auto_include":[]}]},{"key":"backend/topology","domain":"backend","group":"topology","title":"Topologi Layanan","description":"Cara backend dipecah dan di-deploy.","multiple":false,"modules":[{"id":"backend/topology/monolith-layered","domain":"backend","group":"topology","title":"Monolith Klasik (By-Layer)","description":"Struktur satu aplikasi backend yang dikelompokkan berdasarkan lapisan teknis (handler, service, repository) untuk proyek ringan/MVP","order":30,"provides":[],"requires":[],"conflicts":["backend/topology/modular-monolith","backend/topology/microservices"],"auto_include":[]},{"id":"backend/topology/modular-monolith","domain":"backend","group":"topology","title":"Modular Monolith","description":"Satu deployable backend (plus worker opsional) yang dipecah tegas per modul domain dengan batas enkapsulasi ketat","order":31,"provides":[],"requires":[],"conflicts":["backend/topology/monolith-layered","backend/topology/microservices"],"auto_include":[]},{"id":"backend/topology/microservices","domain":"backend","group":"topology","title":"Microservices","description":"Pemecahan backend menjadi beberapa layanan independen dengan batas data sendiri, kontrak antar-service eksplisit, dan distributed timeout/tracing","order":32,"provides":[],"requires":[],"conflicts":["backend/topology/monolith-layered","backend/topology/modular-monolith"],"auto_include":[]}]},{"key":"backend/pattern","domain":"backend","group":"pattern","title":"Pola Kode Internal","description":"Struktur lapisan dan arah ketergantungan di dalam kode.","multiple":false,"modules":[{"id":"backend/pattern/three-layer","domain":"backend","group":"pattern","title":"Controller/Handler - Service - Repository (3-Layer)","description":"Pola kode internal 3 lapis dengan pemisahan tegas transport HTTP, aturan bisnis/transaksi, dan akses data","order":40,"provides":[],"requires":[],"conflicts":["backend/pattern/clean-architecture"],"auto_include":[]},{"id":"backend/pattern/clean-architecture","domain":"backend","group":"pattern","title":"Clean Architecture (Domain / Usecase / Adapter)","description":"Pola arsitektur dengan dependency inversion ketat (domain inti bebas infrastruktur, port interface dimiliki lapisan dalam, adapter di lapisan luar)","order":41,"provides":[],"requires":[],"conflicts":["backend/pattern/three-layer"],"auto_include":[]}]},{"key":"backend/testing","domain":"backend","group":"testing","title":"Level Testing Backend","description":"Kedalaman pengujian otomatis yang wajib lulus.","multiple":false,"modules":[{"id":"backend/testing/light","domain":"backend","group":"testing","title":"Testing Backend Ringan (MVP)","description":"Unit test terfokus pada logika bisnis kritis dan validasi boundary untuk kecepatan iterasi MVP","order":70,"provides":[],"requires":[],"conflicts":["backend/testing/standard","backend/testing/strict"],"auto_include":[]},{"id":"backend/testing/standard","domain":"backend","group":"testing","title":"Testing Backend Standar","description":"Kombinasi unit test service dan integration test terhadap database sungguhan untuk keandalan harian","order":71,"provides":[],"requires":[],"conflicts":["backend/testing/light","backend/testing/strict"],"auto_include":[]},{"id":"backend/testing/strict","domain":"backend","group":"testing","title":"Testing Backend Ketat (Production Critical)","description":"Unit test, integration testcontainers, uji konkurensi/race, uji negatif hak akses, dan smoke load test","order":72,"provides":[],"requires":[],"conflicts":["backend/testing/light","backend/testing/standard"],"auto_include":[]}]},{"key":"backend/monitoring","domain":"backend","group":"monitoring","title":"Monitoring Eksternal","description":"Pelacakan error dan metrik produksi.","multiple":false,"modules":[{"id":"backend/monitoring/none","domain":"backend","group":"monitoring","title":"Monitoring Lokal (Structured Logs Only)","description":"Observabilitas ringan berbasis structured JSON logs dan healthcheck tanpa layanan eksternal berbayar","order":80,"provides":[],"requires":[],"conflicts":["backend/monitoring/sentry","backend/monitoring/metrics-stack"],"auto_include":[]},{"id":"backend/monitoring/sentry","domain":"backend","group":"monitoring","title":"Sentry (Error Tracking)","description":"Pelacakan error produksi dan stack trace terpusat memakai Sentry dengan scrub data sensitif","order":81,"provides":[],"requires":[],"conflicts":["backend/monitoring/none","backend/monitoring/metrics-stack"],"auto_include":[]},{"id":"backend/monitoring/metrics-stack","domain":"backend","group":"monitoring","title":"Metrics Stack (Prometheus + Sentry, opsional OpenTelemetry)","description":"Observabilitas produksi penuh dengan metrik Prometheus, pelacakan error Sentry, dan kesiapan tracing OpenTelemetry","order":82,"provides":[],"requires":[],"conflicts":["backend/monitoring/none","backend/monitoring/sentry"],"auto_include":[]}]},{"key":"backend/_core","domain":"backend","group":"_core","title":"Core","description":"Pilihan untuk grup backend/_core.","multiple":false,"modules":[{"id":"backend/_core","domain":"backend","group":"_core","title":"Backend Core","description":"Standar inti backend (Docker packaging, konfigurasi fail-fast, logging JSON, healthcheck, keamanan boundary)","order":10,"provides":[],"requires":[],"conflicts":[],"auto_include":[]}]}]},{"index":"02","domain":"frontend","label":"Frontend","hint":"FRONTEND_GUIDE.md","description":"Framework UI, topologi aplikasi, styling, state management, testing, deploy, dan add-ons.","guideFile":"FRONTEND_GUIDE.md","groups":[{"key":"frontend/framework","domain":"frontend","group":"framework","title":"Framework Frontend","description":"Fondasi rendering dan routing antarmuka.","multiple":false,"modules":[{"id":"frontend/framework/nextjs","domain":"frontend","group":"framework","title":"Next.js (App Router)","description":"Framework React SSR/RSC berbasis App Router dengan batas Server vs Client Islands, Route Groups, dan kesiapan BFF","order":20,"provides":["fe:react","fe:bff-capable"],"requires":[],"conflicts":["frontend/framework/react-vite","frontend/framework/native-web"],"auto_include":[]},{"id":"frontend/framework/react-vite","domain":"frontend","group":"framework","title":"React + Vite (SPA)","description":"Single-Page Application React + TypeScript berbasis Vite dengan code-splitting rute dan pemisahan env klien","order":21,"provides":["fe:react"],"requires":[],"conflicts":["frontend/framework/nextjs","frontend/framework/native-web"],"auto_include":[]},{"id":"frontend/framework/native-web","domain":"frontend","group":"framework","title":"Native HTML / CSS / JS (Vanilla Modular)","description":"Frontend tanpa framework React/JSX memakai ES Modules standar, Web Components opsional, dan struktur Atomic non-JSX","order":22,"provides":[],"requires":[],"conflicts":["frontend/framework/nextjs","frontend/framework/react-vite"],"auto_include":[]}]},{"key":"frontend/topology","domain":"frontend","group":"topology","title":"Topologi Aplikasi Frontend","description":"Jumlah aplikasi dan batas isolasi antar-paket.","multiple":false,"modules":[{"id":"frontend/topology/single-app","domain":"frontend","group":"topology","title":"Single App","description":"Satu aplikasi frontend terpadu di dalam folder frontend/ pada monorepo tanpa overhead multi-app workspace","order":30,"provides":[],"requires":[],"conflicts":["frontend/topology/multi-app-monorepo","frontend/topology/mfe-isolated","frontend/topology/mfe-shared"],"auto_include":[]},{"id":"frontend/topology/multi-app-monorepo","domain":"frontend","group":"topology","title":"Multi-App Monorepo (pnpm Workspace)","description":"Beberapa aplikasi frontend independen dalam satu pnpm workspace dengan batas paket bersama (packages/*) yang ketat dan terukur","order":31,"provides":[],"requires":[],"conflicts":["frontend/topology/single-app","frontend/topology/mfe-isolated","frontend/topology/mfe-shared"],"auto_include":[]},{"id":"frontend/topology/mfe-isolated","domain":"frontend","group":"topology","title":"Micro-Frontend Terisolasi Penuh (Zero Internal Shared Package)","description":"Beberapa aplikasi frontend otonom penuh tanpa shared package internal antar-app agar deployment dan upgrade framework 100% independen","order":32,"provides":[],"requires":[],"conflicts":["frontend/topology/single-app","frontend/topology/multi-app-monorepo","frontend/topology/mfe-shared"],"auto_include":[]},{"id":"frontend/topology/mfe-shared","domain":"frontend","group":"topology","title":"Micro-Frontend dengan Shared Package Terbatas","description":"Micro-frontend multi-host/multi-app dengan deployment independen dan paket bersama terbatas khusus UI primitif, kontrak API, dan auth helper","order":33,"provides":[],"requires":[],"conflicts":["frontend/topology/single-app","frontend/topology/multi-app-monorepo","frontend/topology/mfe-isolated"],"auto_include":[]}]},{"key":"frontend/styling","domain":"frontend","group":"styling","title":"Styling \u0026 CSS","description":"Pendekatan styling komponen (dapat dikombinasikan).","multiple":true,"modules":[{"id":"frontend/styling/css-modules","domain":"frontend","group":"styling","title":"CSS Modules","description":"Styling scoped per komponen dengan pasangan .module.css di dalam folder komponen dan token CSS global terpusat","order":40,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"frontend/styling/tailwind","domain":"frontend","group":"styling","title":"Tailwind CSS (+ Primitif Radix / shadcn)","description":"Utility-first styling berbasis Tailwind CSS dengan design tokens semantik dan komponen aksesibel berbasis Radix/shadcn","order":41,"provides":[],"requires":[],"conflicts":[],"auto_include":[]}]},{"key":"frontend/state","domain":"frontend","group":"state","title":"State, Form \u0026 Data Fetching","description":"Pola pengambilan data dan pengelolaan state klien.","multiple":true,"modules":[{"id":"frontend/state/rsc-server-fetch","domain":"frontend","group":"state","title":"RSC Server Fetch (Next.js)","description":"Pengambilan data awal di React Server Components dengan strategi cache eksplisit, Suspense streaming, dan invalidasi terarah","order":45,"provides":[],"requires":["frontend/framework/nextjs"],"conflicts":[],"auto_include":[]},{"id":"frontend/state/tanstack-query","domain":"frontend","group":"state","title":"TanStack Query (Server State Klien)","description":"Pengelolaan server state asinkron di klien memakai TanStack Query dengan query key factory terpusat dan invalidasi mutasi rapi","order":46,"provides":[],"requires":["fe:react"],"conflicts":[],"auto_include":[]},{"id":"frontend/state/rhf-zod","domain":"frontend","group":"state","title":"React Hook Form + Zod","description":"Pengelolaan form interaktif yang aksesibel dan type-safe memakai React Hook Form dengan skema validasi Zod","order":47,"provides":[],"requires":["fe:react"],"conflicts":[],"auto_include":[]},{"id":"frontend/state/global-store","domain":"frontend","group":"state","title":"Client State Global (Zustand / Redux Toolkit)","description":"Pengelolaan client UI state lintas-komponen yang terisolasi dari server state, bebas kebocoran antar-request SSR, dan bebas token rahasia","order":48,"provides":[],"requires":["fe:react"],"conflicts":[],"auto_include":[]}]},{"key":"frontend/testing","domain":"frontend","group":"testing","title":"Level Testing Frontend","description":"Cakupan unit test, komponen, hingga E2E browser.","multiple":false,"modules":[{"id":"frontend/testing/light","domain":"frontend","group":"testing","title":"Testing Frontend Ringan (MVP)","description":"Unit test terfokus pada utility kritis, validasi skema Zod, dan parser/adapter API untuk iterasi cepat MVP","order":70,"provides":[],"requires":[],"conflicts":["frontend/testing/standard","frontend/testing/strict"],"auto_include":[]},{"id":"frontend/testing/standard","domain":"frontend","group":"testing","title":"Testing Frontend Standar (Vitest + Testing Library)","description":"Unit test logika dan component test berbasis perilaku pengguna memakai Vitest + React Testing Library","order":71,"provides":[],"requires":[],"conflicts":["frontend/testing/light","frontend/testing/strict"],"auto_include":[]},{"id":"frontend/testing/strict","domain":"frontend","group":"testing","title":"Testing Frontend Ketat (Vitest + Testing Library + Playwright E2E)","description":"Cakupan penuh unit/component test, Playwright E2E alur kritis, uji keamanan sanitasi XSS, dan verifikasi aksesibilitas/offline","order":72,"provides":[],"requires":[],"conflicts":["frontend/testing/light","frontend/testing/standard"],"auto_include":[]}]},{"key":"frontend/deploy","domain":"frontend","group":"deploy","title":"Target Deploy Frontend","description":"Platform hosting produksi untuk aplikasi frontend.","multiple":false,"modules":[{"id":"frontend/deploy/docker","domain":"frontend","group":"deploy","title":"Deploy Frontend via Docker","description":"Packaging frontend sebagai container Docker multi-stage non-root (Next.js standalone atau static Vite) di belakang reverse proxy VPS","order":80,"provides":[],"requires":[],"conflicts":["frontend/deploy/vercel","frontend/deploy/vps-direct","frontend/deploy/cloudflare"],"auto_include":[]},{"id":"frontend/deploy/vercel","domain":"frontend","group":"deploy","title":"Deploy Frontend via Vercel","description":"Hosting terkelola di Vercel dengan preview deployment per PR, pemisahan env Preview vs Production, dan auto-include platform secrets","order":81,"provides":[],"requires":[],"conflicts":["frontend/deploy/docker","frontend/deploy/vps-direct","frontend/deploy/cloudflare"],"auto_include":["ops/secrets/platform-managed"]},{"id":"frontend/deploy/vps-direct","domain":"frontend","group":"deploy","title":"Deploy Frontend Langsung di VPS (Nginx / Node / PM2)","description":"Penyajian frontend langsung di host VPS melalui Nginx statis atau proses Node.js terkelola PM2/systemd di belakang reverse proxy","order":82,"provides":[],"requires":[],"conflicts":["frontend/deploy/docker","frontend/deploy/vercel","frontend/deploy/cloudflare"],"auto_include":[]},{"id":"frontend/deploy/cloudflare","domain":"frontend","group":"deploy","title":"Deploy Frontend via Cloudflare Pages / Workers","description":"Hosting edge global memakai Cloudflare Pages atau Workers (OpenNext/Wrangler) dengan pemisahan env Preview vs Production dan auto-include platform secrets","order":83,"provides":[],"requires":[],"conflicts":["frontend/deploy/docker","frontend/deploy/vercel","frontend/deploy/vps-direct"],"auto_include":["ops/secrets/platform-managed"]}]},{"key":"frontend/addons","domain":"frontend","group":"addons","title":"Add-ons \u0026 Bahasa Frontend","description":"Fitur opsional seperti lokalisasi, rich-content, atau offline queue.","multiple":true,"modules":[{"id":"frontend/addons/single-locale","domain":"frontend","group":"addons","title":"Single Locale (1 Bahasa Tanpa Framework i18n)","description":"Sentralisasi teks UI dan format lokal dalam satu bahasa secara rapi tanpa overhead library i18n penuh","order":85,"provides":[],"requires":[],"conflicts":["frontend/addons/i18n"],"auto_include":[]},{"id":"frontend/addons/rich-content","domain":"frontend","group":"addons","title":"Rich-Content Renderer Aman (Markdown + KaTeX)","description":"Satu komponen renderer terpusat untuk Markdown dan rumus matematika KaTeX dengan sanitasi ketat, trust=false, dan isolasi error","order":86,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"frontend/addons/offline-indexeddb","domain":"frontend","group":"addons","title":"Offline Resilience (Antrean IndexedDB)","description":"Penyimpanan draft/mutasi lokal tahan putus jaringan memakai IndexedDB dengan sequence/idempotensi dan flush otomatis saat pulih atau pagehide","order":87,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"frontend/addons/i18n","domain":"frontend","group":"addons","title":"Multi-Bahasa (i18n)","description":"Dukungan multi-bahasa terstruktur dengan kamus bertipe, fallback locale, pemformatan Intl konsisten, dan routing locale","order":88,"provides":[],"requires":[],"conflicts":["frontend/addons/single-locale"],"auto_include":[]}]},{"key":"frontend/_core","domain":"frontend","group":"_core","title":"Core","description":"Pilihan untuk grup frontend/_core.","multiple":false,"modules":[{"id":"frontend/_core","domain":"frontend","group":"_core","title":"Frontend Core","description":"Standar inti frontend (pnpm, Atomic Design, folder-per-komponen, Search-Before-Create, 3 state wajib, mobile-first, a11y, keamanan render)","order":10,"provides":[],"requires":[],"conflicts":[],"auto_include":[]}]}]},{"index":"03","domain":"database","label":"Database","hint":"DATABASE_GUIDE.md","description":"Engine DB, lapisan akses data, isolasi hak akses, migrasi, cache/queue, dan add-ons.","guideFile":"DATABASE_GUIDE.md","groups":[{"key":"database/engine","domain":"database","group":"engine","title":"Engine Database","description":"Sistem database utama dan hosting yang digunakan.","multiple":false,"modules":[{"id":"database/engine/postgres-vps","domain":"database","group":"engine","title":"PostgreSQL Self-Hosted (VPS)","description":"PostgreSQL yang di-host mandiri di VPS dengan isolasi jaringan privat, ekstensi dasar, dan backup pg_dump/PITR","order":20,"provides":["db:postgres-like"],"requires":[],"conflicts":["database/engine/sqlite-local","database/engine/supabase"],"auto_include":[]},{"id":"database/engine/sqlite-local","domain":"database","group":"engine","title":"SQLite Lokal (WAL Mode)","description":"Database SQLite berbasis file lokal dengan WAL mode, single-writer discipline, dan backup snapshot/Litestream","order":21,"provides":["db:sqlite"],"requires":[],"conflicts":["database/engine/postgres-vps","database/engine/supabase"],"auto_include":[]},{"id":"database/engine/supabase","domain":"database","group":"engine","title":"Supabase (Managed PostgreSQL)","description":"PostgreSQL terkelola berbasis Supabase dengan disiplin migrasi CLI, pemisahan staging/prod, dan aturan kunci anon vs service_role","order":22,"provides":["db:postgres-like","db:supabase"],"requires":[],"conflicts":["database/engine/postgres-vps","database/engine/sqlite-local"],"auto_include":[]}]},{"key":"database/access","domain":"database","group":"access","title":"Lapisan Akses Data","description":"ORM, query builder, atau SQL-first codegen (disaring sesuai bahasa backend).","multiple":false,"modules":[{"id":"database/access/go-sqlc","domain":"database","group":"access","title":"Go sqlc + pgx","description":"Lapisan akses data SQL-first bertipe statis di Go memakai sqlc dan driver pgx/v5 tanpa ORM","order":30,"provides":[],"requires":["lang:go"],"conflicts":["database/access/go-raw","database/access/go-gorm","database/access/go-ent","database/access/go-query-builder","database/access/node-prisma","database/access/node-drizzle","database/access/node-typeorm","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/go-raw","domain":"database","group":"access","title":"Go Raw SQL (pgx / database/sql)","description":"Akses data SQL eksplisit ringan memakai database/sql atau pgx langsung di lapisan repository Go","order":31,"provides":[],"requires":["lang:go"],"conflicts":["database/access/go-sqlc","database/access/go-gorm","database/access/go-ent","database/access/go-query-builder","database/access/node-prisma","database/access/node-drizzle","database/access/node-typeorm","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/node-prisma","domain":"database","group":"access","title":"Node.js Prisma ORM","description":"Akses data type-safe di TypeScript/NestJS menggunakan Prisma Client dengan disiplin select eksplisit dan pencegahan N+1","order":32,"provides":[],"requires":["lang:node"],"conflicts":["database/access/go-sqlc","database/access/go-raw","database/access/go-gorm","database/access/go-ent","database/access/go-query-builder","database/access/node-drizzle","database/access/node-typeorm","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/go-gorm","domain":"database","group":"access","title":"Go GORM","description":"Akses data Go berbasis GORM dengan larangan AutoMigrate di produksi, proteksi N+1, pemisahan model DB vs domain, dan transaksi eksplisit","order":33,"provides":[],"requires":["lang:go"],"conflicts":["database/access/go-sqlc","database/access/go-raw","database/access/go-ent","database/access/go-query-builder","database/access/node-prisma","database/access/node-drizzle","database/access/node-typeorm","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/go-ent","domain":"database","group":"access","title":"Go Ent (Entity Framework)","description":"Akses data codegen graph-based type-safe di Go memakai Ent dengan definisi skema eksplisit, eager loading terukur, dan transaksi tx","order":34,"provides":[],"requires":["lang:go"],"conflicts":["database/access/go-sqlc","database/access/go-raw","database/access/go-gorm","database/access/go-query-builder","database/access/node-prisma","database/access/node-drizzle","database/access/node-typeorm","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/go-query-builder","domain":"database","group":"access","title":"Go Query Builder (Squirrel / Jet)","description":"Penyusunan query SQL dinamis yang aman dan terstruktur di Go menggunakan Squirrel atau Jet tanpa raw string concatenation","order":35,"provides":[],"requires":["lang:go"],"conflicts":["database/access/go-sqlc","database/access/go-raw","database/access/go-gorm","database/access/go-ent","database/access/node-prisma","database/access/node-drizzle","database/access/node-typeorm","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/node-drizzle","domain":"database","group":"access","title":"Node.js Drizzle ORM","description":"Lapisan akses data TypeScript SQL-like ringan dan type-safe memakai Drizzle ORM dengan migrasi eksplisit dan proyeksi kolom ketat","order":36,"provides":[],"requires":["lang:node"],"conflicts":["database/access/go-sqlc","database/access/go-raw","database/access/go-gorm","database/access/go-ent","database/access/go-query-builder","database/access/node-prisma","database/access/node-typeorm","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/node-typeorm","domain":"database","group":"access","title":"Node.js TypeORM","description":"Akses data TypeScript berbasis Data Mapper TypeORM di NestJS dengan synchronize=false wajib, proyeksi kolom aman, dan QueryRunner transaksi","order":37,"provides":[],"requires":["lang:node"],"conflicts":["database/access/go-sqlc","database/access/go-raw","database/access/go-gorm","database/access/go-ent","database/access/go-query-builder","database/access/node-prisma","database/access/node-drizzle","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/node-kysely","domain":"database","group":"access","title":"Node.js Kysely (Type-Safe SQL Query Builder)","description":"Query builder SQL murni bertipe statis di TypeScript memakai Kysely tanpa magic ORM, dengan tipe tabel tergenerate dan transaksi eksplisit","order":38,"provides":[],"requires":["lang:node"],"conflicts":["database/access/go-sqlc","database/access/go-raw","database/access/go-gorm","database/access/go-ent","database/access/go-query-builder","database/access/node-prisma","database/access/node-drizzle","database/access/node-typeorm"],"auto_include":[]}]},{"key":"database/isolation","domain":"database","group":"isolation","title":"Model Koneksi \u0026 Isolasi Hak Akses","description":"Cara database membatasi hak baca dan tulis per audiens.","multiple":false,"modules":[{"id":"database/isolation/single-role","domain":"database","group":"isolation","title":"Single Role (1 Connection Pool)","description":"Isolasi akses sederhana memakai 1 role aplikasi runtime terpisah dari role migrasi/admin dengan otorisasi penuh di service layer","order":40,"provides":[],"requires":[],"conflicts":["database/isolation/multi-role","database/isolation/rls"],"auto_include":[]},{"id":"database/isolation/multi-role","domain":"database","group":"isolation","title":"Multi-Role Isolation (db_owner + svc_*)","description":"Pemisahan ketat role database per audiens/layanan (db_owner khusus migrasi, svc_* runtime dengan prinsip least privilege dan uji negatif)","order":41,"provides":[],"requires":["db:postgres-like"],"conflicts":["database/isolation/single-role","database/isolation/rls"],"auto_include":[]},{"id":"database/isolation/rls","domain":"database","group":"isolation","title":"Row Level Security (RLS)","description":"Isolasi akses per baris di level PostgreSQL dengan ENABLE/FORCE ROW LEVEL SECURITY, policy eksplisit, dan konteks klaim/sesi","order":42,"provides":[],"requires":["db:postgres-like"],"conflicts":["database/isolation/single-role","database/isolation/multi-role"],"auto_include":[]}]},{"key":"database/schema","domain":"database","group":"schema","title":"Tata Letak Skema","description":"Satu skema tunggal atau multi-skema per modul domain.","multiple":false,"modules":[{"id":"database/schema/single-schema","domain":"database","group":"schema","title":"Single Schema (public / default)","description":"Seluruh tabel berada di satu skema default (public pada Postgres/Supabase atau default SQLite) dengan penamaan tabel yang bersih","order":45,"provides":[],"requires":[],"conflicts":["database/schema/multi-schema"],"auto_include":[]},{"id":"database/schema/multi-schema","domain":"database","group":"schema","title":"Multi-Schema Modular (Per Domain)","description":"Pemisahan tabel PostgreSQL ke dalam skema khusus per modul domain untuk menegakkan data boundary dan hak akses ketat","order":46,"provides":[],"requires":["db:postgres-like"],"conflicts":["database/schema/single-schema"],"auto_include":[]}]},{"key":"database/tenancy","domain":"database","group":"tenancy","title":"Model Tenancy","description":"Aplikasi tunggal atau multi-tenant dengan isolasi tenant_id.","multiple":false,"modules":[{"id":"database/tenancy/single-tenant","domain":"database","group":"tenancy","title":"Single-Tenant","description":"Satu organisasi/platform bersama tanpa kolom tenant_id global, dengan isolasi kepemilikan per user_id","order":50,"provides":[],"requires":[],"conflicts":["database/tenancy/multi-tenant"],"auto_include":[]},{"id":"database/tenancy/multi-tenant","domain":"database","group":"tenancy","title":"Multi-Tenant (Shared DB + tenant_id)","description":"Isolasi data antar organisasi/workspace dengan kolom tenant_id wajib terindeks, filter di setiap query/policy, dan uji lintas-tenant","order":51,"provides":[],"requires":[],"conflicts":["database/tenancy/single-tenant"],"auto_include":[]}]},{"key":"database/migration","domain":"database","group":"migration","title":"Tool Migrasi Skema","description":"Alur migrasi SQL-first atau ORM-driven.","multiple":false,"modules":[{"id":"database/migration/goose","domain":"database","group":"migration","title":"Migrasi SQL-First (goose)","description":"Migrasi skema SQL murni berbasis goose (forward-only, expand-contract 3 tahap, dieksekusi terpisah sebelum app start)","order":60,"provides":[],"requires":[],"conflicts":["database/migration/prisma-migrate","database/migration/golang-migrate","database/migration/dbmate","database/migration/typeorm-migration"],"auto_include":[]},{"id":"database/migration/prisma-migrate","domain":"database","group":"migration","title":"Migrasi ORM-Driven (Prisma Migrate)","description":"Migrasi skema terkelola berbasis Prisma Migrate (migrate dev di lokal, migrate deploy terpisah di produksi, expand-contract 3 tahap)","order":61,"provides":[],"requires":["database/access/node-prisma"],"conflicts":["database/migration/goose","database/migration/golang-migrate","database/migration/dbmate","database/migration/typeorm-migration"],"auto_include":[]},{"id":"database/migration/golang-migrate","domain":"database","group":"migration","title":"Migrasi SQL-First (golang-migrate)","description":"Migrasi SQL berbasis pasangan file .up.sql/.down.sql memakai golang-migrate dengan disiplin forward-only di produksi dan penanganan dirty state","order":62,"provides":[],"requires":[],"conflicts":["database/migration/goose","database/migration/prisma-migrate","database/migration/dbmate","database/migration/typeorm-migration"],"auto_include":[]},{"id":"database/migration/dbmate","domain":"database","group":"migration","title":"Migrasi SQL-First (dbmate)","description":"Tool migrasi SQL lintas-bahasa (Go/Node) berbasis dbmate dengan timestamp file, schema.sql snapshot opsional, dan eksekusi terpisah di deploy","order":63,"provides":[],"requires":[],"conflicts":["database/migration/goose","database/migration/prisma-migrate","database/migration/golang-migrate","database/migration/typeorm-migration"],"auto_include":[]},{"id":"database/migration/typeorm-migration","domain":"database","group":"migration","title":"Migrasi ORM-Driven (TypeORM Migration)","description":"Migrasi terkelola berbasis TypeORM CLI (migration:generate + review manual + migration:run terpisah sebelum app start)","order":64,"provides":[],"requires":["database/access/node-typeorm"],"conflicts":["database/migration/goose","database/migration/prisma-migrate","database/migration/golang-migrate","database/migration/dbmate"],"auto_include":[]}]},{"key":"database/deletion","domain":"database","group":"deletion","title":"Pola Penghapusan Data","description":"Soft delete dengan deleted_at atau hard delete permanen.","multiple":false,"modules":[{"id":"database/deletion/soft-delete","domain":"database","group":"deletion","title":"Soft Delete (deleted_at + Partial Unique Index)","description":"Penghapusan logis memakai deleted_at dengan indeks unik parsial, konsistensi filter query, dan prosedur anonimisasi PII akun","order":55,"provides":[],"requires":[],"conflicts":["database/deletion/hard-delete"],"auto_include":[]},{"id":"database/deletion/hard-delete","domain":"database","group":"deletion","title":"Hard Delete + Anonimisasi Akun","description":"Penghapusan fisik langsung untuk entitas biasa dengan aturan FK eksplisit, disertai anonimisasi akun (bukan soft-delete global) untuk entitas historis/finansial","order":56,"provides":[],"requires":[],"conflicts":["database/deletion/soft-delete"],"auto_include":[]}]},{"key":"database/timestamp","domain":"database","group":"timestamp","title":"Pengelolaan Kolom updated_at","description":"Diperbarui lewat DB trigger atau dikelola lapisan aplikasi/ORM.","multiple":false,"modules":[{"id":"database/timestamp/db-trigger","domain":"database","group":"timestamp","title":"Strategi updated_at via Trigger Database","description":"Pembaruan kolom updated_at otomatis di level PostgreSQL memakai fungsi trigger bersama set_updated_at()","order":65,"provides":[],"requires":["db:postgres-like"],"conflicts":["database/timestamp/app-managed"],"auto_include":[]},{"id":"database/timestamp/app-managed","domain":"database","group":"timestamp","title":"Strategi updated_at Dikelola ORM / Aplikasi","description":"Pembaruan kolom updated_at UTC secara eksplisit di lapisan ORM (@updatedAt) atau helper repository/clock aplikasi","order":66,"provides":[],"requires":[],"conflicts":["database/timestamp/db-trigger"],"auto_include":[]}]},{"key":"database/cache-jobs","domain":"database","group":"cache-jobs","title":"Caching \u0026 Background Jobs","description":"Strategi cache dan antrean tugas latar belakang.","multiple":false,"modules":[{"id":"database/cache-jobs/none","domain":"database","group":"cache-jobs","title":"Tanpa Cache / Broker Eksternal","description":"Arsitektur ramping tanpa Redis atau broker antrean eksternal, memanfaatkan database langsung dan cache in-memory terbatas","order":70,"provides":[],"requires":[],"conflicts":["database/cache-jobs/db-queue-river","database/cache-jobs/redis-valkey"],"auto_include":[]},{"id":"database/cache-jobs/db-queue-river","domain":"database","group":"cache-jobs","title":"DB-Backed Queue (River di PostgreSQL)","description":"Antrean pekerjaan latar belakang transaksional di atas PostgreSQL menggunakan River tanpa perlu Redis/broker terpisah","order":71,"provides":[],"requires":["db:postgres-like","lang:go"],"conflicts":["database/cache-jobs/none","database/cache-jobs/redis-valkey"],"auto_include":[]},{"id":"database/cache-jobs/redis-valkey","domain":"database","group":"cache-jobs","title":"Redis / Valkey (Caching, Rate Limit \u0026 Queue)","description":"Lapisan cache berkecepatan tinggi, rate limiting terdistribusi, dan background job queue (BullMQ/Asynq) di atas Redis atau Valkey","order":72,"provides":[],"requires":[],"conflicts":["database/cache-jobs/none","database/cache-jobs/db-queue-river"],"auto_include":[]}]},{"key":"database/discipline","domain":"database","group":"discipline","title":"Level Disiplin Performa \u0026 Uji DB","description":"Cakupan seeding beban, EXPLAIN ANALYZE, dan uji hak akses CI.","multiple":false,"modules":[{"id":"database/discipline/light","domain":"database","group":"discipline","title":"Disiplin Performa \u0026 Uji DB Ringan","description":"Seed dasar idempoten, indeks FK/query utama, dan verifikasi migrasi bersih dari database kosong untuk MVP","order":80,"provides":[],"requires":[],"conflicts":["database/discipline/strict"],"auto_include":[]},{"id":"database/discipline/strict","domain":"database","group":"discipline","title":"Disiplin Performa \u0026 Uji DB Ketat","description":"Seed idempoten, generator seed-load realistis, wajib EXPLAIN (ANALYZE, BUFFERS) jalur panas, dan uji negatif hak akses di CI","order":81,"provides":[],"requires":[],"conflicts":["database/discipline/light"],"auto_include":[]}]},{"key":"database/addons","domain":"database","group":"addons","title":"Add-ons Database","description":"Fitur opsional keamanan dan skalabilitas database.","multiple":true,"modules":[{"id":"database/addons/connection-pooler","domain":"database","group":"addons","title":"Connection Pooler (PgBouncer / Supavisor)","description":"Pooling koneksi PostgreSQL di mode transaksi dengan pemisahan DIRECT_URL untuk migrasi dan penanganan batasan prepared statement/session state","order":85,"provides":[],"requires":["db:postgres-like"],"conflicts":[],"auto_include":[]},{"id":"database/addons/read-write-split","domain":"database","group":"addons","title":"Read/Write Split (Primary + Read Replica)","description":"Pemisahan trafik tulis ke primary dan trafik baca berat/analitik ke read replica dengan jaminan read-after-write consistency","order":86,"provides":[],"requires":["db:postgres-like"],"conflicts":[],"auto_include":[]},{"id":"database/addons/audit-log-ledger","domain":"database","group":"addons","title":"Append-Only Audit Log \u0026 Ledger","description":"Tabel jejak audit dan buku besar finansial bersifat append-only dengan REVOKE UPDATE/DELETE serta trigger anti-modifikasi","order":87,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"database/addons/column-encryption","domain":"database","group":"addons","title":"Enkripsi Kolom Sensitif (AES-256-GCM + Key Rotation)","description":"Enkripsi tingkat aplikasi untuk kolom rahasia (bytea + enc_key_id) dengan kunci terpisah dari database dan backup DB","order":88,"provides":[],"requires":[],"conflicts":[],"auto_include":[]}]},{"key":"database/_core","domain":"database","group":"_core","title":"Core","description":"Pilihan untuk grup database/_core.","multiple":false,"modules":[{"id":"database/_core","domain":"database","group":"_core","title":"Database Core","description":"Standar inti database (UUID v7, konvensi snake_case, anti-float uang, text+CHECK, disiplin migrasi dan data)","order":10,"provides":[],"requires":[],"conflicts":[],"auto_include":[]}]}]},{"index":"04","domain":"bridge","label":"Komunikasi Lintas-Domain (Bridges)","hint":"Sinkronisasi FE \u003c-\u003e BE \u003c-\u003e DB \u003c-\u003e Ops","description":"Aturan berpasangan antar-domain: jalur akses jaringan, protokol API, realtime, transport autentikasi, dan konvensi JSON.","guideFile":null,"groups":[{"key":"bridge/access","domain":"bridge","group":"access","title":"Jalur Akses Jaringan (FE \u003c-\u003e BE)","description":"Bagaimana browser terhubung ke API atau database.","multiple":false,"modules":[{"id":"bridges/access/direct-api","domain":"bridge","group":"access","title":"Direct API (+ CORS)","description":"Browser memanggil endpoint API backend secara langsung lintas-origin dengan kebijakan CORS ketat","order":50,"provides":[],"requires":[],"conflicts":["bridges/access/bff","bridges/access/reverse-proxy","bridges/access/baas-direct"],"auto_include":[]},{"id":"bridges/access/bff","domain":"bridge","group":"access","title":"BFF (Backend-for-Frontend)","description":"Browser hanya berbicara ke server frontend (Next.js RSC/Route Handlers) yang meneruskan ke API backend di jaringan privat tanpa CORS","order":51,"provides":[],"requires":["fe:bff-capable"],"conflicts":["bridges/access/direct-api","bridges/access/reverse-proxy","bridges/access/baas-direct"],"auto_include":[]},{"id":"bridges/access/reverse-proxy","domain":"bridge","group":"access","title":"Reverse Proxy Same-Origin (/api/*)","description":"Frontend dan backend disajikan di bawah satu domain origin melalui reverse proxy dengan prefix /api/* tanpa CORS lintas-origin","order":52,"provides":[],"requires":[],"conflicts":["bridges/access/direct-api","bridges/access/bff","bridges/access/baas-direct"],"auto_include":[]},{"id":"bridges/access/baas-direct","domain":"bridge","group":"access","title":"BaaS Direct SDK (Supabase)","description":"Frontend mengakses database dan layanan BaaS langsung melalui SDK resmi dengan seluruh keamanan ditegakkan lewat RLS dan server/Edge Function untuk operasi privat","order":53,"provides":[],"requires":["db:supabase","database/isolation/rls"],"conflicts":["bridges/access/direct-api","bridges/access/bff","bridges/access/reverse-proxy"],"auto_include":[]}]},{"key":"bridge/protocol","domain":"bridge","group":"protocol","title":"Gaya \u0026 Protokol API","description":"Kontrak pertukaran data antara frontend dan backend.","multiple":false,"modules":[{"id":"bridges/protocol/rest-code-first","domain":"bridge","group":"protocol","title":"REST JSON (Code-First)","description":"API REST JSON dengan implementasi kode sebagai sumber utama ditambah dokumentasi/validasi skema ringan","order":55,"provides":[],"requires":[],"conflicts":["bridges/protocol/rest-contract-first","bridges/protocol/graphql","bridges/protocol/trpc","bridges/protocol/grpc-connect"],"auto_include":[]},{"id":"bridges/protocol/rest-contract-first","domain":"bridge","group":"protocol","title":"REST JSON (Contract-First OpenAPI)","description":"Spesifikasi OpenAPI di contracts/ menjadi sumber kebenaran tunggal dengan codegen server/klien dan Contract-First PR di CI","order":56,"provides":[],"requires":[],"conflicts":["bridges/protocol/rest-code-first","bridges/protocol/graphql","bridges/protocol/trpc","bridges/protocol/grpc-connect"],"auto_include":[]},{"id":"bridges/protocol/graphql","domain":"bridge","group":"protocol","title":"GraphQL (Schema + DataLoader + Codegen)","description":"API GraphQL bertipe ketat dengan DataLoader anti N+1, pembatasan kedalaman/kompleksitas query, dan codegen klien","order":57,"provides":[],"requires":[],"conflicts":["bridges/protocol/rest-code-first","bridges/protocol/rest-contract-first","bridges/protocol/trpc","bridges/protocol/grpc-connect"],"auto_include":[]},{"id":"bridges/protocol/trpc","domain":"bridge","group":"protocol","title":"tRPC (End-to-End TypeScript RPC)","description":"Kontrak API end-to-end type-safe penuh di monorepo TypeScript tanpa codegen manual, khusus backend Node.js","order":58,"provides":[],"requires":["lang:node"],"conflicts":["bridges/protocol/rest-code-first","bridges/protocol/rest-contract-first","bridges/protocol/graphql","bridges/protocol/grpc-connect"],"auto_include":[]},{"id":"bridges/protocol/grpc-connect","domain":"bridge","group":"protocol","title":"gRPC / ConnectRPC (Protobuf + Buf)","description":"Kontrak API berbasis Protobuf (.proto) yang dikelola Buf dengan ConnectRPC yang kompatibel langsung dengan browser dan gRPC standar","order":59,"provides":[],"requires":[],"conflicts":["bridges/protocol/rest-code-first","bridges/protocol/rest-contract-first","bridges/protocol/graphql","bridges/protocol/trpc"],"auto_include":[]}]},{"key":"bridge/realtime","domain":"bridge","group":"realtime","title":"Pelengkap Realtime","description":"Mekanisme pembaruan data berkala atau dorongan server.","multiple":true,"modules":[{"id":"bridges/realtime/none","domain":"bridge","group":"realtime","title":"Tanpa Realtime (Request-Response Standar)","description":"Komunikasi penuh request-response tanpa koneksi persisten SSE/WebSocket maupun polling otomatis","order":68,"provides":[],"requires":[],"conflicts":["bridges/realtime/polling","bridges/realtime/sse","bridges/realtime/websocket"],"auto_include":[]},{"id":"bridges/realtime/polling","domain":"bridge","group":"realtime","title":"Polling Terkendali","description":"Pembaruan status periodik ringan dengan backoff, pause saat tab tidak aktif, dan dukungan ETag/conditional GET","order":69,"provides":[],"requires":[],"conflicts":["bridges/realtime/none"],"auto_include":[]},{"id":"bridges/realtime/sse","domain":"bridge","group":"realtime","title":"SSE (Server-Sent Events)","description":"Streaming event satu arah server-ke-klien memakai SSE dengan Last-Event-ID, reconnect backoff, heartbeat, dan non-buffering proxy","order":70,"provides":[],"requires":[],"conflicts":["bridges/realtime/none"],"auto_include":[]},{"id":"bridges/realtime/websocket","domain":"bridge","group":"realtime","title":"WebSocket (Bidirectional Realtime)","description":"Komunikasi dua arah berlatensi rendah memakai WebSocket dengan autentikasi handshake aman, ping/pong heartbeat, backpressure, dan konfigurasi proxy Upgrade","order":71,"provides":[],"requires":[],"conflicts":["bridges/realtime/none"],"auto_include":[]}]},{"key":"bridge/auth","domain":"bridge","group":"auth","title":"Transport Autentikasi \u0026 Sesi","description":"Cara token atau sesi dikirim dan diamankan.","multiple":false,"modules":[{"id":"bridges/auth/db-session-cookie","domain":"bridge","group":"auth","title":"DB Session + HttpOnly Cookie","description":"Sesi stateful di database (hash SHA-256) dikirim lewat cookie HttpOnly Secure SameSite dengan pencabutan instan","order":60,"provides":[],"requires":[],"conflicts":["bridges/auth/jwt-cookie","bridges/auth/jwt-bearer","bridges/auth/managed-oauth-oidc"],"auto_include":[]},{"id":"bridges/auth/jwt-cookie","domain":"bridge","group":"auth","title":"JWT (Access + Refresh) via HttpOnly Cookie","description":"Access token JWT berumur pendek dan refresh token terotasi dikirim melalui cookie HttpOnly dengan proteksi CSRF dan deteksi reuse","order":61,"provides":[],"requires":[],"conflicts":["bridges/auth/db-session-cookie","bridges/auth/jwt-bearer","bridges/auth/managed-oauth-oidc"],"auto_include":[]},{"id":"bridges/auth/jwt-bearer","domain":"bridge","group":"auth","title":"JWT via Header Authorization Bearer","description":"Autentikasi stateless berbasis Access JWT pada header Authorization Bearer untuk SPA Direct API atau klien non-browser","order":62,"provides":[],"requires":[],"conflicts":["bridges/auth/db-session-cookie","bridges/auth/jwt-cookie","bridges/auth/managed-oauth-oidc"],"auto_include":[]},{"id":"bridges/auth/managed-oauth-oidc","domain":"bridge","group":"auth","title":"Managed Auth / OAuth / OIDC","description":"Autentikasi terkelola melalui penyedia identitas (Supabase Auth, Clerk, Auth0, Google OIDC) dengan verifikasi klaim server-side","order":63,"provides":[],"requires":[],"conflicts":["bridges/auth/db-session-cookie","bridges/auth/jwt-cookie","bridges/auth/jwt-bearer"],"auto_include":[]}]},{"key":"bridge/conventions","domain":"bridge","group":"conventions","title":"Konvensi Key JSON","description":"Penamaan field payload JSON lintas frontend dan backend.","multiple":false,"modules":[{"id":"bridges/conventions/json-snake-case","domain":"bridge","group":"conventions","title":"Konvensi Key JSON snake_case","description":"Seluruh payload JSON request, response, dan query param menggunakan snake_case konsisten dengan kolom database","order":65,"provides":[],"requires":[],"conflicts":["bridges/conventions/json-camel-case"],"auto_include":[]},{"id":"bridges/conventions/json-camel-case","domain":"bridge","group":"conventions","title":"Konvensi Key JSON camelCase","description":"Seluruh payload JSON request dan response API menggunakan camelCase idiomatik TypeScript/JavaScript","order":66,"provides":[],"requires":[],"conflicts":["bridges/conventions/json-snake-case"],"auto_include":[]}]},{"key":"bridge/_core","domain":"bridge","group":"_core","title":"Core","description":"Pilihan untuk grup bridge/_core.","multiple":false,"modules":[{"id":"bridges/conventions/_core","domain":"bridge","group":"_core","title":"Bridge Conventions Core","description":"Konvensi lintas-domain BE dan FE (Presigned URL upload, pagination Cursor/Offset, format error application/problem+json RFC 9457)","order":15,"provides":[],"requires":[],"conflicts":[],"auto_include":[]}]}]},{"index":"05","domain":"git","label":"Git \u0026 CI/CD","hint":"GIT_GUIDE.md","description":"Strategi branching, alur PR tim, dan strategi versioning tag rilis.","guideFile":"GIT_GUIDE.md","groups":[{"key":"git/branching","domain":"git","group":"branching","title":"Strategi Branching","description":"Alur branch pengembangan hingga rilis produksi.","multiple":false,"modules":[{"id":"git/branching/main-staging","domain":"git","group":"branching","title":"Branching main + staging","description":"Alur dua branch persisten (main untuk produksi, staging untuk integrasi) dengan feature branch pendek dari staging","order":20,"provides":[],"requires":[],"conflicts":["git/branching/trunk-main"],"auto_include":[]},{"id":"git/branching/trunk-main","domain":"git","group":"branching","title":"Trunk-Based Development (main + feature branch pendek)","description":"Satu branch utama main yang selalu siap deploy dengan feature branch berumur pendek (jam sampai 1-2 hari)","order":21,"provides":[],"requires":[],"conflicts":["git/branching/main-staging"],"auto_include":[]}]},{"key":"git/team","domain":"git","group":"team","title":"Skala Tim \u0026 Alur PR","description":"Review solo ringan atau multi-peran dengan CODEOWNERS.","multiple":false,"modules":[{"id":"git/team/solo","domain":"git","group":"team","title":"Tim Solo / Kecil (PR \u0026 Self-Review Ringan)","description":"Alur review cepat tanpa CODEOWNERS kompleks, mengandalkan cek CI otomatis dan self-review checklist sebelum merge","order":30,"provides":[],"requires":[],"conflicts":["git/team/multi-role"],"auto_include":[]},{"id":"git/team/multi-role","domain":"git","group":"team","title":"Tim Multi-Role (CODEOWNERS \u0026 Review Lintas Domain)","description":"Kepemilikan kode per path melalui .github/CODEOWNERS dengan review wajib lintas peran untuk kontrak, skema DB, dan infrastruktur","order":31,"provides":[],"requires":[],"conflicts":["git/team/solo"],"auto_include":[]}]},{"key":"git/versioning","domain":"git","group":"versioning","title":"Strategi Tag Versioning","description":"Tag tunggal seluruh monorepo atau terpisah per unit.","multiple":false,"modules":[{"id":"git/versioning/unified","domain":"git","group":"versioning","title":"Unified Versioning (Satu Tag SemVer Monorepo)","description":"Satu versi SemVer bersama (vMAJOR.MINOR.PATCH) untuk seluruh monorepo dengan satu CHANGELOG.md terpadu","order":40,"provides":[],"requires":[],"conflicts":["git/versioning/scoped"],"auto_include":[]},{"id":"git/versioning/scoped","domain":"git","group":"versioning","title":"Scoped Versioning (Tag Independen per Unit)","description":"Versi SemVer independen per layanan atau aplikasi monorepo (backend@1.0.0, frontend/web@1.0.0) dengan changelog terkelompok per unit","order":41,"provides":[],"requires":[],"conflicts":["git/versioning/unified"],"auto_include":[]}]},{"key":"git/_core","domain":"git","group":"_core","title":"Core","description":"Pilihan untuk grup git/_core.","multiple":false,"modules":[{"id":"git/_core","domain":"git","group":"_core","title":"Git \u0026 CI/CD Core","description":"Standar inti Git (monorepo, Conventional Commits bottom-up, GitHub Actions path-based, SemVer + CHANGELOG + anti :latest, gating coding agent)","order":10,"provides":[],"requires":[],"conflicts":[],"auto_include":[]}]}]},{"index":"06","domain":"ops","label":"Infra \u0026 Ops","hint":"OPS_GUIDE.md","description":"Reverse proxy VPS dan manajemen secret lintas environment.","guideFile":"OPS_GUIDE.md","groups":[{"key":"ops/proxy","domain":"ops","group":"proxy","title":"Reverse Proxy VPS","description":"Pengelola TLS dan routing publik di depan container.","multiple":false,"modules":[{"id":"ops/proxy/caddy","domain":"ops","group":"proxy","title":"Reverse Proxy Caddy","description":"Reverse proxy VPS berbasis Caddy dengan auto-HTTPS/TLS, header forwarding aman, dan pemisahan jalur layanan","order":20,"provides":[],"requires":[],"conflicts":["ops/proxy/nginx","ops/proxy/none"],"auto_include":[]},{"id":"ops/proxy/nginx","domain":"ops","group":"proxy","title":"Reverse Proxy Nginx","description":"Reverse proxy VPS berbasis Nginx dengan TLS ketat, forwarding header eksplisit, batas upload, dan kontrol buffering","order":21,"provides":[],"requires":[],"conflicts":["ops/proxy/caddy","ops/proxy/none"],"auto_include":[]},{"id":"ops/proxy/none","domain":"ops","group":"proxy","title":"Tanpa Reverse Proxy VPS (Platform Edge Managed)","description":"Tidak mengelola reverse proxy mandiri di VPS karena seluruh terminasi TLS dan routing ditangani platform hosting terkelola","order":22,"provides":[],"requires":[],"conflicts":["ops/proxy/caddy","ops/proxy/nginx"],"auto_include":[]}]},{"key":"ops/secrets","domain":"ops","group":"secrets","title":"Manajemen Secret","description":"Cara menyimpan dan menyuntikkan rahasia per environment.","multiple":true,"modules":[{"id":"ops/secrets/env-vps","domain":"ops","group":"secrets","title":"Secret Management Level 1 (Env VPS + GitHub Secrets)","description":"Pengelolaan rahasia untuk server VPS memakai .env lokal, GitHub Environment Secrets, dan file .env.prod chmod 600 / Docker Secrets","order":30,"provides":[],"requires":[],"conflicts":["ops/secrets/secret-manager"],"auto_include":[]},{"id":"ops/secrets/platform-managed","domain":"ops","group":"secrets","title":"Secret Management Level 2 (Platform-Managed Env)","description":"Pengelolaan secret melalui dashboard/CLI platform terkelola (Vercel Environment Variables / Cloudflare Wrangler Secrets)","order":31,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"ops/secrets/secret-manager","domain":"ops","group":"secrets","title":"Secret Management Level 3 (Infisical / Doppler / Vault)","description":"Manajemen rahasia terpusat kelas tim/multi-VPS memakai secret manager dengan injeksi runtime, audit log akses, dan rotasi berkala","order":32,"provides":[],"requires":[],"conflicts":["ops/secrets/env-vps"],"auto_include":[]}]},{"key":"ops/_core","domain":"ops","group":"_core","title":"Core","description":"Pilihan untuk grup ops/_core.","multiple":false,"modules":[{"id":"ops/_core","domain":"ops","group":"_core","title":"Infra \u0026 Ops Core","description":"Standar inti operasional (struktur ops/, Docker hygiene, isolasi jaringan container, urutan deploy/rollback, aturan secret universal)","order":10,"provides":[],"requires":[],"conflicts":[],"auto_include":[]}]}]}],"allModules":[{"id":"backend/_core","domain":"backend","group":"_core","title":"Backend Core","description":"Standar inti backend (Docker packaging, konfigurasi fail-fast, logging JSON, healthcheck, keamanan boundary)","order":10,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"backend/framework/go-echo","domain":"backend","group":"framework","title":"Go + Echo","description":"HTTP layer tipis berbasis Go dan Echo dengan middleware terstruktur dan isolasi dari domain bisnis","order":20,"provides":["lang:go"],"requires":[],"conflicts":["backend/framework/go-chi","backend/framework/go-nethttp","backend/framework/go-gin","backend/framework/node-nestjs"],"auto_include":[]},{"id":"backend/framework/go-chi","domain":"backend","group":"framework","title":"Go + Chi","description":"Router HTTP ringan dan idiomatik berbasis net/http standar dengan go-chi/chi","order":21,"provides":["lang:go"],"requires":[],"conflicts":["backend/framework/go-echo","backend/framework/go-nethttp","backend/framework/go-gin","backend/framework/node-nestjs"],"auto_include":[]},{"id":"backend/framework/node-nestjs","domain":"backend","group":"framework","title":"Node.js + NestJS (TypeScript)","description":"Framework backend TypeScript terstruktur dengan modul DI NestJS, validasi DTO, dan exception filter terpusat","order":22,"provides":["lang:node"],"requires":[],"conflicts":["backend/framework/go-echo","backend/framework/go-chi","backend/framework/go-nethttp","backend/framework/go-gin"],"auto_include":[]},{"id":"backend/framework/go-nethttp","domain":"backend","group":"framework","title":"Go net/http (Standard Library 1.22+)","description":"HTTP layer murni tanpa framework eksternal memakai Go 1.22+ ServeMux routing (method + path parameter) dan middleware komposabel","order":23,"provides":["lang:go"],"requires":[],"conflicts":["backend/framework/go-echo","backend/framework/go-chi","backend/framework/go-gin","backend/framework/node-nestjs"],"auto_include":[]},{"id":"backend/framework/go-gin","domain":"backend","group":"framework","title":"Go + Gin","description":"HTTP layer performa tinggi berbasis Gin dengan mode produksi eksplisit, trusted proxies ketat, dan isolasi penuh dari service layer","order":24,"provides":["lang:go"],"requires":[],"conflicts":["backend/framework/go-echo","backend/framework/go-chi","backend/framework/go-nethttp","backend/framework/node-nestjs"],"auto_include":[]},{"id":"backend/topology/monolith-layered","domain":"backend","group":"topology","title":"Monolith Klasik (By-Layer)","description":"Struktur satu aplikasi backend yang dikelompokkan berdasarkan lapisan teknis (handler, service, repository) untuk proyek ringan/MVP","order":30,"provides":[],"requires":[],"conflicts":["backend/topology/modular-monolith","backend/topology/microservices"],"auto_include":[]},{"id":"backend/topology/modular-monolith","domain":"backend","group":"topology","title":"Modular Monolith","description":"Satu deployable backend (plus worker opsional) yang dipecah tegas per modul domain dengan batas enkapsulasi ketat","order":31,"provides":[],"requires":[],"conflicts":["backend/topology/monolith-layered","backend/topology/microservices"],"auto_include":[]},{"id":"backend/topology/microservices","domain":"backend","group":"topology","title":"Microservices","description":"Pemecahan backend menjadi beberapa layanan independen dengan batas data sendiri, kontrak antar-service eksplisit, dan distributed timeout/tracing","order":32,"provides":[],"requires":[],"conflicts":["backend/topology/monolith-layered","backend/topology/modular-monolith"],"auto_include":[]},{"id":"backend/pattern/three-layer","domain":"backend","group":"pattern","title":"Controller/Handler - Service - Repository (3-Layer)","description":"Pola kode internal 3 lapis dengan pemisahan tegas transport HTTP, aturan bisnis/transaksi, dan akses data","order":40,"provides":[],"requires":[],"conflicts":["backend/pattern/clean-architecture"],"auto_include":[]},{"id":"backend/pattern/clean-architecture","domain":"backend","group":"pattern","title":"Clean Architecture (Domain / Usecase / Adapter)","description":"Pola arsitektur dengan dependency inversion ketat (domain inti bebas infrastruktur, port interface dimiliki lapisan dalam, adapter di lapisan luar)","order":41,"provides":[],"requires":[],"conflicts":["backend/pattern/three-layer"],"auto_include":[]},{"id":"backend/testing/light","domain":"backend","group":"testing","title":"Testing Backend Ringan (MVP)","description":"Unit test terfokus pada logika bisnis kritis dan validasi boundary untuk kecepatan iterasi MVP","order":70,"provides":[],"requires":[],"conflicts":["backend/testing/standard","backend/testing/strict"],"auto_include":[]},{"id":"backend/testing/standard","domain":"backend","group":"testing","title":"Testing Backend Standar","description":"Kombinasi unit test service dan integration test terhadap database sungguhan untuk keandalan harian","order":71,"provides":[],"requires":[],"conflicts":["backend/testing/light","backend/testing/strict"],"auto_include":[]},{"id":"backend/testing/strict","domain":"backend","group":"testing","title":"Testing Backend Ketat (Production Critical)","description":"Unit test, integration testcontainers, uji konkurensi/race, uji negatif hak akses, dan smoke load test","order":72,"provides":[],"requires":[],"conflicts":["backend/testing/light","backend/testing/standard"],"auto_include":[]},{"id":"backend/monitoring/none","domain":"backend","group":"monitoring","title":"Monitoring Lokal (Structured Logs Only)","description":"Observabilitas ringan berbasis structured JSON logs dan healthcheck tanpa layanan eksternal berbayar","order":80,"provides":[],"requires":[],"conflicts":["backend/monitoring/sentry","backend/monitoring/metrics-stack"],"auto_include":[]},{"id":"backend/monitoring/sentry","domain":"backend","group":"monitoring","title":"Sentry (Error Tracking)","description":"Pelacakan error produksi dan stack trace terpusat memakai Sentry dengan scrub data sensitif","order":81,"provides":[],"requires":[],"conflicts":["backend/monitoring/none","backend/monitoring/metrics-stack"],"auto_include":[]},{"id":"backend/monitoring/metrics-stack","domain":"backend","group":"monitoring","title":"Metrics Stack (Prometheus + Sentry, opsional OpenTelemetry)","description":"Observabilitas produksi penuh dengan metrik Prometheus, pelacakan error Sentry, dan kesiapan tracing OpenTelemetry","order":82,"provides":[],"requires":[],"conflicts":["backend/monitoring/none","backend/monitoring/sentry"],"auto_include":[]},{"id":"bridges/conventions/_core","domain":"bridge","group":"_core","title":"Bridge Conventions Core","description":"Konvensi lintas-domain BE dan FE (Presigned URL upload, pagination Cursor/Offset, format error application/problem+json RFC 9457)","order":15,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"bridges/access/direct-api","domain":"bridge","group":"access","title":"Direct API (+ CORS)","description":"Browser memanggil endpoint API backend secara langsung lintas-origin dengan kebijakan CORS ketat","order":50,"provides":[],"requires":[],"conflicts":["bridges/access/bff","bridges/access/reverse-proxy","bridges/access/baas-direct"],"auto_include":[]},{"id":"bridges/access/bff","domain":"bridge","group":"access","title":"BFF (Backend-for-Frontend)","description":"Browser hanya berbicara ke server frontend (Next.js RSC/Route Handlers) yang meneruskan ke API backend di jaringan privat tanpa CORS","order":51,"provides":[],"requires":["fe:bff-capable"],"conflicts":["bridges/access/direct-api","bridges/access/reverse-proxy","bridges/access/baas-direct"],"auto_include":[]},{"id":"bridges/access/reverse-proxy","domain":"bridge","group":"access","title":"Reverse Proxy Same-Origin (/api/*)","description":"Frontend dan backend disajikan di bawah satu domain origin melalui reverse proxy dengan prefix /api/* tanpa CORS lintas-origin","order":52,"provides":[],"requires":[],"conflicts":["bridges/access/direct-api","bridges/access/bff","bridges/access/baas-direct"],"auto_include":[]},{"id":"bridges/access/baas-direct","domain":"bridge","group":"access","title":"BaaS Direct SDK (Supabase)","description":"Frontend mengakses database dan layanan BaaS langsung melalui SDK resmi dengan seluruh keamanan ditegakkan lewat RLS dan server/Edge Function untuk operasi privat","order":53,"provides":[],"requires":["db:supabase","database/isolation/rls"],"conflicts":["bridges/access/direct-api","bridges/access/bff","bridges/access/reverse-proxy"],"auto_include":[]},{"id":"bridges/protocol/rest-code-first","domain":"bridge","group":"protocol","title":"REST JSON (Code-First)","description":"API REST JSON dengan implementasi kode sebagai sumber utama ditambah dokumentasi/validasi skema ringan","order":55,"provides":[],"requires":[],"conflicts":["bridges/protocol/rest-contract-first","bridges/protocol/graphql","bridges/protocol/trpc","bridges/protocol/grpc-connect"],"auto_include":[]},{"id":"bridges/protocol/rest-contract-first","domain":"bridge","group":"protocol","title":"REST JSON (Contract-First OpenAPI)","description":"Spesifikasi OpenAPI di contracts/ menjadi sumber kebenaran tunggal dengan codegen server/klien dan Contract-First PR di CI","order":56,"provides":[],"requires":[],"conflicts":["bridges/protocol/rest-code-first","bridges/protocol/graphql","bridges/protocol/trpc","bridges/protocol/grpc-connect"],"auto_include":[]},{"id":"bridges/protocol/graphql","domain":"bridge","group":"protocol","title":"GraphQL (Schema + DataLoader + Codegen)","description":"API GraphQL bertipe ketat dengan DataLoader anti N+1, pembatasan kedalaman/kompleksitas query, dan codegen klien","order":57,"provides":[],"requires":[],"conflicts":["bridges/protocol/rest-code-first","bridges/protocol/rest-contract-first","bridges/protocol/trpc","bridges/protocol/grpc-connect"],"auto_include":[]},{"id":"bridges/protocol/trpc","domain":"bridge","group":"protocol","title":"tRPC (End-to-End TypeScript RPC)","description":"Kontrak API end-to-end type-safe penuh di monorepo TypeScript tanpa codegen manual, khusus backend Node.js","order":58,"provides":[],"requires":["lang:node"],"conflicts":["bridges/protocol/rest-code-first","bridges/protocol/rest-contract-first","bridges/protocol/graphql","bridges/protocol/grpc-connect"],"auto_include":[]},{"id":"bridges/protocol/grpc-connect","domain":"bridge","group":"protocol","title":"gRPC / ConnectRPC (Protobuf + Buf)","description":"Kontrak API berbasis Protobuf (.proto) yang dikelola Buf dengan ConnectRPC yang kompatibel langsung dengan browser dan gRPC standar","order":59,"provides":[],"requires":[],"conflicts":["bridges/protocol/rest-code-first","bridges/protocol/rest-contract-first","bridges/protocol/graphql","bridges/protocol/trpc"],"auto_include":[]},{"id":"bridges/auth/db-session-cookie","domain":"bridge","group":"auth","title":"DB Session + HttpOnly Cookie","description":"Sesi stateful di database (hash SHA-256) dikirim lewat cookie HttpOnly Secure SameSite dengan pencabutan instan","order":60,"provides":[],"requires":[],"conflicts":["bridges/auth/jwt-cookie","bridges/auth/jwt-bearer","bridges/auth/managed-oauth-oidc"],"auto_include":[]},{"id":"bridges/auth/jwt-cookie","domain":"bridge","group":"auth","title":"JWT (Access + Refresh) via HttpOnly Cookie","description":"Access token JWT berumur pendek dan refresh token terotasi dikirim melalui cookie HttpOnly dengan proteksi CSRF dan deteksi reuse","order":61,"provides":[],"requires":[],"conflicts":["bridges/auth/db-session-cookie","bridges/auth/jwt-bearer","bridges/auth/managed-oauth-oidc"],"auto_include":[]},{"id":"bridges/auth/jwt-bearer","domain":"bridge","group":"auth","title":"JWT via Header Authorization Bearer","description":"Autentikasi stateless berbasis Access JWT pada header Authorization Bearer untuk SPA Direct API atau klien non-browser","order":62,"provides":[],"requires":[],"conflicts":["bridges/auth/db-session-cookie","bridges/auth/jwt-cookie","bridges/auth/managed-oauth-oidc"],"auto_include":[]},{"id":"bridges/auth/managed-oauth-oidc","domain":"bridge","group":"auth","title":"Managed Auth / OAuth / OIDC","description":"Autentikasi terkelola melalui penyedia identitas (Supabase Auth, Clerk, Auth0, Google OIDC) dengan verifikasi klaim server-side","order":63,"provides":[],"requires":[],"conflicts":["bridges/auth/db-session-cookie","bridges/auth/jwt-cookie","bridges/auth/jwt-bearer"],"auto_include":[]},{"id":"bridges/conventions/json-snake-case","domain":"bridge","group":"conventions","title":"Konvensi Key JSON snake_case","description":"Seluruh payload JSON request, response, dan query param menggunakan snake_case konsisten dengan kolom database","order":65,"provides":[],"requires":[],"conflicts":["bridges/conventions/json-camel-case"],"auto_include":[]},{"id":"bridges/conventions/json-camel-case","domain":"bridge","group":"conventions","title":"Konvensi Key JSON camelCase","description":"Seluruh payload JSON request dan response API menggunakan camelCase idiomatik TypeScript/JavaScript","order":66,"provides":[],"requires":[],"conflicts":["bridges/conventions/json-snake-case"],"auto_include":[]},{"id":"bridges/realtime/none","domain":"bridge","group":"realtime","title":"Tanpa Realtime (Request-Response Standar)","description":"Komunikasi penuh request-response tanpa koneksi persisten SSE/WebSocket maupun polling otomatis","order":68,"provides":[],"requires":[],"conflicts":["bridges/realtime/polling","bridges/realtime/sse","bridges/realtime/websocket"],"auto_include":[]},{"id":"bridges/realtime/polling","domain":"bridge","group":"realtime","title":"Polling Terkendali","description":"Pembaruan status periodik ringan dengan backoff, pause saat tab tidak aktif, dan dukungan ETag/conditional GET","order":69,"provides":[],"requires":[],"conflicts":["bridges/realtime/none"],"auto_include":[]},{"id":"bridges/realtime/sse","domain":"bridge","group":"realtime","title":"SSE (Server-Sent Events)","description":"Streaming event satu arah server-ke-klien memakai SSE dengan Last-Event-ID, reconnect backoff, heartbeat, dan non-buffering proxy","order":70,"provides":[],"requires":[],"conflicts":["bridges/realtime/none"],"auto_include":[]},{"id":"bridges/realtime/websocket","domain":"bridge","group":"realtime","title":"WebSocket (Bidirectional Realtime)","description":"Komunikasi dua arah berlatensi rendah memakai WebSocket dengan autentikasi handshake aman, ping/pong heartbeat, backpressure, dan konfigurasi proxy Upgrade","order":71,"provides":[],"requires":[],"conflicts":["bridges/realtime/none"],"auto_include":[]},{"id":"database/_core","domain":"database","group":"_core","title":"Database Core","description":"Standar inti database (UUID v7, konvensi snake_case, anti-float uang, text+CHECK, disiplin migrasi dan data)","order":10,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"database/engine/postgres-vps","domain":"database","group":"engine","title":"PostgreSQL Self-Hosted (VPS)","description":"PostgreSQL yang di-host mandiri di VPS dengan isolasi jaringan privat, ekstensi dasar, dan backup pg_dump/PITR","order":20,"provides":["db:postgres-like"],"requires":[],"conflicts":["database/engine/sqlite-local","database/engine/supabase"],"auto_include":[]},{"id":"database/engine/sqlite-local","domain":"database","group":"engine","title":"SQLite Lokal (WAL Mode)","description":"Database SQLite berbasis file lokal dengan WAL mode, single-writer discipline, dan backup snapshot/Litestream","order":21,"provides":["db:sqlite"],"requires":[],"conflicts":["database/engine/postgres-vps","database/engine/supabase"],"auto_include":[]},{"id":"database/engine/supabase","domain":"database","group":"engine","title":"Supabase (Managed PostgreSQL)","description":"PostgreSQL terkelola berbasis Supabase dengan disiplin migrasi CLI, pemisahan staging/prod, dan aturan kunci anon vs service_role","order":22,"provides":["db:postgres-like","db:supabase"],"requires":[],"conflicts":["database/engine/postgres-vps","database/engine/sqlite-local"],"auto_include":[]},{"id":"database/access/go-sqlc","domain":"database","group":"access","title":"Go sqlc + pgx","description":"Lapisan akses data SQL-first bertipe statis di Go memakai sqlc dan driver pgx/v5 tanpa ORM","order":30,"provides":[],"requires":["lang:go"],"conflicts":["database/access/go-raw","database/access/go-gorm","database/access/go-ent","database/access/go-query-builder","database/access/node-prisma","database/access/node-drizzle","database/access/node-typeorm","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/go-raw","domain":"database","group":"access","title":"Go Raw SQL (pgx / database/sql)","description":"Akses data SQL eksplisit ringan memakai database/sql atau pgx langsung di lapisan repository Go","order":31,"provides":[],"requires":["lang:go"],"conflicts":["database/access/go-sqlc","database/access/go-gorm","database/access/go-ent","database/access/go-query-builder","database/access/node-prisma","database/access/node-drizzle","database/access/node-typeorm","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/node-prisma","domain":"database","group":"access","title":"Node.js Prisma ORM","description":"Akses data type-safe di TypeScript/NestJS menggunakan Prisma Client dengan disiplin select eksplisit dan pencegahan N+1","order":32,"provides":[],"requires":["lang:node"],"conflicts":["database/access/go-sqlc","database/access/go-raw","database/access/go-gorm","database/access/go-ent","database/access/go-query-builder","database/access/node-drizzle","database/access/node-typeorm","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/go-gorm","domain":"database","group":"access","title":"Go GORM","description":"Akses data Go berbasis GORM dengan larangan AutoMigrate di produksi, proteksi N+1, pemisahan model DB vs domain, dan transaksi eksplisit","order":33,"provides":[],"requires":["lang:go"],"conflicts":["database/access/go-sqlc","database/access/go-raw","database/access/go-ent","database/access/go-query-builder","database/access/node-prisma","database/access/node-drizzle","database/access/node-typeorm","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/go-ent","domain":"database","group":"access","title":"Go Ent (Entity Framework)","description":"Akses data codegen graph-based type-safe di Go memakai Ent dengan definisi skema eksplisit, eager loading terukur, dan transaksi tx","order":34,"provides":[],"requires":["lang:go"],"conflicts":["database/access/go-sqlc","database/access/go-raw","database/access/go-gorm","database/access/go-query-builder","database/access/node-prisma","database/access/node-drizzle","database/access/node-typeorm","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/go-query-builder","domain":"database","group":"access","title":"Go Query Builder (Squirrel / Jet)","description":"Penyusunan query SQL dinamis yang aman dan terstruktur di Go menggunakan Squirrel atau Jet tanpa raw string concatenation","order":35,"provides":[],"requires":["lang:go"],"conflicts":["database/access/go-sqlc","database/access/go-raw","database/access/go-gorm","database/access/go-ent","database/access/node-prisma","database/access/node-drizzle","database/access/node-typeorm","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/node-drizzle","domain":"database","group":"access","title":"Node.js Drizzle ORM","description":"Lapisan akses data TypeScript SQL-like ringan dan type-safe memakai Drizzle ORM dengan migrasi eksplisit dan proyeksi kolom ketat","order":36,"provides":[],"requires":["lang:node"],"conflicts":["database/access/go-sqlc","database/access/go-raw","database/access/go-gorm","database/access/go-ent","database/access/go-query-builder","database/access/node-prisma","database/access/node-typeorm","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/node-typeorm","domain":"database","group":"access","title":"Node.js TypeORM","description":"Akses data TypeScript berbasis Data Mapper TypeORM di NestJS dengan synchronize=false wajib, proyeksi kolom aman, dan QueryRunner transaksi","order":37,"provides":[],"requires":["lang:node"],"conflicts":["database/access/go-sqlc","database/access/go-raw","database/access/go-gorm","database/access/go-ent","database/access/go-query-builder","database/access/node-prisma","database/access/node-drizzle","database/access/node-kysely"],"auto_include":[]},{"id":"database/access/node-kysely","domain":"database","group":"access","title":"Node.js Kysely (Type-Safe SQL Query Builder)","description":"Query builder SQL murni bertipe statis di TypeScript memakai Kysely tanpa magic ORM, dengan tipe tabel tergenerate dan transaksi eksplisit","order":38,"provides":[],"requires":["lang:node"],"conflicts":["database/access/go-sqlc","database/access/go-raw","database/access/go-gorm","database/access/go-ent","database/access/go-query-builder","database/access/node-prisma","database/access/node-drizzle","database/access/node-typeorm"],"auto_include":[]},{"id":"database/isolation/single-role","domain":"database","group":"isolation","title":"Single Role (1 Connection Pool)","description":"Isolasi akses sederhana memakai 1 role aplikasi runtime terpisah dari role migrasi/admin dengan otorisasi penuh di service layer","order":40,"provides":[],"requires":[],"conflicts":["database/isolation/multi-role","database/isolation/rls"],"auto_include":[]},{"id":"database/isolation/multi-role","domain":"database","group":"isolation","title":"Multi-Role Isolation (db_owner + svc_*)","description":"Pemisahan ketat role database per audiens/layanan (db_owner khusus migrasi, svc_* runtime dengan prinsip least privilege dan uji negatif)","order":41,"provides":[],"requires":["db:postgres-like"],"conflicts":["database/isolation/single-role","database/isolation/rls"],"auto_include":[]},{"id":"database/isolation/rls","domain":"database","group":"isolation","title":"Row Level Security (RLS)","description":"Isolasi akses per baris di level PostgreSQL dengan ENABLE/FORCE ROW LEVEL SECURITY, policy eksplisit, dan konteks klaim/sesi","order":42,"provides":[],"requires":["db:postgres-like"],"conflicts":["database/isolation/single-role","database/isolation/multi-role"],"auto_include":[]},{"id":"database/schema/single-schema","domain":"database","group":"schema","title":"Single Schema (public / default)","description":"Seluruh tabel berada di satu skema default (public pada Postgres/Supabase atau default SQLite) dengan penamaan tabel yang bersih","order":45,"provides":[],"requires":[],"conflicts":["database/schema/multi-schema"],"auto_include":[]},{"id":"database/schema/multi-schema","domain":"database","group":"schema","title":"Multi-Schema Modular (Per Domain)","description":"Pemisahan tabel PostgreSQL ke dalam skema khusus per modul domain untuk menegakkan data boundary dan hak akses ketat","order":46,"provides":[],"requires":["db:postgres-like"],"conflicts":["database/schema/single-schema"],"auto_include":[]},{"id":"database/tenancy/single-tenant","domain":"database","group":"tenancy","title":"Single-Tenant","description":"Satu organisasi/platform bersama tanpa kolom tenant_id global, dengan isolasi kepemilikan per user_id","order":50,"provides":[],"requires":[],"conflicts":["database/tenancy/multi-tenant"],"auto_include":[]},{"id":"database/tenancy/multi-tenant","domain":"database","group":"tenancy","title":"Multi-Tenant (Shared DB + tenant_id)","description":"Isolasi data antar organisasi/workspace dengan kolom tenant_id wajib terindeks, filter di setiap query/policy, dan uji lintas-tenant","order":51,"provides":[],"requires":[],"conflicts":["database/tenancy/single-tenant"],"auto_include":[]},{"id":"database/deletion/soft-delete","domain":"database","group":"deletion","title":"Soft Delete (deleted_at + Partial Unique Index)","description":"Penghapusan logis memakai deleted_at dengan indeks unik parsial, konsistensi filter query, dan prosedur anonimisasi PII akun","order":55,"provides":[],"requires":[],"conflicts":["database/deletion/hard-delete"],"auto_include":[]},{"id":"database/deletion/hard-delete","domain":"database","group":"deletion","title":"Hard Delete + Anonimisasi Akun","description":"Penghapusan fisik langsung untuk entitas biasa dengan aturan FK eksplisit, disertai anonimisasi akun (bukan soft-delete global) untuk entitas historis/finansial","order":56,"provides":[],"requires":[],"conflicts":["database/deletion/soft-delete"],"auto_include":[]},{"id":"database/migration/goose","domain":"database","group":"migration","title":"Migrasi SQL-First (goose)","description":"Migrasi skema SQL murni berbasis goose (forward-only, expand-contract 3 tahap, dieksekusi terpisah sebelum app start)","order":60,"provides":[],"requires":[],"conflicts":["database/migration/prisma-migrate","database/migration/golang-migrate","database/migration/dbmate","database/migration/typeorm-migration"],"auto_include":[]},{"id":"database/migration/prisma-migrate","domain":"database","group":"migration","title":"Migrasi ORM-Driven (Prisma Migrate)","description":"Migrasi skema terkelola berbasis Prisma Migrate (migrate dev di lokal, migrate deploy terpisah di produksi, expand-contract 3 tahap)","order":61,"provides":[],"requires":["database/access/node-prisma"],"conflicts":["database/migration/goose","database/migration/golang-migrate","database/migration/dbmate","database/migration/typeorm-migration"],"auto_include":[]},{"id":"database/migration/golang-migrate","domain":"database","group":"migration","title":"Migrasi SQL-First (golang-migrate)","description":"Migrasi SQL berbasis pasangan file .up.sql/.down.sql memakai golang-migrate dengan disiplin forward-only di produksi dan penanganan dirty state","order":62,"provides":[],"requires":[],"conflicts":["database/migration/goose","database/migration/prisma-migrate","database/migration/dbmate","database/migration/typeorm-migration"],"auto_include":[]},{"id":"database/migration/dbmate","domain":"database","group":"migration","title":"Migrasi SQL-First (dbmate)","description":"Tool migrasi SQL lintas-bahasa (Go/Node) berbasis dbmate dengan timestamp file, schema.sql snapshot opsional, dan eksekusi terpisah di deploy","order":63,"provides":[],"requires":[],"conflicts":["database/migration/goose","database/migration/prisma-migrate","database/migration/golang-migrate","database/migration/typeorm-migration"],"auto_include":[]},{"id":"database/migration/typeorm-migration","domain":"database","group":"migration","title":"Migrasi ORM-Driven (TypeORM Migration)","description":"Migrasi terkelola berbasis TypeORM CLI (migration:generate + review manual + migration:run terpisah sebelum app start)","order":64,"provides":[],"requires":["database/access/node-typeorm"],"conflicts":["database/migration/goose","database/migration/prisma-migrate","database/migration/golang-migrate","database/migration/dbmate"],"auto_include":[]},{"id":"database/timestamp/db-trigger","domain":"database","group":"timestamp","title":"Strategi updated_at via Trigger Database","description":"Pembaruan kolom updated_at otomatis di level PostgreSQL memakai fungsi trigger bersama set_updated_at()","order":65,"provides":[],"requires":["db:postgres-like"],"conflicts":["database/timestamp/app-managed"],"auto_include":[]},{"id":"database/timestamp/app-managed","domain":"database","group":"timestamp","title":"Strategi updated_at Dikelola ORM / Aplikasi","description":"Pembaruan kolom updated_at UTC secara eksplisit di lapisan ORM (@updatedAt) atau helper repository/clock aplikasi","order":66,"provides":[],"requires":[],"conflicts":["database/timestamp/db-trigger"],"auto_include":[]},{"id":"database/cache-jobs/none","domain":"database","group":"cache-jobs","title":"Tanpa Cache / Broker Eksternal","description":"Arsitektur ramping tanpa Redis atau broker antrean eksternal, memanfaatkan database langsung dan cache in-memory terbatas","order":70,"provides":[],"requires":[],"conflicts":["database/cache-jobs/db-queue-river","database/cache-jobs/redis-valkey"],"auto_include":[]},{"id":"database/cache-jobs/db-queue-river","domain":"database","group":"cache-jobs","title":"DB-Backed Queue (River di PostgreSQL)","description":"Antrean pekerjaan latar belakang transaksional di atas PostgreSQL menggunakan River tanpa perlu Redis/broker terpisah","order":71,"provides":[],"requires":["db:postgres-like","lang:go"],"conflicts":["database/cache-jobs/none","database/cache-jobs/redis-valkey"],"auto_include":[]},{"id":"database/cache-jobs/redis-valkey","domain":"database","group":"cache-jobs","title":"Redis / Valkey (Caching, Rate Limit \u0026 Queue)","description":"Lapisan cache berkecepatan tinggi, rate limiting terdistribusi, dan background job queue (BullMQ/Asynq) di atas Redis atau Valkey","order":72,"provides":[],"requires":[],"conflicts":["database/cache-jobs/none","database/cache-jobs/db-queue-river"],"auto_include":[]},{"id":"database/discipline/light","domain":"database","group":"discipline","title":"Disiplin Performa \u0026 Uji DB Ringan","description":"Seed dasar idempoten, indeks FK/query utama, dan verifikasi migrasi bersih dari database kosong untuk MVP","order":80,"provides":[],"requires":[],"conflicts":["database/discipline/strict"],"auto_include":[]},{"id":"database/discipline/strict","domain":"database","group":"discipline","title":"Disiplin Performa \u0026 Uji DB Ketat","description":"Seed idempoten, generator seed-load realistis, wajib EXPLAIN (ANALYZE, BUFFERS) jalur panas, dan uji negatif hak akses di CI","order":81,"provides":[],"requires":[],"conflicts":["database/discipline/light"],"auto_include":[]},{"id":"database/addons/connection-pooler","domain":"database","group":"addons","title":"Connection Pooler (PgBouncer / Supavisor)","description":"Pooling koneksi PostgreSQL di mode transaksi dengan pemisahan DIRECT_URL untuk migrasi dan penanganan batasan prepared statement/session state","order":85,"provides":[],"requires":["db:postgres-like"],"conflicts":[],"auto_include":[]},{"id":"database/addons/read-write-split","domain":"database","group":"addons","title":"Read/Write Split (Primary + Read Replica)","description":"Pemisahan trafik tulis ke primary dan trafik baca berat/analitik ke read replica dengan jaminan read-after-write consistency","order":86,"provides":[],"requires":["db:postgres-like"],"conflicts":[],"auto_include":[]},{"id":"database/addons/audit-log-ledger","domain":"database","group":"addons","title":"Append-Only Audit Log \u0026 Ledger","description":"Tabel jejak audit dan buku besar finansial bersifat append-only dengan REVOKE UPDATE/DELETE serta trigger anti-modifikasi","order":87,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"database/addons/column-encryption","domain":"database","group":"addons","title":"Enkripsi Kolom Sensitif (AES-256-GCM + Key Rotation)","description":"Enkripsi tingkat aplikasi untuk kolom rahasia (bytea + enc_key_id) dengan kunci terpisah dari database dan backup DB","order":88,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"frontend/_core","domain":"frontend","group":"_core","title":"Frontend Core","description":"Standar inti frontend (pnpm, Atomic Design, folder-per-komponen, Search-Before-Create, 3 state wajib, mobile-first, a11y, keamanan render)","order":10,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"frontend/framework/nextjs","domain":"frontend","group":"framework","title":"Next.js (App Router)","description":"Framework React SSR/RSC berbasis App Router dengan batas Server vs Client Islands, Route Groups, dan kesiapan BFF","order":20,"provides":["fe:react","fe:bff-capable"],"requires":[],"conflicts":["frontend/framework/react-vite","frontend/framework/native-web"],"auto_include":[]},{"id":"frontend/framework/react-vite","domain":"frontend","group":"framework","title":"React + Vite (SPA)","description":"Single-Page Application React + TypeScript berbasis Vite dengan code-splitting rute dan pemisahan env klien","order":21,"provides":["fe:react"],"requires":[],"conflicts":["frontend/framework/nextjs","frontend/framework/native-web"],"auto_include":[]},{"id":"frontend/framework/native-web","domain":"frontend","group":"framework","title":"Native HTML / CSS / JS (Vanilla Modular)","description":"Frontend tanpa framework React/JSX memakai ES Modules standar, Web Components opsional, dan struktur Atomic non-JSX","order":22,"provides":[],"requires":[],"conflicts":["frontend/framework/nextjs","frontend/framework/react-vite"],"auto_include":[]},{"id":"frontend/topology/single-app","domain":"frontend","group":"topology","title":"Single App","description":"Satu aplikasi frontend terpadu di dalam folder frontend/ pada monorepo tanpa overhead multi-app workspace","order":30,"provides":[],"requires":[],"conflicts":["frontend/topology/multi-app-monorepo","frontend/topology/mfe-isolated","frontend/topology/mfe-shared"],"auto_include":[]},{"id":"frontend/topology/multi-app-monorepo","domain":"frontend","group":"topology","title":"Multi-App Monorepo (pnpm Workspace)","description":"Beberapa aplikasi frontend independen dalam satu pnpm workspace dengan batas paket bersama (packages/*) yang ketat dan terukur","order":31,"provides":[],"requires":[],"conflicts":["frontend/topology/single-app","frontend/topology/mfe-isolated","frontend/topology/mfe-shared"],"auto_include":[]},{"id":"frontend/topology/mfe-isolated","domain":"frontend","group":"topology","title":"Micro-Frontend Terisolasi Penuh (Zero Internal Shared Package)","description":"Beberapa aplikasi frontend otonom penuh tanpa shared package internal antar-app agar deployment dan upgrade framework 100% independen","order":32,"provides":[],"requires":[],"conflicts":["frontend/topology/single-app","frontend/topology/multi-app-monorepo","frontend/topology/mfe-shared"],"auto_include":[]},{"id":"frontend/topology/mfe-shared","domain":"frontend","group":"topology","title":"Micro-Frontend dengan Shared Package Terbatas","description":"Micro-frontend multi-host/multi-app dengan deployment independen dan paket bersama terbatas khusus UI primitif, kontrak API, dan auth helper","order":33,"provides":[],"requires":[],"conflicts":["frontend/topology/single-app","frontend/topology/multi-app-monorepo","frontend/topology/mfe-isolated"],"auto_include":[]},{"id":"frontend/styling/css-modules","domain":"frontend","group":"styling","title":"CSS Modules","description":"Styling scoped per komponen dengan pasangan .module.css di dalam folder komponen dan token CSS global terpusat","order":40,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"frontend/styling/tailwind","domain":"frontend","group":"styling","title":"Tailwind CSS (+ Primitif Radix / shadcn)","description":"Utility-first styling berbasis Tailwind CSS dengan design tokens semantik dan komponen aksesibel berbasis Radix/shadcn","order":41,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"frontend/state/rsc-server-fetch","domain":"frontend","group":"state","title":"RSC Server Fetch (Next.js)","description":"Pengambilan data awal di React Server Components dengan strategi cache eksplisit, Suspense streaming, dan invalidasi terarah","order":45,"provides":[],"requires":["frontend/framework/nextjs"],"conflicts":[],"auto_include":[]},{"id":"frontend/state/tanstack-query","domain":"frontend","group":"state","title":"TanStack Query (Server State Klien)","description":"Pengelolaan server state asinkron di klien memakai TanStack Query dengan query key factory terpusat dan invalidasi mutasi rapi","order":46,"provides":[],"requires":["fe:react"],"conflicts":[],"auto_include":[]},{"id":"frontend/state/rhf-zod","domain":"frontend","group":"state","title":"React Hook Form + Zod","description":"Pengelolaan form interaktif yang aksesibel dan type-safe memakai React Hook Form dengan skema validasi Zod","order":47,"provides":[],"requires":["fe:react"],"conflicts":[],"auto_include":[]},{"id":"frontend/state/global-store","domain":"frontend","group":"state","title":"Client State Global (Zustand / Redux Toolkit)","description":"Pengelolaan client UI state lintas-komponen yang terisolasi dari server state, bebas kebocoran antar-request SSR, dan bebas token rahasia","order":48,"provides":[],"requires":["fe:react"],"conflicts":[],"auto_include":[]},{"id":"frontend/testing/light","domain":"frontend","group":"testing","title":"Testing Frontend Ringan (MVP)","description":"Unit test terfokus pada utility kritis, validasi skema Zod, dan parser/adapter API untuk iterasi cepat MVP","order":70,"provides":[],"requires":[],"conflicts":["frontend/testing/standard","frontend/testing/strict"],"auto_include":[]},{"id":"frontend/testing/standard","domain":"frontend","group":"testing","title":"Testing Frontend Standar (Vitest + Testing Library)","description":"Unit test logika dan component test berbasis perilaku pengguna memakai Vitest + React Testing Library","order":71,"provides":[],"requires":[],"conflicts":["frontend/testing/light","frontend/testing/strict"],"auto_include":[]},{"id":"frontend/testing/strict","domain":"frontend","group":"testing","title":"Testing Frontend Ketat (Vitest + Testing Library + Playwright E2E)","description":"Cakupan penuh unit/component test, Playwright E2E alur kritis, uji keamanan sanitasi XSS, dan verifikasi aksesibilitas/offline","order":72,"provides":[],"requires":[],"conflicts":["frontend/testing/light","frontend/testing/standard"],"auto_include":[]},{"id":"frontend/deploy/docker","domain":"frontend","group":"deploy","title":"Deploy Frontend via Docker","description":"Packaging frontend sebagai container Docker multi-stage non-root (Next.js standalone atau static Vite) di belakang reverse proxy VPS","order":80,"provides":[],"requires":[],"conflicts":["frontend/deploy/vercel","frontend/deploy/vps-direct","frontend/deploy/cloudflare"],"auto_include":[]},{"id":"frontend/deploy/vercel","domain":"frontend","group":"deploy","title":"Deploy Frontend via Vercel","description":"Hosting terkelola di Vercel dengan preview deployment per PR, pemisahan env Preview vs Production, dan auto-include platform secrets","order":81,"provides":[],"requires":[],"conflicts":["frontend/deploy/docker","frontend/deploy/vps-direct","frontend/deploy/cloudflare"],"auto_include":["ops/secrets/platform-managed"]},{"id":"frontend/deploy/vps-direct","domain":"frontend","group":"deploy","title":"Deploy Frontend Langsung di VPS (Nginx / Node / PM2)","description":"Penyajian frontend langsung di host VPS melalui Nginx statis atau proses Node.js terkelola PM2/systemd di belakang reverse proxy","order":82,"provides":[],"requires":[],"conflicts":["frontend/deploy/docker","frontend/deploy/vercel","frontend/deploy/cloudflare"],"auto_include":[]},{"id":"frontend/deploy/cloudflare","domain":"frontend","group":"deploy","title":"Deploy Frontend via Cloudflare Pages / Workers","description":"Hosting edge global memakai Cloudflare Pages atau Workers (OpenNext/Wrangler) dengan pemisahan env Preview vs Production dan auto-include platform secrets","order":83,"provides":[],"requires":[],"conflicts":["frontend/deploy/docker","frontend/deploy/vercel","frontend/deploy/vps-direct"],"auto_include":["ops/secrets/platform-managed"]},{"id":"frontend/addons/single-locale","domain":"frontend","group":"addons","title":"Single Locale (1 Bahasa Tanpa Framework i18n)","description":"Sentralisasi teks UI dan format lokal dalam satu bahasa secara rapi tanpa overhead library i18n penuh","order":85,"provides":[],"requires":[],"conflicts":["frontend/addons/i18n"],"auto_include":[]},{"id":"frontend/addons/rich-content","domain":"frontend","group":"addons","title":"Rich-Content Renderer Aman (Markdown + KaTeX)","description":"Satu komponen renderer terpusat untuk Markdown dan rumus matematika KaTeX dengan sanitasi ketat, trust=false, dan isolasi error","order":86,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"frontend/addons/offline-indexeddb","domain":"frontend","group":"addons","title":"Offline Resilience (Antrean IndexedDB)","description":"Penyimpanan draft/mutasi lokal tahan putus jaringan memakai IndexedDB dengan sequence/idempotensi dan flush otomatis saat pulih atau pagehide","order":87,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"frontend/addons/i18n","domain":"frontend","group":"addons","title":"Multi-Bahasa (i18n)","description":"Dukungan multi-bahasa terstruktur dengan kamus bertipe, fallback locale, pemformatan Intl konsisten, dan routing locale","order":88,"provides":[],"requires":[],"conflicts":["frontend/addons/single-locale"],"auto_include":[]},{"id":"git/_core","domain":"git","group":"_core","title":"Git \u0026 CI/CD Core","description":"Standar inti Git (monorepo, Conventional Commits bottom-up, GitHub Actions path-based, SemVer + CHANGELOG + anti :latest, gating coding agent)","order":10,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"git/branching/main-staging","domain":"git","group":"branching","title":"Branching main + staging","description":"Alur dua branch persisten (main untuk produksi, staging untuk integrasi) dengan feature branch pendek dari staging","order":20,"provides":[],"requires":[],"conflicts":["git/branching/trunk-main"],"auto_include":[]},{"id":"git/branching/trunk-main","domain":"git","group":"branching","title":"Trunk-Based Development (main + feature branch pendek)","description":"Satu branch utama main yang selalu siap deploy dengan feature branch berumur pendek (jam sampai 1-2 hari)","order":21,"provides":[],"requires":[],"conflicts":["git/branching/main-staging"],"auto_include":[]},{"id":"git/team/solo","domain":"git","group":"team","title":"Tim Solo / Kecil (PR \u0026 Self-Review Ringan)","description":"Alur review cepat tanpa CODEOWNERS kompleks, mengandalkan cek CI otomatis dan self-review checklist sebelum merge","order":30,"provides":[],"requires":[],"conflicts":["git/team/multi-role"],"auto_include":[]},{"id":"git/team/multi-role","domain":"git","group":"team","title":"Tim Multi-Role (CODEOWNERS \u0026 Review Lintas Domain)","description":"Kepemilikan kode per path melalui .github/CODEOWNERS dengan review wajib lintas peran untuk kontrak, skema DB, dan infrastruktur","order":31,"provides":[],"requires":[],"conflicts":["git/team/solo"],"auto_include":[]},{"id":"git/versioning/unified","domain":"git","group":"versioning","title":"Unified Versioning (Satu Tag SemVer Monorepo)","description":"Satu versi SemVer bersama (vMAJOR.MINOR.PATCH) untuk seluruh monorepo dengan satu CHANGELOG.md terpadu","order":40,"provides":[],"requires":[],"conflicts":["git/versioning/scoped"],"auto_include":[]},{"id":"git/versioning/scoped","domain":"git","group":"versioning","title":"Scoped Versioning (Tag Independen per Unit)","description":"Versi SemVer independen per layanan atau aplikasi monorepo (backend@1.0.0, frontend/web@1.0.0) dengan changelog terkelompok per unit","order":41,"provides":[],"requires":[],"conflicts":["git/versioning/unified"],"auto_include":[]},{"id":"ops/_core","domain":"ops","group":"_core","title":"Infra \u0026 Ops Core","description":"Standar inti operasional (struktur ops/, Docker hygiene, isolasi jaringan container, urutan deploy/rollback, aturan secret universal)","order":10,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"ops/proxy/caddy","domain":"ops","group":"proxy","title":"Reverse Proxy Caddy","description":"Reverse proxy VPS berbasis Caddy dengan auto-HTTPS/TLS, header forwarding aman, dan pemisahan jalur layanan","order":20,"provides":[],"requires":[],"conflicts":["ops/proxy/nginx","ops/proxy/none"],"auto_include":[]},{"id":"ops/proxy/nginx","domain":"ops","group":"proxy","title":"Reverse Proxy Nginx","description":"Reverse proxy VPS berbasis Nginx dengan TLS ketat, forwarding header eksplisit, batas upload, dan kontrol buffering","order":21,"provides":[],"requires":[],"conflicts":["ops/proxy/caddy","ops/proxy/none"],"auto_include":[]},{"id":"ops/proxy/none","domain":"ops","group":"proxy","title":"Tanpa Reverse Proxy VPS (Platform Edge Managed)","description":"Tidak mengelola reverse proxy mandiri di VPS karena seluruh terminasi TLS dan routing ditangani platform hosting terkelola","order":22,"provides":[],"requires":[],"conflicts":["ops/proxy/caddy","ops/proxy/nginx"],"auto_include":[]},{"id":"ops/secrets/env-vps","domain":"ops","group":"secrets","title":"Secret Management Level 1 (Env VPS + GitHub Secrets)","description":"Pengelolaan rahasia untuk server VPS memakai .env lokal, GitHub Environment Secrets, dan file .env.prod chmod 600 / Docker Secrets","order":30,"provides":[],"requires":[],"conflicts":["ops/secrets/secret-manager"],"auto_include":[]},{"id":"ops/secrets/platform-managed","domain":"ops","group":"secrets","title":"Secret Management Level 2 (Platform-Managed Env)","description":"Pengelolaan secret melalui dashboard/CLI platform terkelola (Vercel Environment Variables / Cloudflare Wrangler Secrets)","order":31,"provides":[],"requires":[],"conflicts":[],"auto_include":[]},{"id":"ops/secrets/secret-manager","domain":"ops","group":"secrets","title":"Secret Management Level 3 (Infisical / Doppler / Vault)","description":"Manajemen rahasia terpusat kelas tim/multi-VPS memakai secret manager dengan injeksi runtime, audit log akses, dan rotasi berkala","order":32,"provides":[],"requires":[],"conflicts":["ops/secrets/env-vps"],"auto_include":[]}]}</script>
+  <script>
+    (function () {
+      "use strict";
+
+      const dataEl = document.getElementById("catalog-data");
+      const CATALOG = JSON.parse(dataEl.textContent || "{}");
+      const MODULE_MAP = new Map(CATALOG.allModules.map((m) => [m.id, m]));
+
+      const state = {
+        activeDomains: new Set(CATALOG.domains),
+        selected: new Set(),
+        presetId: null,
+        outDir: "docs/guide",
+        prdPath: "docs/PRD.md",
+        search: "",
+        compatibleOnly: false,
+        notes: "",
+      };
+
+      // Theme management (works in both light & dark, safe on file://)
+      const themeToggle = document.getElementById("theme-toggle");
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.textContent = isDark ? "Mode Terang" : "Mode Gelap";
+        try {
+          window.localStorage.setItem("dev-playbook-theme", isDark ? "dark" : "light");
+        } catch (_err) {
+          // Ignore storage restrictions on private/file origins
+        }
+      }
+
+      let initialTheme = "light";
+      try {
+        const saved = window.localStorage.getItem("dev-playbook-theme");
+        if (saved === "dark" || saved === "light") {
+          initialTheme = saved;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          initialTheme = "dark";
+        }
+      } catch (_err) {
+        initialTheme = "light";
+      }
+      applyTheme(initialTheme);
+
+      themeToggle.addEventListener("click", function () {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function normalizeOutDir(raw) {
+        const cleaned = String(raw || "docs/guide")
+          .trim()
+          .replace(/\\/g, "/")
+          .replace(/^\.\//, "")
+          .replace(/\/+$/, "");
+        return cleaned || "docs/guide";
+      }
+
+      function formatReqLabel(ref) {
+        return CATALOG.capabilityLabels[ref] || ref;
+      }
+
+      function shouldShowBridges(activeDomainsSet) {
+        let count = 0;
+        if (activeDomainsSet.has("frontend")) count += 1;
+        if (activeDomainsSet.has("backend")) count += 1;
+        if (activeDomainsSet.has("database")) count += 1;
+        return count >= 2;
+      }
+
+      function resolveSelection(activeDomainsSet, selectedIds) {
+        const activeDomains = CATALOG.domains.filter((d) => activeDomainsSet.has(d));
+        const activeSet = new Set(activeDomains);
+        const resolvedSet = new Set();
+        const coreIds = [];
+        const autoIncludedIds = [];
+        const errors = [];
+
+        for (const domain of activeDomains) {
+          const coreId = domain + "/_core";
+          if (MODULE_MAP.has(coreId)) {
+            resolvedSet.add(coreId);
+            coreIds.push(coreId);
+          }
+        }
+
+        const cleanSelected = [];
+        for (const id of selectedIds) {
+          const mod = MODULE_MAP.get(id);
+          if (!mod) continue;
+          if (mod.domain !== "bridge" && !activeSet.has(mod.domain)) continue;
+          if (mod.domain === "bridge" && !shouldShowBridges(activeSet)) continue;
+          cleanSelected.push(id);
+          resolvedSet.add(id);
+        }
+
+        const hasBridge = Array.from(resolvedSet).some((id) => {
+          const mod = MODULE_MAP.get(id);
+          return mod && mod.domain === "bridge";
+        });
+        if (hasBridge && MODULE_MAP.has("bridges/conventions/_core")) {
+          if (!resolvedSet.has("bridges/conventions/_core")) {
+            resolvedSet.add("bridges/conventions/_core");
+            coreIds.push("bridges/conventions/_core");
+          }
+        }
+
+        for (let pass = 0; pass < 5; pass += 1) {
+          let added = false;
+          for (const id of Array.from(resolvedSet)) {
+            const mod = MODULE_MAP.get(id);
+            if (!mod) continue;
+            for (const targetId of mod.auto_include) {
+              if (resolvedSet.has(targetId)) continue;
+              const target = MODULE_MAP.get(targetId);
+              if (!target) continue;
+              if (target.domain !== "bridge" && !activeSet.has(target.domain)) continue;
+              resolvedSet.add(targetId);
+              autoIncludedIds.push(targetId);
+              added = true;
+            }
+          }
+          if (!added) break;
+        }
+
+        const resolvedMods = Array.from(resolvedSet)
+          .map((id) => MODULE_MAP.get(id))
+          .filter(Boolean);
+
+        const provided = new Set();
+        for (const mod of resolvedMods) {
+          provided.add(mod.id);
+          for (const cap of mod.provides) {
+            provided.add(cap);
+          }
+        }
+
+        const seenConflict = new Set();
+        for (const mod of resolvedMods) {
+          for (const conflictRef of mod.conflicts) {
+            if (!provided.has(conflictRef)) continue;
+            const offenders = resolvedMods.filter(
+              (other) =>
+                other.id !== mod.id &&
+                (other.id === conflictRef || other.provides.includes(conflictRef)),
+            );
+            for (const offender of offenders) {
+              const pairKey = [mod.id, offender.id].sort().join("::");
+              if (seenConflict.has(pairKey)) continue;
+              seenConflict.add(pairKey);
+              errors.push(
+                "Konflik: " + mod.title + " (" + mod.id + ") tidak dapat digabung dengan " + offender.title + " (" + offender.id + ").",
+              );
+            }
+          }
+
+          for (const reqRef of mod.requires) {
+            if (!provided.has(reqRef)) {
+              errors.push(
+                "Syarat belum terpenuhi: " + mod.title + " membutuhkan " + formatReqLabel(reqRef) + ".",
+              );
+            }
+          }
+        }
+
+        return {
+          ok: errors.length === 0 && activeDomains.length > 0,
+          activeDomains,
+          selected: cleanSelected,
+          coreIds,
+          autoIncludedIds,
+          resolvedIds: Array.from(resolvedSet).sort(),
+          resolvedSet,
+          provided,
+          errors,
+        };
+      }
+
+      function getCandidateBlockReason(candidate, group, currentResolution) {
+        if (state.selected.has(candidate.id)) return null;
+
+        // For single-select groups, ignore peer selections in the same group because selecting replaces them
+        const peerIds = new Set(group.multiple ? [] : group.modules.map((m) => m.id));
+        const effectiveMods = Array.from(currentResolution.resolvedSet)
+          .filter((id) => !peerIds.has(id))
+          .map((id) => MODULE_MAP.get(id))
+          .filter(Boolean);
+
+        const effectiveProvided = new Set();
+        for (const mod of effectiveMods) {
+          effectiveProvided.add(mod.id);
+          for (const cap of mod.provides) {
+            effectiveProvided.add(cap);
+          }
+        }
+
+        const candidateProvides = new Set([candidate.id, ...candidate.provides]);
+
+        for (const conflictRef of candidate.conflicts) {
+          if (effectiveProvided.has(conflictRef)) {
+            const blocker = effectiveMods.find(
+              (m) => m.id === conflictRef || m.provides.includes(conflictRef),
+            );
+            return "Konflik dengan " + (blocker ? blocker.title : conflictRef);
+          }
+        }
+
+        for (const existing of effectiveMods) {
+          for (const conflictRef of existing.conflicts) {
+            if (candidateProvides.has(conflictRef)) {
+              return "Konflik dengan " + existing.title;
+            }
+          }
+        }
+
+        for (const reqRef of candidate.requires) {
+          const reqMod = MODULE_MAP.get(reqRef);
+          if (reqMod) {
+            // If the required module belongs to a disabled domain, block clearly
+            if (reqMod.domain !== "bridge" && !state.activeDomains.has(reqMod.domain)) {
+              return "Butuh domain " + reqMod.domain + " aktif (" + reqMod.title + ")";
+            }
+            // If user already chose a conflicting peer in that required module's group, show it
+            const reqPeers = CATALOG.allModules.filter(
+              (m) => m.domain === reqMod.domain && m.group === reqMod.group && m.id !== reqMod.id,
+            );
+            const chosenOther = reqPeers.find((p) => effectiveProvided.has(p.id));
+            if (chosenOther) {
+              return "Butuh " + reqMod.title + " (saat ini: " + chosenOther.title + ")";
+            }
+          } else {
+            // Capability tag (e.g. lang:go, lang:node, db:postgres-like, fe:react, fe:bff-capable)
+            const providers = CATALOG.allModules.filter((m) => m.provides.includes(reqRef));
+            const providerGroups = new Set(providers.map((p) => p.domain + "/" + p.group));
+            const hasChosenInProviderGroup = effectiveMods.some((m) =>
+              providerGroups.has(m.domain + "/" + m.group),
+            );
+            if (hasChosenInProviderGroup && !effectiveProvided.has(reqRef)) {
+              return "Khusus " + formatReqLabel(reqRef);
+            }
+            const providerDomains = new Set(providers.map((p) => p.domain));
+            const anyDomainActive = Array.from(providerDomains).some(
+              (d) => d === "bridge" || state.activeDomains.has(d),
+            );
+            if (providers.length > 0 && !anyDomainActive) {
+              return "Khusus " + formatReqLabel(reqRef);
+            }
+          }
+        }
+
+        return null;
+      }
+
+      function buildMarkdownExport(resolution) {
+        const outDir = normalizeOutDir(state.outDir);
+        const prdPath = (state.prdPath || "docs/PRD.md").trim() || "docs/PRD.md";
+        const activeSet = new Set(resolution.activeDomains);
+        const selectedSet = new Set(resolution.selected);
+
+        const lines = [
+          "<!-- dev-playbook-form:md | catalog v" + CATALOG.version + " -->",
+          "<!-- Dihasilkan melalui Web Form dev-playbook (" + CATALOG.allModules.length + " modul, " + CATALOG.presets.length + " preset). -->",
+          "",
+          "# Formulir Pemilihan Standar Proyek (`dev-playbook`)",
+          "",
+          "Gunakan dokumen ini sebagai **bahan diskusi arsitektur awal** bersama tim atau AI coding agent sebelum mengompilasi panduan proyek.",
+          "",
+          "## Cara Menggunakan Formulir Ini",
+          "",
+          "1. Periksa opsi bertanda `- [x]` di bawah dan ubah bila ada penyesuaian saat diskusi.",
+          "2. Uji kompatibilitas dan pratinjau file yang akan dibuat:",
+          "   ```bash",
+          "   " + CATALOG.cliPrefix + " init --config PLAYBOOK_FORM.md --dry-run",
+          "   ```",
+          "3. Hasilkan panduan ke repositori proyek:",
+          "   ```bash",
+          "   " + CATALOG.cliPrefix + " init --config PLAYBOOK_FORM.md",
+          "   ```",
+          "",
+          "---",
+          "",
+          "## Pengaturan Proyek",
+          "",
+          "- out_dir: `" + outDir + "`",
+          "- prd_path: `" + prdPath + "`",
+          "- preset: `" + (state.presetId || "") + "`",
+          "",
+          "---",
+          "",
+          "## Domain Aktif",
+          "",
+        ];
+
+        for (const domain of CATALOG.domains) {
+          const meta = CATALOG.domainMeta[domain];
+          const mark = activeSet.has(domain) ? "x" : " ";
+          lines.push("- [" + mark + "] `" + domain + "` **" + meta.label + "** (" + meta.hint + "): " + meta.description);
+        }
+
+        for (const section of CATALOG.sections) {
+          lines.push("", "---", "", "## " + Number(section.index) + ". " + section.label, "");
+          if (section.domain === "bridge") {
+            lines.push("Pilih bagian ini jika proyek memakai minimal 2 domain inti (`frontend`, `backend`, `database`).");
+          } else {
+            lines.push("Modul wajib `" + section.domain + "/_core` otomatis ikut saat domain `" + section.domain + "` aktif. Output: `" + section.guideFile + "`.");
+          }
+
+          for (const group of section.groups) {
+            const modeLabel = group.multiple ? "Pilih 0 atau lebih" : "Pilih 1";
+            lines.push("", "### " + group.title + " (" + modeLabel + ")", "", group.description, "");
+            for (const mod of group.modules) {
+              const mark = selectedSet.has(mod.id) ? "x" : " ";
+              const notes = [];
+              if (mod.requires.length > 0) {
+                notes.push("Syarat: " + mod.requires.map(formatReqLabel).join(", "));
+              }
+              if (mod.auto_include.length > 0) {
+                notes.push("Otomatis tambah: " + mod.auto_include.map((id) => "`" + id + "`").join(", "));
+              }
+              const suffix = notes.length > 0 ? " *(" + notes.join(" | ") + ")*" : "";
+              lines.push("- [" + mark + "] `" + mod.id + "` **" + mod.title + "**: " + mod.description + suffix);
+            }
+          }
+        }
+
+        lines.push("", "---", "", "## Catatan Diskusi Tim (Opsional)", "");
+        if (state.notes.trim()) {
+          lines.push(state.notes.trim());
+        } else {
+          lines.push("- Alasan pemilihan stack utama:");
+          lines.push("- Pengecualian atau catatan khusus untuk `AGENTS.md`:");
+        }
+        lines.push("");
+        return lines.join("\n");
+      }
+
+      function buildYamlExport(resolution) {
+        const outDir = normalizeOutDir(state.outDir);
+        const prdPath = (state.prdPath || "docs/PRD.md").trim() || "docs/PRD.md";
+        const activeSet = new Set(resolution.activeDomains);
+        const selectedSet = new Set(resolution.selected);
+
+        const lines = [
+          "# dev-playbook-form:yaml | catalog v" + CATALOG.version,
+          "# Preview: " + CATALOG.cliPrefix + " init --config playbook.form.yaml --dry-run",
+          "# Compile: " + CATALOG.cliPrefix + " init --config playbook.form.yaml",
+          "",
+          "out_dir: " + outDir,
+          "prd_path: " + prdPath,
+          "preset: " + (state.presetId ? state.presetId : "null"),
+          "",
+          "domains:",
+        ];
+
+        for (const domain of CATALOG.domains) {
+          const prefix = activeSet.has(domain) ? "  - " : "  # - ";
+          lines.push(prefix + domain + " # " + CATALOG.domainMeta[domain].hint);
+        }
+
+        lines.push("", "modules:");
+        for (const section of CATALOG.sections) {
+          lines.push("", "  # === " + section.label + " ===");
+          for (const group of section.groups) {
+            lines.push("  # " + group.title + " (" + (group.multiple ? "multi-select" : "pilih 1") + ")");
+            for (const mod of group.modules) {
+              const prefix = selectedSet.has(mod.id) ? "  - " : "  # - ";
+              lines.push(prefix + mod.id + " # " + mod.title);
+            }
+          }
+        }
+        lines.push("");
+        return lines.join("\n");
+      }
+
+      function buildCliCommand(resolution) {
+        const outDir = normalizeOutDir(state.outDir);
+        const prdPath = (state.prdPath || "docs/PRD.md").trim() || "docs/PRD.md";
+        const extraFlags = [];
+        if (outDir !== "docs/guide") extraFlags.push("--out " + outDir);
+        if (prdPath !== "docs/PRD.md") extraFlags.push("--prd " + prdPath);
+
+        if (state.presetId) {
+          const preset = CATALOG.presets.find((p) => p.id === state.presetId);
+          if (preset) {
+            const sameDomains =
+              preset.domains.length === resolution.activeDomains.length &&
+              preset.domains.every((d) => resolution.activeDomains.includes(d));
+            const sameMods =
+              preset.modules.length === resolution.selected.length &&
+              preset.modules.every((m) => resolution.selected.includes(m));
+            if (sameDomains && sameMods) {
+              return [CATALOG.cliPrefix, "init", "--preset", preset.id, ...extraFlags, "--yes"].join(" ");
+            }
+          }
+        }
+
+        if (resolution.activeDomains.length === 0) {
+          return "# Pilih minimal satu domain terlebih dahulu";
+        }
+
+        const parts = [
+          CATALOG.cliPrefix,
+          "init",
+          "--domains",
+          resolution.activeDomains.join(","),
+        ];
+        if (resolution.selected.length > 0) {
+          parts.push("--modules", resolution.selected.join(","));
+        }
+        parts.push(...extraFlags, "--yes");
+        return parts.join(" ");
+      }
+
+      function triggerDownload(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function setFeedback(message) {
+        const el = document.getElementById("export-feedback");
+        el.textContent = message;
+      }
+
+      function applyPreset(presetId) {
+        const preset = CATALOG.presets.find((p) => p.id === presetId);
+        if (!preset) return;
+        state.presetId = preset.id;
+        state.activeDomains = new Set(preset.domains);
+        state.selected = new Set(preset.modules);
+        setFeedback("Preset " + preset.id + " diterapkan. Anda tetap dapat menyesuaikan opsi di bawah.");
+        render();
+      }
+
+      function renderPresets() {
+        const row = document.getElementById("preset-row");
+        row.innerHTML = "";
+        for (const preset of CATALOG.presets) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "preset-btn";
+          btn.setAttribute("aria-pressed", String(state.presetId === preset.id));
+          btn.innerHTML =
+            '<span class="preset-btn-title">' +
+            escapeHtml(preset.title) +
+            '</span><span class="preset-btn-sub">' +
+            escapeHtml(preset.id) +
+            "</span>";
+          btn.addEventListener("click", () => applyPreset(preset.id));
+          row.appendChild(btn);
+        }
+      }
+
+      function renderDomainBar(resolution) {
+        const togglesEl = document.getElementById("domain-toggles");
+        togglesEl.innerHTML = "";
+        for (const domain of CATALOG.domains) {
+          const meta = CATALOG.domainMeta[domain];
+          const label = document.createElement("label");
+          label.className = "domain-toggle";
+
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.checked = state.activeDomains.has(domain);
+          input.addEventListener("change", () => {
+            if (input.checked) {
+              state.activeDomains.add(domain);
+            } else {
+              state.activeDomains.delete(domain);
+            }
+            state.presetId = null;
+            render();
+          });
+
+          const text = document.createElement("span");
+          text.textContent = meta.label;
+
+          const file = document.createElement("span");
+          file.className = "domain-toggle-file";
+          file.textContent = meta.guideFile || "";
+
+          label.appendChild(input);
+          label.appendChild(text);
+          label.appendChild(file);
+          togglesEl.appendChild(label);
+        }
+
+        const jumpsEl = document.getElementById("section-jumps");
+        jumpsEl.innerHTML = "";
+        const showBridges = shouldShowBridges(state.activeDomains);
+        for (const section of CATALOG.sections) {
+          const visible =
+            section.domain === "bridge"
+              ? showBridges
+              : state.activeDomains.has(section.domain);
+          if (!visible) continue;
+          const a = document.createElement("a");
+          a.className = "jump-link";
+          a.href = "#section-" + section.domain;
+          a.textContent = section.index + " " + section.label;
+          jumpsEl.appendChild(a);
+        }
+      }
+
+      function renderSections(resolution) {
+        const container = document.getElementById("form-sections");
+        container.innerHTML = "";
+
+        if (state.activeDomains.size === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.innerHTML =
+            "<h2>Belum ada domain yang aktif</h2>" +
+            "<p>Pilih minimal satu domain di bilah atas untuk menampilkan opsi modul yang tersedia.</p>";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-primary";
+          btn.textContent = "Aktifkan Semua Domain";
+          btn.addEventListener("click", () => {
+            state.activeDomains = new Set(CATALOG.domains);
+            render();
+          });
+          empty.appendChild(btn);
+          container.appendChild(empty);
+          document.getElementById("filter-count").textContent = "0 opsi ditampilkan (tidak ada domain aktif).";
+          return;
+        }
+
+        const query = state.search.trim().toLowerCase();
+        const showBridges = shouldShowBridges(state.activeDomains);
+        const autoSet = new Set(resolution.autoIncludedIds);
+        let visibleOptions = 0;
+        let totalInActiveDomains = 0;
+
+        for (const section of CATALOG.sections) {
+          const sectionActive =
+            section.domain === "bridge"
+              ? showBridges
+              : state.activeDomains.has(section.domain);
+          if (!sectionActive) continue;
+
+          const sectionEl = document.createElement("section");
+          sectionEl.className = "spec-section";
+          sectionEl.id = "section-" + section.domain;
+
+          let sectionMatchCount = 0;
+          const groupsFrag = document.createDocumentFragment();
+
+          for (const group of section.groups) {
+            const matchingModules = [];
+
+            for (const mod of group.modules) {
+              totalInActiveDomains += 1;
+              const blockReason = getCandidateBlockReason(mod, group, resolution);
+              const matchesSearch =
+                !query ||
+                mod.id.toLowerCase().includes(query) ||
+                mod.title.toLowerCase().includes(query) ||
+                mod.description.toLowerCase().includes(query) ||
+                group.title.toLowerCase().includes(query);
+
+              if (!matchesSearch) continue;
+              if (state.compatibleOnly && blockReason && !state.selected.has(mod.id)) continue;
+
+              matchingModules.push({ mod, blockReason });
+            }
+
+            if (matchingModules.length === 0) continue;
+            sectionMatchCount += matchingModules.length;
+            visibleOptions += matchingModules.length;
+
+            const groupEl = document.createElement("div");
+            groupEl.className = "group-block";
+
+            const head = document.createElement("div");
+            head.className = "group-head";
+
+            const title = document.createElement("h3");
+            title.className = "group-title";
+            title.textContent = group.title;
+
+            const controls = document.createElement("div");
+            controls.className = "group-controls";
+
+            const mode = document.createElement("span");
+            mode.className = "group-mode";
+            mode.textContent = group.multiple ? "Multi-select" : "Pilih 1";
+            controls.appendChild(mode);
+
+            const hasGroupSelection = group.modules.some((m) => state.selected.has(m.id));
+            if (hasGroupSelection) {
+              const clearBtn = document.createElement("button");
+              clearBtn.type = "button";
+              clearBtn.className = "group-clear";
+              clearBtn.textContent = "Kosongkan";
+              clearBtn.addEventListener("click", () => {
+                for (const m of group.modules) {
+                  state.selected.delete(m.id);
+                }
+                state.presetId = null;
+                render();
+              });
+              controls.appendChild(clearBtn);
+            }
+
+            head.appendChild(title);
+            head.appendChild(controls);
+            groupEl.appendChild(head);
+
+            const desc = document.createElement("p");
+            desc.className = "group-desc";
+            desc.textContent = group.description;
+            groupEl.appendChild(desc);
+
+            const grid = document.createElement("div");
+            grid.className = "option-grid";
+
+            for (const item of matchingModules) {
+              const mod = item.mod;
+              const blockReason = item.blockReason;
+              const isSelected = state.selected.has(mod.id);
+              const isAuto = !isSelected && autoSet.has(mod.id);
+              const isDisabled = Boolean(blockReason) && !isSelected;
+
+              const card = document.createElement("label");
+              card.className = "option-card";
+              if (isSelected) card.classList.add("is-selected");
+              if (isAuto) card.classList.add("is-auto");
+              if (isDisabled) card.classList.add("is-disabled");
+
+              const input = document.createElement("input");
+              input.type = group.multiple ? "checkbox" : "radio";
+              if (!group.multiple) {
+                input.name = "group-" + group.key;
+              }
+              input.value = mod.id;
+              input.checked = isSelected;
+              input.disabled = isDisabled;
+
+              input.addEventListener("change", () => {
+                if (!group.multiple) {
+                  for (const peer of group.modules) {
+                    state.selected.delete(peer.id);
+                  }
+                  if (input.checked) {
+                    state.selected.add(mod.id);
+                  }
+                } else {
+                  if (input.checked) {
+                    state.selected.add(mod.id);
+                  } else {
+                    state.selected.delete(mod.id);
+                  }
+                }
+                state.presetId = null;
+                render();
+              });
+
+              const body = document.createElement("span");
+              body.className = "option-body";
+
+              let notesHtml = "";
+              if (isDisabled && blockReason) {
+                notesHtml +=
+                  '<span class="option-note option-note-err">Tidak kompatibel: ' +
+                  escapeHtml(blockReason) +
+                  "</span>";
+              } else if (isAuto) {
+                notesHtml +=
+                  '<span class="option-note option-note-auto">Otomatis aktif dari pilihan lain</span>';
+              } else {
+                if (mod.requires.length > 0) {
+                  notesHtml +=
+                    '<span class="option-note option-note-req">Syarat: ' +
+                    escapeHtml(mod.requires.map(formatReqLabel).join(", ")) +
+                    "</span>";
+                }
+                if (mod.auto_include.length > 0) {
+                  notesHtml +=
+                    ' <span class="option-note option-note-auto">Auto: ' +
+                    escapeHtml(mod.auto_include.join(", ")) +
+                    "</span>";
+                }
+              }
+
+              body.innerHTML =
+                '<span class="option-title">' +
+                escapeHtml(mod.title) +
+                '</span><span class="option-id">' +
+                escapeHtml(mod.id) +
+                '</span><span class="option-desc">' +
+                escapeHtml(mod.description) +
+                "</span>" +
+                notesHtml;
+
+              card.appendChild(input);
+              card.appendChild(body);
+              grid.appendChild(card);
+            }
+
+            groupEl.appendChild(grid);
+            groupsFrag.appendChild(groupEl);
+          }
+
+          if (sectionMatchCount === 0) continue;
+
+          const head = document.createElement("div");
+          head.className = "spec-section-head";
+          head.innerHTML =
+            '<h2 class="spec-section-title"><span class="spec-index">' +
+            escapeHtml(section.index) +
+            "</span><span>" +
+            escapeHtml(section.label) +
+            "</span></h2>";
+          sectionEl.appendChild(head);
+
+          const coreNote = document.createElement("p");
+          coreNote.className = "spec-core-note";
+          coreNote.textContent =
+            section.domain === "bridge"
+              ? "Aturan berpasangan antar-domain. Modul bridges/conventions/_core otomatis ikut saat minimal satu bridge dipilih."
+              : "Modul " + section.domain + "/_core otomatis ikut saat domain ini aktif. Output: " + section.guideFile + ".";
+          sectionEl.appendChild(coreNote);
+
+          sectionEl.appendChild(groupsFrag);
+          container.appendChild(sectionEl);
+        }
+
+        if (visibleOptions === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.innerHTML =
+            "<h2>Tidak ada modul yang cocok</h2>" +
+            '<p>Pencarian "' +
+            escapeHtml(state.search) +
+            '"' +
+            (state.compatibleOnly ? " dengan filter kompatibilitas aktif" : "") +
+            " tidak menemukan modul pada domain yang aktif.</p>";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-primary";
+          btn.textContent = "Reset Pencarian & Filter";
+          btn.addEventListener("click", () => {
+            state.search = "";
+            state.compatibleOnly = false;
+            document.getElementById("module-search").value = "";
+            document.getElementById("toggle-compatible-only").checked = false;
+            render();
+          });
+          empty.appendChild(btn);
+          container.appendChild(empty);
+        }
+
+        document.getElementById("filter-count").textContent =
+          "Menampilkan " + visibleOptions + " dari " + totalInActiveDomains + " opsi modul pada domain aktif.";
+      }
+
+      function renderSummary(resolution) {
+        const presetLabelEl = document.getElementById("ledger-preset-label");
+        presetLabelEl.textContent = state.presetId
+          ? "Berbasis preset: " + state.presetId
+          : "Konfigurasi custom (" + resolution.activeDomains.length + " domain aktif)";
+
+        const statusBox = document.getElementById("status-box");
+        if (resolution.activeDomains.length === 0) {
+          statusBox.className = "status-box status-warn";
+          statusBox.innerHTML =
+            "<strong>Belum ada domain dipilih</strong>Aktifkan minimal satu domain agar panduan dapat dikompilasi.";
+        } else if (resolution.errors.length > 0) {
+          statusBox.className = "status-box status-err";
+          statusBox.innerHTML =
+            "<strong>Perlu penyesuaian (" +
+            resolution.errors.length +
+            " masalah)</strong><ul class=\"status-list\">" +
+            resolution.errors.map((e) => "<li>" + escapeHtml(e) + "</li>").join("") +
+            "</ul>";
+        } else if (resolution.selected.length === 0) {
+          statusBox.className = "status-box status-warn";
+          statusBox.innerHTML =
+            "<strong>Baru modul inti (_core) yang aktif</strong>Pilih preset di atas atau centang modul sesuai stack proyek Anda.";
+        } else {
+          statusBox.className = "status-box status-ok";
+          statusBox.innerHTML =
+            "<strong>Kombinasi valid dan siap dikompilasi</strong>Seluruh syarat dan aturan kompatibilitas terpenuhi.";
+        }
+
+        document.getElementById("count-selected").textContent = String(resolution.selected.length);
+        document.getElementById("count-auto").textContent = String(
+          resolution.coreIds.length + resolution.autoIncludedIds.length,
+        );
+        document.getElementById("count-total").textContent = String(resolution.resolvedIds.length);
+
+        const outDir = normalizeOutDir(state.outDir);
+        const fileList = document.getElementById("output-files");
+        fileList.innerHTML = "";
+        for (const domain of resolution.activeDomains) {
+          const li = document.createElement("li");
+          li.innerHTML =
+            escapeHtml(outDir + "/" + CATALOG.domainGuideFiles[domain]) +
+            '<span class="file-tag">auto-generated</span>';
+          fileList.appendChild(li);
+        }
+        if (resolution.activeDomains.length > 0) {
+          const agentsLi = document.createElement("li");
+          agentsLi.innerHTML = 'AGENTS.md<span class="file-tag">dibuat sekali</span>';
+          fileList.appendChild(agentsLi);
+
+          const manifestLi = document.createElement("li");
+          manifestLi.innerHTML = '.guides.json<span class="file-tag">manifest</span>';
+          fileList.appendChild(manifestLi);
+        }
+
+        const cliText = buildCliCommand(resolution);
+        document.getElementById("cli-preview").textContent = cliText;
+
+        const detailsSummary = document.getElementById("details-summary");
+        detailsSummary.textContent = "Lihat daftar modul aktif (" + resolution.resolvedIds.length + ")";
+        const chipList = document.getElementById("selected-module-list");
+        chipList.innerHTML = "";
+        for (const id of resolution.resolvedIds) {
+          const li = document.createElement("li");
+          const tag = resolution.coreIds.includes(id)
+            ? " [core]"
+            : resolution.autoIncludedIds.includes(id)
+              ? " [auto]"
+              : "";
+          li.textContent = id + tag;
+          chipList.appendChild(li);
+        }
+
+        const mobileBarText = document.getElementById("mobile-bar-text");
+        mobileBarText.textContent =
+          resolution.errors.length > 0
+            ? resolution.errors.length + " konflik perlu dicek"
+            : resolution.selected.length + " modul dipilih (" + resolution.activeDomains.length + " file)";
+
+        const disableExport = resolution.activeDomains.length === 0;
+        document.getElementById("btn-download-md").disabled = disableExport;
+        document.getElementById("btn-download-yaml").disabled = disableExport;
+        document.getElementById("btn-copy-cli").disabled = disableExport;
+      }
+
+      function render() {
+        const resolution = resolveSelection(state.activeDomains, Array.from(state.selected));
+        renderPresets();
+        renderDomainBar(resolution);
+        renderSections(resolution);
+        renderSummary(resolution);
+      }
+
+      // Wire inputs & export actions
+      document.getElementById("input-outdir").addEventListener("input", (e) => {
+        state.outDir = e.target.value;
+        renderSummary(resolveSelection(state.activeDomains, Array.from(state.selected)));
+      });
+
+      document.getElementById("input-prdpath").addEventListener("input", (e) => {
+        state.prdPath = e.target.value;
+        renderSummary(resolveSelection(state.activeDomains, Array.from(state.selected)));
+      });
+
+      document.getElementById("module-search").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderSections(resolveSelection(state.activeDomains, Array.from(state.selected)));
+      });
+
+      document.getElementById("toggle-compatible-only").addEventListener("change", (e) => {
+        state.compatibleOnly = e.target.checked;
+        renderSections(resolveSelection(state.activeDomains, Array.from(state.selected)));
+      });
+
+      document.getElementById("team-notes").addEventListener("input", (e) => {
+        state.notes = e.target.value;
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        state.presetId = null;
+        state.activeDomains = new Set(CATALOG.domains);
+        state.selected = new Set();
+        state.notes = "";
+        document.getElementById("team-notes").value = "";
+        setFeedback("Pilihan modul dikosongkan.");
+        render();
+      });
+
+      document.getElementById("btn-download-md").addEventListener("click", () => {
+        const resolution = resolveSelection(state.activeDomains, Array.from(state.selected));
+        triggerDownload("PLAYBOOK_FORM.md", buildMarkdownExport(resolution), "text/markdown;charset=utf-8");
+        setFeedback("PLAYBOOK_FORM.md berhasil diunduh. Simpan di proyek lalu jalankan init --config PLAYBOOK_FORM.md.");
+      });
+
+      document.getElementById("btn-download-yaml").addEventListener("click", () => {
+        const resolution = resolveSelection(state.activeDomains, Array.from(state.selected));
+        triggerDownload("playbook.form.yaml", buildYamlExport(resolution), "application/yaml;charset=utf-8");
+        setFeedback("playbook.form.yaml berhasil diunduh. Jalankan init --config playbook.form.yaml.");
+      });
+
+      document.getElementById("btn-copy-cli").addEventListener("click", async () => {
+        const resolution = resolveSelection(state.activeDomains, Array.from(state.selected));
+        const cmd = buildCliCommand(resolution);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(cmd);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = cmd;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "absolute";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          setFeedback("Perintah CLI berhasil disalin ke clipboard.");
+        } catch (_err) {
+          setFeedback("Salin manual dari kotak Perintah CLI di atas.");
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
