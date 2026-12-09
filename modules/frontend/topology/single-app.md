@@ -5,6 +5,10 @@ group: topology
 title: Single App
 description: Satu aplikasi frontend terpadu di dalam folder frontend/ pada monorepo tanpa overhead multi-app workspace
 order: 30
+conflicts:
+  - frontend/topology/multi-app-monorepo
+  - frontend/topology/mfe-isolated
+  - frontend/topology/mfe-shared
 ---
 
 ## Topologi Frontend: Single App

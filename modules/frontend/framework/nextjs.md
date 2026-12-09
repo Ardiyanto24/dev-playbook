@@ -10,6 +10,7 @@ provides:
   - fe:bff-capable
 conflicts:
   - frontend/framework/react-vite
+  - frontend/framework/native-web
 ---
 
 ## Framework Frontend: Next.js (App Router)

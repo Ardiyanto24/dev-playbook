@@ -9,6 +9,7 @@ provides:
   - fe:react
 conflicts:
   - frontend/framework/nextjs
+  - frontend/framework/native-web
 ---
 
 ## Framework Frontend: React + Vite (SPA)
