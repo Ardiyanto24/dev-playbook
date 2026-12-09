@@ -7,6 +7,7 @@ description: Frontend mengakses database dan layanan BaaS langsung melalui SDK r
 order: 53
 requires:
   - db:supabase
+  - database/isolation/rls
 conflicts:
   - bridges/access/direct-api
   - bridges/access/bff
