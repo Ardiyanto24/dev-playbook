@@ -2,6 +2,10 @@
   "name": "agent-guides",
   "version": "1.0.0",
   "description": "Modular AI coding agent guide catalog and CLI composer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ardiyanto24/agent-guides.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=20.0.0"

@@ -19,31 +19,29 @@ Prasyarat: **Node.js >= 20** dan **`pnpm`**.
 
 ```bash
 # Inisialisasi interaktif (wizard pilih preset atau custom)
-pnpm dlx github:<github-user>/agent-guides init
+pnpm dlx github:Ardiyanto24/agent-guides init
 
 # Inisialisasi non-interaktif dengan preset
-pnpm dlx github:<github-user>/agent-guides init --preset go-nextjs-pg-monolith --yes
+pnpm dlx github:Ardiyanto24/agent-guides init --preset go-nextjs-pg-monolith --yes
 
 # Inisialisasi proyek parsial (mis. frontend-only) dengan folder output khusus
-pnpm dlx github:<github-user>/agent-guides init \
+pnpm dlx github:Ardiyanto24/agent-guides init \
   --domains frontend,git \
   --modules frontend/framework/nextjs,frontend/topology/single-app,frontend/styling/tailwind,git/branching/trunk-main,git/team/solo,git/versioning/unified \
   --out docs/guide \
   --yes
 
 # Perbarui *_GUIDE.md dari .guides.json tanpa menyentuh AGENTS.md
-pnpm dlx github:<github-user>/agent-guides update
+pnpm dlx github:Ardiyanto24/agent-guides update
 
 # Ubah pilihan modul/domain proyek lama secara interaktif atau via flag
-pnpm dlx github:<github-user>/agent-guides reconfigure
-pnpm dlx github:<github-user>/agent-guides reconfigure --add database/addons/audit-log-ledger --yes
+pnpm dlx github:Ardiyanto24/agent-guides reconfigure
+pnpm dlx github:Ardiyanto24/agent-guides reconfigure --add database/addons/audit-log-ledger --yes
 
 # Lihat katalog preset & modul
-pnpm dlx github:<github-user>/agent-guides list
-pnpm dlx github:<github-user>/agent-guides list --domain bridge --json
+pnpm dlx github:Ardiyanto24/agent-guides list
+pnpm dlx github:Ardiyanto24/agent-guides list --domain bridge --json
 ```
-
-> Catatan: ganti `<github-user>` dengan username atau organisasi GitHub tempat repositori ini dipublikasikan.
 
 ---
 
@@ -168,5 +166,5 @@ pnpm build
 ## Versioning & Rilis
 
 - Ikuti **Semantic Versioning (`MAJOR.MINOR.PATCH`)** di `package.json` dan catat perubahan di [CHANGELOG.md](./CHANGELOG.md).
-- Setiap perubahan pada `cli/src/**` wajib menjalankan `pnpm build` dan men-commit pembaruan `cli/dist/index.js` agar `pnpm dlx github:<github-user>/agent-guides` langsung bekerja tanpa build script di pnpm v10+ (diverifikasi otomatis oleh CI lewat `git diff --exit-code cli/dist`).
+- Setiap perubahan pada `cli/src/**` wajib menjalankan `pnpm build` dan men-commit pembaruan `cli/dist/index.js` agar `pnpm dlx github:Ardiyanto24/agent-guides` langsung bekerja tanpa build script di pnpm v10+ (diverifikasi otomatis oleh CI lewat `git diff --exit-code cli/dist`).
 - Rilis ditandai dengan annotated git tag (`git tag -a v1.0.0 -m "Release v1.0.0"`).
