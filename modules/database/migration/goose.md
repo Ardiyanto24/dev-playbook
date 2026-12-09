@@ -7,6 +7,9 @@ description: Migrasi skema SQL murni berbasis goose (forward-only, expand-contra
 order: 60
 conflicts:
   - database/migration/prisma-migrate
+  - database/migration/golang-migrate
+  - database/migration/dbmate
+  - database/migration/typeorm-migration
 ---
 
 <!-- target: database -->

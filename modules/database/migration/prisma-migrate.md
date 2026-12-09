@@ -9,6 +9,9 @@ requires:
   - database/access/node-prisma
 conflicts:
   - database/migration/goose
+  - database/migration/golang-migrate
+  - database/migration/dbmate
+  - database/migration/typeorm-migration
 ---
 
 <!-- target: database -->
