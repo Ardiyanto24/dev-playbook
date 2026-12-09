@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import { Command } from "commander";
 import { runInit } from "./commands/init.js";
 import { runList } from "./commands/list.js";
+import { runReconfigure } from "./commands/reconfigure.js";
+import { runUpdate } from "./commands/update.js";
 import { runValidate } from "./commands/validate.js";
 import { getPackagePaths } from "./core/paths.js";
 import { defaultIO, error, type CommandIO } from "./ui/format.js";
@@ -52,9 +54,12 @@ export function createProgram(io: CommandIO = defaultIO): Command {
     .command("update")
     .description("Re-compile active guides from .guides.json without touching AGENTS.md")
     .option("--catalog <dir>", "Override catalog root directory")
-    .action(() => {
-      io.stderr(error("update command is not yet wired."));
-      process.exitCode = 1;
+    .action((opts) => {
+      const code = runUpdate({
+        catalogDir: opts.catalog,
+        io,
+      });
+      process.exitCode = code;
     });
 
   program
@@ -66,9 +71,17 @@ export function createProgram(io: CommandIO = defaultIO): Command {
     .option("-o, --out <dir>", "Update output directory")
     .option("-y, --yes", "Run non-interactively without prompts")
     .option("--catalog <dir>", "Override catalog root directory")
-    .action(() => {
-      io.stderr(error("reconfigure command is not yet wired."));
-      process.exitCode = 1;
+    .action(async (opts) => {
+      const code = await runReconfigure({
+        add: opts.add,
+        remove: opts.remove,
+        domains: opts.domains,
+        out: opts.out,
+        yes: opts.yes,
+        catalogDir: opts.catalog,
+        io,
+      });
+      process.exitCode = code;
     });
 
   program

@@ -535,6 +535,25 @@ function writeManifest(projectRoot, manifest) {
 `, "utf8");
   return manifestPath;
 }
+function readManifest(projectRoot) {
+  const manifestPath = join3(resolve3(projectRoot), MANIFEST_FILENAME);
+  if (!existsSync3(manifestPath)) {
+    return null;
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(readFileSync4(manifestPath, "utf8"));
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    throw new Error(`Invalid JSON in ${manifestPath}: ${message}`);
+  }
+  const result = GuidesManifestSchema.safeParse(parsed);
+  if (!result.success) {
+    const details = result.error.issues.map((issue) => `${issue.path.join(".") || "(root)"}: ${issue.message}`).join("; ");
+    throw new Error(`Invalid manifest schema in ${manifestPath}: ${details}`);
+  }
+  return result.data;
+}
 function renderAgentsMd(options) {
   const templatePath = options.templatePath ?? join3(getPackagePaths().templatesDir, "AGENTS.md.tmpl");
   const template = readFileSync4(templatePath, "utf8").replace(/\r\n/g, "\n");
@@ -1299,6 +1318,191 @@ ${subheading(domain.toUpperCase())}`);
   return 0;
 }
 
+// cli/src/commands/reconfigure.ts
+async function runReconfigure(options = {}) {
+  const io = options.io ?? defaultIO;
+  const projectRoot = options.projectRoot ?? process.cwd();
+  const catalogDir = options.catalogDir ?? process.env.AGENT_GUIDES_CATALOG ?? resolvePackageRoot();
+  let manifest;
+  try {
+    manifest = readManifest(projectRoot);
+  } catch (err) {
+    io.stderr(error(err instanceof Error ? err.message : String(err)));
+    return 1;
+  }
+  if (!manifest) {
+    io.stderr(
+      error(
+        `No ${MANIFEST_FILENAME} found in ${projectRoot}. Run "agent-guides init" first to initialize this project.`
+      )
+    );
+    return 1;
+  }
+  const catalog = loadCatalog(catalogDir);
+  const nonInteractive = Boolean(
+    options.yes || options.add || options.remove || options.domains || options.out
+  );
+  let nextDomains = [...manifest.domains];
+  let nextSelected = [...manifest.selected];
+  let nextOutDir = manifest.outDir;
+  let nextPreset = manifest.preset;
+  if (nonInteractive) {
+    if (options.domains) {
+      const parsed = parseDomainsCsv(options.domains);
+      if (parsed.error || !parsed.domains) {
+        io.stderr(error(parsed.error ?? "Invalid domains"));
+        return 1;
+      }
+      nextDomains = parsed.domains;
+      const activeSet = new Set(nextDomains);
+      nextSelected = nextSelected.filter((id) => {
+        const mod = catalog.getModule(id);
+        return !mod || mod.frontmatter.domain === "bridge" || activeSet.has(mod.frontmatter.domain);
+      });
+      nextPreset = null;
+    }
+    const toRemove = new Set(parseCsv(options.remove));
+    if (toRemove.size > 0) {
+      nextSelected = nextSelected.filter((id) => !toRemove.has(id));
+      nextPreset = null;
+    }
+    const toAdd = parseCsv(options.add);
+    if (toAdd.length > 0) {
+      nextSelected = Array.from(/* @__PURE__ */ new Set([...nextSelected, ...toAdd]));
+      nextPreset = null;
+    }
+    if (options.out) {
+      nextOutDir = normalizeOutDir(options.out);
+    }
+  } else {
+    const wizardResult = await runWizard(catalog, {
+      mode: "reconfigure",
+      initialSelection: {
+        domains: manifest.domains,
+        preset: manifest.preset,
+        selected: manifest.selected,
+        outDir: manifest.outDir
+      },
+      prompts: options.prompts
+    });
+    if (!wizardResult) {
+      return 1;
+    }
+    nextDomains = wizardResult.domains;
+    nextSelected = wizardResult.selected;
+    nextOutDir = normalizeOutDir(wizardResult.outDir);
+    nextPreset = wizardResult.preset;
+  }
+  const resolved = resolveSelection(catalog, {
+    activeDomains: nextDomains,
+    selectedModuleIds: nextSelected
+  });
+  if (!resolved.ok) {
+    io.stderr(
+      [
+        error("Failed to resolve updated configuration:"),
+        formatResolutionErrors(resolved.errors)
+      ].join("\n")
+    );
+    return 1;
+  }
+  const compiled = compileGuides({
+    resolved,
+    catalogVersion: catalog.version,
+    presetId: nextPreset
+  });
+  const writeResult = writeGeneratedGuides(projectRoot, nextOutDir, compiled);
+  const manifestPath = writeManifest(projectRoot, {
+    schemaVersion: 1,
+    catalogVersion: catalog.version,
+    outDir: nextOutDir,
+    domains: resolved.activeDomains,
+    preset: nextPreset,
+    selected: resolved.selected,
+    resolved: resolved.resolvedIds
+  });
+  const prevDomainKey = DOMAINS.filter((d) => manifest.domains.includes(d)).join(",");
+  const nextDomainKey = DOMAINS.filter((d) => resolved.activeDomains.includes(d)).join(",");
+  const domainsChanged = prevDomainKey !== nextDomainKey;
+  const outDirChanged = normalizeOutDir(manifest.outDir) !== nextOutDir;
+  const lines = [
+    heading("agent-guides reconfigure complete"),
+    success(
+      `Compiled ${compiled.length} guide(s) in ${nextOutDir}/ (${writeResult.written.length} updated, ${writeResult.unchanged.length} unchanged)`
+    ),
+    success(`Manifest updated: ${manifestPath}`),
+    info("AGENTS.md was not modified.")
+  ];
+  if (domainsChanged || outDirChanged) {
+    lines.push(
+      warn(
+        `Active domains or output folder changed (${nextDomains.join(", ")} -> ${nextOutDir}/). Please update the guide links in AGENTS.md manually if needed.`
+      )
+    );
+  }
+  io.stdout(lines.join("\n"));
+  return 0;
+}
+
+// cli/src/commands/update.ts
+function runUpdate(options = {}) {
+  const io = options.io ?? defaultIO;
+  const projectRoot = options.projectRoot ?? process.cwd();
+  const catalogDir = options.catalogDir ?? process.env.AGENT_GUIDES_CATALOG ?? resolvePackageRoot();
+  let manifest;
+  try {
+    manifest = readManifest(projectRoot);
+  } catch (err) {
+    io.stderr(error(err instanceof Error ? err.message : String(err)));
+    return 1;
+  }
+  if (!manifest) {
+    io.stderr(
+      error(
+        `No ${MANIFEST_FILENAME} found in ${projectRoot}. Run "agent-guides init" first to initialize this project.`
+      )
+    );
+    return 1;
+  }
+  const catalog = loadCatalog(catalogDir);
+  const resolved = resolveSelection(catalog, {
+    activeDomains: manifest.domains,
+    selectedModuleIds: manifest.selected
+  });
+  if (!resolved.ok) {
+    io.stderr(
+      [
+        error("Failed to resolve selection from .guides.json:"),
+        formatResolutionErrors(resolved.errors)
+      ].join("\n")
+    );
+    return 1;
+  }
+  const compiled = compileGuides({
+    resolved,
+    catalogVersion: catalog.version,
+    presetId: manifest.preset
+  });
+  const writeResult = writeGeneratedGuides(projectRoot, manifest.outDir, compiled);
+  const manifestPath = writeManifest(projectRoot, {
+    ...manifest,
+    catalogVersion: catalog.version,
+    domains: resolved.activeDomains,
+    resolved: resolved.resolvedIds
+  });
+  io.stdout(
+    [
+      heading("agent-guides update complete"),
+      success(
+        `Re-compiled ${compiled.length} guide(s) in ${manifest.outDir}/ (${writeResult.written.length} updated, ${writeResult.unchanged.length} unchanged)`
+      ),
+      success(`Manifest updated: ${manifestPath} (catalog v${catalog.version})`),
+      info("AGENTS.md was not modified.")
+    ].join("\n")
+  );
+  return 0;
+}
+
 // cli/src/core/validator.ts
 import { existsSync as existsSync4, readFileSync as readFileSync5, readdirSync as readdirSync2 } from "fs";
 import { join as join4, resolve as resolve4 } from "path";
@@ -1589,13 +1793,24 @@ function createProgram(io = defaultIO) {
     });
     process.exitCode = code;
   });
-  program.command("update").description("Re-compile active guides from .guides.json without touching AGENTS.md").option("--catalog <dir>", "Override catalog root directory").action(() => {
-    io.stderr(error("update command is not yet wired."));
-    process.exitCode = 1;
+  program.command("update").description("Re-compile active guides from .guides.json without touching AGENTS.md").option("--catalog <dir>", "Override catalog root directory").action((opts) => {
+    const code = runUpdate({
+      catalogDir: opts.catalog,
+      io
+    });
+    process.exitCode = code;
   });
-  program.command("reconfigure").description("Modify module/domain selection in .guides.json and re-compile guides").option("--add <csv>", "Comma-separated module IDs to add").option("--remove <csv>", "Comma-separated module IDs to remove").option("-d, --domains <csv>", "Comma-separated active domains").option("-o, --out <dir>", "Update output directory").option("-y, --yes", "Run non-interactively without prompts").option("--catalog <dir>", "Override catalog root directory").action(() => {
-    io.stderr(error("reconfigure command is not yet wired."));
-    process.exitCode = 1;
+  program.command("reconfigure").description("Modify module/domain selection in .guides.json and re-compile guides").option("--add <csv>", "Comma-separated module IDs to add").option("--remove <csv>", "Comma-separated module IDs to remove").option("-d, --domains <csv>", "Comma-separated active domains").option("-o, --out <dir>", "Update output directory").option("-y, --yes", "Run non-interactively without prompts").option("--catalog <dir>", "Override catalog root directory").action(async (opts) => {
+    const code = await runReconfigure({
+      add: opts.add,
+      remove: opts.remove,
+      domains: opts.domains,
+      out: opts.out,
+      yes: opts.yes,
+      catalogDir: opts.catalog,
+      io
+    });
+    process.exitCode = code;
   });
   program.command("list").description("List available presets and modules in the catalog").option("-d, --domain <domain>", "Filter modules by domain or bridge").option("--json", "Output machine-readable JSON").option("--catalog <dir>", "Override catalog root directory").action((opts) => {
     const code = runList({
