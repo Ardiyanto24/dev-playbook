@@ -13,6 +13,9 @@ conflicts:
   - database/access/go-gorm
   - database/access/go-ent
   - database/access/go-query-builder
+  - database/access/node-drizzle
+  - database/access/node-typeorm
+  - database/access/node-kysely
 ---
 
 <!-- target: database -->
