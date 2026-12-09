@@ -1,0 +1,44 @@
+id: go-nextjs-pg-monolith
+title: Go Echo + Next.js BFF + PostgreSQL VPS (Modular Monolith)
+description: Stack produksi ketat dengan Go Echo, Modular Monolith, Next.js BFF, OpenAPI Contract-First, DB Session Cookie, Postgres Multi-Role/Multi-Schema, sqlc, goose, River, dan Caddy
+domains:
+  - frontend
+  - backend
+  - database
+  - git
+  - ops
+modules:
+  - backend/framework/go-echo
+  - backend/topology/modular-monolith
+  - backend/pattern/three-layer
+  - backend/testing/strict
+  - backend/monitoring/metrics-stack
+  - frontend/framework/nextjs
+  - frontend/topology/single-app
+  - frontend/styling/tailwind
+  - frontend/styling/css-modules
+  - frontend/state/rsc-server-fetch
+  - frontend/state/tanstack-query
+  - frontend/state/rhf-zod
+  - frontend/testing/standard
+  - frontend/deploy/docker
+  - frontend/addons/single-locale
+  - bridges/access/bff
+  - bridges/protocol/rest-contract-first
+  - bridges/auth/db-session-cookie
+  - bridges/conventions/json-snake-case
+  - database/engine/postgres-vps
+  - database/access/go-sqlc
+  - database/isolation/multi-role
+  - database/schema/multi-schema
+  - database/tenancy/single-tenant
+  - database/deletion/hard-delete
+  - database/migration/goose
+  - database/timestamp/db-trigger
+  - database/cache-jobs/db-queue-river
+  - database/discipline/strict
+  - git/branching/main-staging
+  - git/team/multi-role
+  - git/versioning/unified
+  - ops/proxy/caddy
+  - ops/secrets/env-vps

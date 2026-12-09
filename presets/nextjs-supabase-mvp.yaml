@@ -1,0 +1,30 @@
+id: nextjs-supabase-mvp
+title: Next.js + Supabase RLS + Vercel (4 Domain BaaS MVP)
+description: Stack MVP cepat 4 domain tanpa custom backend terpisah, memakai Next.js App Router, Supabase Direct SDK + RLS, Managed Auth, dan Vercel
+domains:
+  - frontend
+  - database
+  - git
+  - ops
+modules:
+  - frontend/framework/nextjs
+  - frontend/topology/single-app
+  - frontend/styling/tailwind
+  - frontend/state/rsc-server-fetch
+  - frontend/state/rhf-zod
+  - frontend/testing/light
+  - frontend/deploy/vercel
+  - frontend/addons/single-locale
+  - bridges/access/baas-direct
+  - bridges/auth/managed-oauth-oidc
+  - database/engine/supabase
+  - database/isolation/rls
+  - database/schema/single-schema
+  - database/tenancy/single-tenant
+  - database/deletion/soft-delete
+  - database/timestamp/db-trigger
+  - database/discipline/light
+  - git/branching/trunk-main
+  - git/team/solo
+  - git/versioning/unified
+  - ops/proxy/none

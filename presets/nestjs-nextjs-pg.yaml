@@ -1,0 +1,43 @@
+id: nestjs-nextjs-pg
+title: NestJS + Next.js Same-Origin Proxy + PostgreSQL + Prisma + Redis
+description: Stack fullstack TypeScript dengan NestJS Modular Monolith, Prisma, Next.js di balik Reverse Proxy Nginx (/api/*), JWT Cookie, camelCase, Redis/Valkey, dan Sentry
+domains:
+  - frontend
+  - backend
+  - database
+  - git
+  - ops
+modules:
+  - backend/framework/node-nestjs
+  - backend/topology/modular-monolith
+  - backend/pattern/three-layer
+  - backend/testing/standard
+  - backend/monitoring/sentry
+  - frontend/framework/nextjs
+  - frontend/topology/single-app
+  - frontend/styling/tailwind
+  - frontend/state/rsc-server-fetch
+  - frontend/state/tanstack-query
+  - frontend/state/rhf-zod
+  - frontend/testing/standard
+  - frontend/deploy/docker
+  - frontend/addons/single-locale
+  - bridges/access/reverse-proxy
+  - bridges/protocol/rest-code-first
+  - bridges/auth/jwt-cookie
+  - bridges/conventions/json-camel-case
+  - database/engine/postgres-vps
+  - database/access/node-prisma
+  - database/isolation/single-role
+  - database/schema/single-schema
+  - database/tenancy/single-tenant
+  - database/deletion/soft-delete
+  - database/migration/prisma-migrate
+  - database/timestamp/app-managed
+  - database/cache-jobs/redis-valkey
+  - database/discipline/light
+  - git/branching/main-staging
+  - git/team/multi-role
+  - git/versioning/unified
+  - ops/proxy/nginx
+  - ops/secrets/env-vps
