@@ -121,8 +121,8 @@ export async function runWizard(
 
   prompts.intro(
     mode === "reconfigure"
-      ? "agent-guides reconfigure"
-      : `agent-guides init (v${catalog.version})`,
+      ? "dev-playbook reconfigure"
+      : `dev-playbook init (v${catalog.version})`,
   );
 
   // In init mode, offer preset selection first when presets exist

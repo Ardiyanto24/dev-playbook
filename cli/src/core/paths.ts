@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const PACKAGE_NAME = "agent-guides";
+const PACKAGE_NAME = "dev-playbook";
 
 export interface PackagePaths {
   root: string;

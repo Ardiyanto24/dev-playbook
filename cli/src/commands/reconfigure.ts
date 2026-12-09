@@ -39,7 +39,10 @@ export async function runReconfigure(options: ReconfigureCommandOptions = {}): P
   const io = options.io ?? defaultIO;
   const projectRoot = options.projectRoot ?? process.cwd();
   const catalogDir =
-    options.catalogDir ?? process.env.AGENT_GUIDES_CATALOG ?? resolvePackageRoot();
+    options.catalogDir ??
+    process.env.DEV_PLAYBOOK_CATALOG ??
+    process.env.AGENT_GUIDES_CATALOG ??
+    resolvePackageRoot();
 
   let manifest;
   try {
@@ -52,7 +55,7 @@ export async function runReconfigure(options: ReconfigureCommandOptions = {}): P
   if (!manifest) {
     io.stderr(
       error(
-        `No ${MANIFEST_FILENAME} found in ${projectRoot}. Run "agent-guides init" first to initialize this project.`,
+        `No ${MANIFEST_FILENAME} found in ${projectRoot}. Run "dev-playbook init" first to initialize this project.`,
       ),
     );
     return 1;
@@ -158,7 +161,7 @@ export async function runReconfigure(options: ReconfigureCommandOptions = {}): P
   const outDirChanged = normalizeOutDir(manifest.outDir) !== nextOutDir;
 
   const lines: string[] = [
-    heading("agent-guides reconfigure complete"),
+    heading("dev-playbook reconfigure complete"),
     success(
       `Compiled ${compiled.length} guide(s) in ${nextOutDir}/ (${writeResult.written.length} updated, ${writeResult.unchanged.length} unchanged)`,
     ),

@@ -1,10 +1,10 @@
-# `agent-guides`
+# `dev-playbook`
 
-Katalog panduan teknis modular lintas-domain (`frontend`, `backend`, `database`, `git`, `ops`, plus modul lintas-domain `bridges`) beserta **Node.js/TypeScript CLI Composer** untuk AI coding agent.
+**EN:** Modular multi-stack engineering playbook & Node.js/TypeScript CLI composer that generates clean, stack-specific technical guides (`FRONTEND_GUIDE.md`, `BACKEND_GUIDE.md`, `DATABASE_GUIDE.md`, `GIT_GUIDE.md`, `OPS_GUIDE.md`) for AI coding agents — with zero context leakage across projects.
 
-Daripada menyalin-edit panduan proyek lama yang rawan *context leakage*, `agent-guides` mengompilasi pilihan stack atau preset Anda menjadi 1 sampai 5 dokumen `*_GUIDE.md` yang deterministik, ramping, dan saling sinkron di proyek target.
+**ID:** Katalog panduan teknis modular lintas-stack (`frontend`, `backend`, `database`, `git`, `ops`, plus modul lintas-domain `bridges`) beserta **Node.js/TypeScript CLI Composer** untuk AI coding agent. Daripada menyalin-edit panduan proyek lama yang rawan *context leakage*, `dev-playbook` mengompilasi pilihan stack atau preset Anda menjadi 1 sampai 5 dokumen `*_GUIDE.md` yang deterministik, ramping, dan saling sinkron di proyek target.
 
-## Mengapa `agent-guides`?
+## Mengapa `dev-playbook`? / Why `dev-playbook`?
 
 - **Tanpa duplikasi PRD:** Standar teknis dihasilkan ke `docs/guide/*_GUIDE.md`; konteks bisnis dan spesifikasi fitur tetap di PRD/Spec proyek masing-masing dan ditautkan melalui satu file tipis `AGENTS.md` di root proyek.
 - **Cross-Domain Bridges:** Satu pilihan arsitektur (mis. BFF, Reverse Proxy Same-Origin, OpenAPI Contract-First, River Queue, Vercel/Cloudflare deploy) otomatis menyinkronkan aturan yang sesuai di semua panduan terdampak (`FRONTEND_GUIDE.md`, `BACKEND_GUIDE.md`, `DATABASE_GUIDE.md`, `GIT_GUIDE.md`, `OPS_GUIDE.md`).
@@ -19,28 +19,28 @@ Prasyarat: **Node.js >= 20** dan **`pnpm`**.
 
 ```bash
 # Inisialisasi interaktif (wizard pilih preset atau custom)
-pnpm dlx github:Ardiyanto24/agent-guides init
+pnpm dlx github:Ardiyanto24/dev-playbook init
 
 # Inisialisasi non-interaktif dengan preset
-pnpm dlx github:Ardiyanto24/agent-guides init --preset go-nextjs-pg-monolith --yes
+pnpm dlx github:Ardiyanto24/dev-playbook init --preset go-nextjs-pg-monolith --yes
 
 # Inisialisasi proyek parsial (mis. frontend-only) dengan folder output khusus
-pnpm dlx github:Ardiyanto24/agent-guides init \
+pnpm dlx github:Ardiyanto24/dev-playbook init \
   --domains frontend,git \
   --modules frontend/framework/nextjs,frontend/topology/single-app,frontend/styling/tailwind,git/branching/trunk-main,git/team/solo,git/versioning/unified \
   --out docs/guide \
   --yes
 
 # Perbarui *_GUIDE.md dari .guides.json tanpa menyentuh AGENTS.md
-pnpm dlx github:Ardiyanto24/agent-guides update
+pnpm dlx github:Ardiyanto24/dev-playbook update
 
 # Ubah pilihan modul/domain proyek lama secara interaktif atau via flag
-pnpm dlx github:Ardiyanto24/agent-guides reconfigure
-pnpm dlx github:Ardiyanto24/agent-guides reconfigure --add database/addons/audit-log-ledger --yes
+pnpm dlx github:Ardiyanto24/dev-playbook reconfigure
+pnpm dlx github:Ardiyanto24/dev-playbook reconfigure --add database/addons/audit-log-ledger --yes
 
 # Lihat katalog preset & modul
-pnpm dlx github:Ardiyanto24/agent-guides list
-pnpm dlx github:Ardiyanto24/agent-guides list --domain bridge --json
+pnpm dlx github:Ardiyanto24/dev-playbook list
+pnpm dlx github:Ardiyanto24/dev-playbook list --domain bridge --json
 ```
 
 ---
@@ -85,12 +85,12 @@ my-project/
 
 ---
 
-## Struktur Repositori `agent-guides`
+## Struktur Repositori `dev-playbook`
 
 Total katalog saat ini: **114 modul** (`backend: 17`, `bridge: 20`, `database: 38`, `frontend: 25`, `git: 7`, `ops: 7`) + **4 preset**.
 
 ```text
-agent-guides/
+dev-playbook/
 ├── cli/
 │   ├── dist/index.js                # Committed ESM bundle (wajib agar pnpm dlx github:... jalan di pnpm v10+)
 │   ├── src/
@@ -166,5 +166,5 @@ pnpm build
 ## Versioning & Rilis
 
 - Ikuti **Semantic Versioning (`MAJOR.MINOR.PATCH`)** di `package.json` dan catat perubahan di [CHANGELOG.md](./CHANGELOG.md).
-- Setiap perubahan pada `cli/src/**` wajib menjalankan `pnpm build` dan men-commit pembaruan `cli/dist/index.js` agar `pnpm dlx github:Ardiyanto24/agent-guides` langsung bekerja tanpa build script di pnpm v10+ (diverifikasi otomatis oleh CI lewat `git diff --exit-code cli/dist`).
+- Setiap perubahan pada `cli/src/**` wajib menjalankan `pnpm build` dan men-commit pembaruan `cli/dist/index.js` agar `pnpm dlx github:Ardiyanto24/dev-playbook` langsung bekerja tanpa build script di pnpm v10+ (diverifikasi otomatis oleh CI lewat `git diff --exit-code cli/dist`).
 - Rilis ditandai dengan annotated git tag (`git tag -a v1.0.0 -m "Release v1.0.0"`).

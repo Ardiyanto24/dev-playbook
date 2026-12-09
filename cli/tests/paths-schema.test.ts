@@ -16,7 +16,7 @@ import {
 } from "../src/core/schema.js";
 
 describe("paths", () => {
-  it("resolves agent-guides root independent of process.cwd()", () => {
+  it("resolves dev-playbook root independent of process.cwd()", () => {
     const originalCwd = process.cwd();
     try {
       process.chdir(tmpdir());
@@ -44,7 +44,7 @@ describe("paths", () => {
 
   it("throws when package root cannot be found", () => {
     const outsideUrl = pathToFileURL(join(tmpdir(), "nonexistent", "index.js")).href;
-    expect(() => resolvePackageRoot(outsideUrl)).toThrow(/Could not locate agent-guides/);
+    expect(() => resolvePackageRoot(outsideUrl)).toThrow(/Could not locate dev-playbook/);
   });
 });
 

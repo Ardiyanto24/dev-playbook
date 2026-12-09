@@ -19,7 +19,10 @@ export interface ValidateCommandOptions {
 export function runValidate(options: ValidateCommandOptions = {}): number {
   const io = options.io ?? defaultIO;
   const catalogDir =
-    options.catalogDir ?? process.env.AGENT_GUIDES_CATALOG ?? resolvePackageRoot();
+    options.catalogDir ??
+    process.env.DEV_PLAYBOOK_CATALOG ??
+    process.env.AGENT_GUIDES_CATALOG ??
+    resolvePackageRoot();
   const report = validateCatalog(catalogDir);
 
   if (options.json) {

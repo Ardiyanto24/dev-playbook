@@ -1,10 +1,10 @@
 {
-  "name": "agent-guides",
+  "name": "dev-playbook",
   "version": "1.0.0",
-  "description": "Modular AI coding agent guide catalog and CLI composer",
+  "description": "Modular multi-stack engineering playbook & CLI composer for AI coding agents. | Katalog panduan teknis modular lintas-stack & CLI composer untuk AI coding agent.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Ardiyanto24/agent-guides.git"
+    "url": "https://github.com/Ardiyanto24/dev-playbook.git"
   },
   "type": "module",
   "packageManager": "pnpm@12.23.0",
@@ -12,7 +12,7 @@
     "node": ">=20.0.0"
   },
   "bin": {
-    "agent-guides": "./cli/dist/index.js"
+    "dev-playbook": "./cli/dist/index.js"
   },
   "files": [
     "cli/dist",

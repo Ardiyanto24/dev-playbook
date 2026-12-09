@@ -20,8 +20,10 @@ export function createProgram(io: CommandIO = defaultIO): Command {
   const program = new Command();
 
   program
-    .name("agent-guides")
-    .description("Modular AI coding agent guide composer")
+    .name("dev-playbook")
+    .description(
+      "Modular multi-stack engineering playbook & CLI composer for AI coding agents",
+    )
     .version(readCliVersion());
 
   program

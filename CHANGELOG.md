@@ -1,11 +1,11 @@
 # Changelog
 
-Semua perubahan penting pada repositori `agent-guides` dicatat di dokumen ini mengikuti format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) dan [Semantic Versioning](https://semver.org/).
+Semua perubahan penting pada repositori `dev-playbook` dicatat di dokumen ini mengikuti format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) dan [Semantic Versioning](https://semver.org/).
 
 ## [1.0.0] - 2026-12-09
 
 ### Added
-- **CLI Composer (`agent-guides`)** siap dijalankan tanpa instalasi melalui `pnpm dlx github:Ardiyanto24/agent-guides <command>` dengan bundle ESM `cli/dist/index.js` ber-shebang `#!/usr/bin/env node`:
+- **CLI Composer (`dev-playbook`)** siap dijalankan tanpa instalasi melalui `pnpm dlx github:Ardiyanto24/dev-playbook <command>` dengan bundle ESM `cli/dist/index.js` ber-shebang `#!/usr/bin/env node`:
   - `init`: wizard interaktif (`@clack/prompts`) dan mode non-interaktif (`--preset`, `--domains`, `--modules`, `--out`, `--prd`, `--yes`, `--force-agents`).
   - `update`: kompilasi ulang panduan dari `.guides.json` tanpa pernah mengubah `AGENTS.md`.
   - `reconfigure`: pembaruan pilihan domain/modul interaktif maupun via flag (`--add`, `--remove`, `--domains`, `--out`, `--yes`) tanpa menimpa `AGENTS.md`.

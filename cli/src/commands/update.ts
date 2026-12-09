@@ -28,7 +28,10 @@ export function runUpdate(options: UpdateCommandOptions = {}): number {
   const io = options.io ?? defaultIO;
   const projectRoot = options.projectRoot ?? process.cwd();
   const catalogDir =
-    options.catalogDir ?? process.env.AGENT_GUIDES_CATALOG ?? resolvePackageRoot();
+    options.catalogDir ??
+    process.env.DEV_PLAYBOOK_CATALOG ??
+    process.env.AGENT_GUIDES_CATALOG ??
+    resolvePackageRoot();
 
   let manifest;
   try {
@@ -41,7 +44,7 @@ export function runUpdate(options: UpdateCommandOptions = {}): number {
   if (!manifest) {
     io.stderr(
       error(
-        `No ${MANIFEST_FILENAME} found in ${projectRoot}. Run "agent-guides init" first to initialize this project.`,
+        `No ${MANIFEST_FILENAME} found in ${projectRoot}. Run "dev-playbook init" first to initialize this project.`,
       ),
     );
     return 1;
@@ -79,7 +82,7 @@ export function runUpdate(options: UpdateCommandOptions = {}): number {
 
   io.stdout(
     [
-      heading("agent-guides update complete"),
+      heading("dev-playbook update complete"),
       success(
         `Re-compiled ${compiled.length} guide(s) in ${manifest.outDir}/ (${writeResult.written.length} updated, ${writeResult.unchanged.length} unchanged)`,
       ),

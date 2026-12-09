@@ -70,7 +70,10 @@ export async function runInit(options: InitCommandOptions = {}): Promise<number>
   const io = options.io ?? defaultIO;
   const projectRoot = options.projectRoot ?? process.cwd();
   const catalogDir =
-    options.catalogDir ?? process.env.AGENT_GUIDES_CATALOG ?? resolvePackageRoot();
+    options.catalogDir ??
+    process.env.DEV_PLAYBOOK_CATALOG ??
+    process.env.AGENT_GUIDES_CATALOG ??
+    resolvePackageRoot();
 
   const catalog = loadCatalog(catalogDir);
   const nonInteractive = Boolean(
@@ -176,7 +179,7 @@ export async function runInit(options: InitCommandOptions = {}): Promise<number>
   });
 
   const lines: string[] = [
-    heading("agent-guides init complete"),
+    heading("dev-playbook init complete"),
     success(
       `Generated ${compiled.length} guide(s) in ${outDir}/ (${writeResult.written.length} written, ${writeResult.unchanged.length} unchanged)`,
     ),

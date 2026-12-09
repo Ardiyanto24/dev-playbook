@@ -39,7 +39,10 @@ export function runList(options: ListCommandOptions = {}): number {
   }
 
   const catalog = loadCatalog(
-    options.catalogDir ?? process.env.AGENT_GUIDES_CATALOG ?? resolvePackageRoot(),
+    options.catalogDir ??
+      process.env.DEV_PLAYBOOK_CATALOG ??
+      process.env.AGENT_GUIDES_CATALOG ??
+      resolvePackageRoot(),
   );
   const modules = filterDomain
     ? catalog.getModulesByDomain(filterDomain)
