@@ -5,6 +5,8 @@ group: secrets
 title: Secret Management Level 1 (Env VPS + GitHub Secrets)
 description: Pengelolaan rahasia untuk server VPS memakai .env lokal, GitHub Environment Secrets, dan file .env.prod chmod 600 / Docker Secrets
 order: 30
+conflicts:
+  - ops/secrets/secret-manager
 ---
 
 ## Manajemen Secret: Level 1 (VPS `.env.prod` + GitHub Environment Secrets)

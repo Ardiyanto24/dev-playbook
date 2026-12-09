@@ -5,6 +5,8 @@ group: addons
 title: Single Locale (1 Bahasa Tanpa Framework i18n)
 description: Sentralisasi teks UI dan format lokal dalam satu bahasa secara rapi tanpa overhead library i18n penuh
 order: 85
+conflicts:
+  - frontend/addons/i18n
 ---
 
 ## Lokalisasi Frontend: Satu Bahasa (Single Locale)

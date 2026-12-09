@@ -5,6 +5,8 @@ group: versioning
 title: Unified Versioning (Satu Tag SemVer Monorepo)
 description: Satu versi SemVer bersama (vMAJOR.MINOR.PATCH) untuk seluruh monorepo dengan satu CHANGELOG.md terpadu
 order: 40
+conflicts:
+  - git/versioning/scoped
 ---
 
 ## Strategi Tagging & Versioning: Unified (`vMAJOR.MINOR.PATCH`)
