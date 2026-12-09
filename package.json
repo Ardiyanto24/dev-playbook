@@ -7,6 +7,7 @@
     "url": "https://github.com/Ardiyanto24/agent-guides.git"
   },
   "type": "module",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=20.0.0"
   },
