@@ -1,7 +1,9 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import matter from "gray-matter";
+import yaml from "js-yaml";
 import { describe, expect, it } from "vitest";
 import { getPackagePaths, resolvePackageRoot } from "../src/core/paths.js";
 import {
@@ -154,5 +156,53 @@ describe("schema", () => {
         resolved: ["frontend/_core"],
       }).success,
     ).toBe(false);
+  });
+});
+
+describe("fixtures and AGENTS.md template", () => {
+  it("keeps AGENTS.md.tmpl placeholders and override section intact", () => {
+    const { templatesDir } = getPackagePaths();
+    const content = readFileSync(join(templatesDir, "AGENTS.md.tmpl"), "utf8");
+    for (const token of [
+      "{{PROJECT_NAME}}",
+      "{{PRD_PATH}}",
+      "{{OUT_DIR}}",
+      "{{GUIDE_LINKS}}",
+      "{{CATALOG_VERSION}}",
+      "## Override Khusus Proyek",
+    ]) {
+      expect(content).toContain(token);
+    }
+  });
+
+  it("validates all mini fixture modules and preset against core schemas", () => {
+    const { root } = getPackagePaths();
+    const fixtureRoot = join(root, "cli", "tests", "fixtures", "catalog");
+
+    const collectMarkdown = (dir: string): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        const full = join(dir, entry.name);
+        if (entry.isDirectory()) return collectMarkdown(full);
+        return entry.name.endsWith(".md") ? [full] : [];
+      });
+
+    const moduleFiles = collectMarkdown(join(fixtureRoot, "modules"));
+    expect(moduleFiles.length).toBeGreaterThanOrEqual(5);
+
+    const parsedModules = moduleFiles.map((file) => {
+      const parsed = matter(readFileSync(file, "utf8"));
+      return ModuleFrontmatterSchema.parse(parsed.data);
+    });
+
+    expect(parsedModules.some((m) => m.group === "_core")).toBe(true);
+    expect(parsedModules.some((m) => m.domain === "bridge")).toBe(true);
+    expect(parsedModules.some((m) => m.provides.length > 0)).toBe(true);
+    expect(parsedModules.some((m) => m.requires.length > 0)).toBe(true);
+    expect(parsedModules.some((m) => m.conflicts.length > 0)).toBe(true);
+    expect(parsedModules.some((m) => m.auto_include.length > 0)).toBe(true);
+
+    const presetRaw = yaml.load(readFileSync(join(fixtureRoot, "presets", "mini.yaml"), "utf8"));
+    const preset = PresetSchema.parse(presetRaw);
+    expect(preset.id).toBe("mini");
   });
 });

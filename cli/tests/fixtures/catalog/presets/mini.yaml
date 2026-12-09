@@ -1,0 +1,11 @@
+id: mini
+title: Mini Fullstack Fixture
+description: Preset mini untuk pengujian end-to-end lintas frontend, backend, dan ops
+domains:
+  - frontend
+  - backend
+  - ops
+modules:
+  - frontend/framework/next-mini
+  - backend/framework/go-mini
+  - bridges/access/bff-mini

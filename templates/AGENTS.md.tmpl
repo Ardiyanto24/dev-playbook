@@ -1,0 +1,35 @@
+# AGENTS.md ({{PROJECT_NAME}})
+
+Panduan pintu masuk bagi AI coding agent untuk repositori ini. File ini dibuat sekali oleh `agent-guides` (versi katalog `{{CATALOG_VERSION}}`) dan tidak pernah ditimpa saat perintah `update` atau `reconfigure` dijalankan.
+
+## 1. Sumber Konteks Proyek (PRD & Spesifikasi)
+
+Konteks bisnis, alur fitur, dan acceptance criteria berada di dokumen proyek (bukan di folder panduan teknis):
+
+- PRD / Spesifikasi Utama: `{{PRD_PATH}}`
+- Dokumen Desain / Arsitektur Tambahan: *(tambahkan tautan jika ada)*
+
+## 2. Panduan Teknis Aktif (`{{OUT_DIR}}`)
+
+Baca panduan sesuai domain perubahan sebelum menulis kode dan jalankan seluruh butir checklist validasi di bagian akhir dokumen terkait:
+
+{{GUIDE_LINKS}}
+
+## 3. Aturan Hierarki & Override
+
+Jika terjadi perbedaan aturan antar dokumen, gunakan urutan prioritas dari tertinggi ke terendah berikut:
+
+1. **Override Khusus Proyek** pada bagian 4 dokumen ini.
+2. **PRD / Spesifikasi Proyek** (`{{PRD_PATH}}`) untuk aturan bisnis dan ruang lingkup fitur.
+3. **Panduan Teknis di `{{OUT_DIR}}`** untuk standar arsitektur, keamanan, pengujian, dan operasional.
+
+Catatan pemeliharaan panduan:
+- Konfigurasi modul aktif tercatat di `.guides.json`.
+- Jalankan `pnpm dlx github:<github-user>/agent-guides update` untuk memperbarui file di `{{OUT_DIR}}` tanpa mengubah `AGENTS.md`.
+- Jalankan `pnpm dlx github:<github-user>/agent-guides reconfigure` untuk mengubah pilihan modul atau domain aktif.
+
+## Override Khusus Proyek
+
+*(Catat pengecualian teknis khusus proyek ini secara singkat beserta alasannya. Kosongkan jika seluruh standar di `{{OUT_DIR}}` berlaku penuh.)*
+
+- *(belum ada override)*
