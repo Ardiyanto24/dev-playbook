@@ -7,6 +7,7 @@ description: Unit test terfokus pada utility kritis, validasi skema Zod, dan par
 order: 70
 conflicts:
   - frontend/testing/standard
+  - frontend/testing/strict
 ---
 
 <!-- target: frontend -->

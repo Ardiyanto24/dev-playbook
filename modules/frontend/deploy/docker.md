@@ -7,6 +7,8 @@ description: Packaging frontend sebagai container Docker multi-stage non-root (N
 order: 80
 conflicts:
   - frontend/deploy/vercel
+  - frontend/deploy/vps-direct
+  - frontend/deploy/cloudflare
 ---
 
 <!-- target: frontend -->

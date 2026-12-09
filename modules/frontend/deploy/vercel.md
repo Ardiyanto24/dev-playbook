@@ -7,6 +7,8 @@ description: Hosting terkelola di Vercel dengan preview deployment per PR, pemis
 order: 81
 conflicts:
   - frontend/deploy/docker
+  - frontend/deploy/vps-direct
+  - frontend/deploy/cloudflare
 auto_include:
   - ops/secrets/platform-managed
 ---

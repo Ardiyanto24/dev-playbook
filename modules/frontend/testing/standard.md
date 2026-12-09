@@ -7,6 +7,7 @@ description: Unit test logika dan component test berbasis perilaku pengguna mema
 order: 71
 conflicts:
   - frontend/testing/light
+  - frontend/testing/strict
 ---
 
 <!-- target: frontend -->
