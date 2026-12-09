@@ -7,6 +7,9 @@ description: API REST JSON dengan implementasi kode sebagai sumber utama ditamba
 order: 55
 conflicts:
   - bridges/protocol/rest-contract-first
+  - bridges/protocol/graphql
+  - bridges/protocol/trpc
+  - bridges/protocol/grpc-connect
 ---
 
 <!-- target: frontend -->

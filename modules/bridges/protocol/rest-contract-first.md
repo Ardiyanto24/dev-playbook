@@ -7,6 +7,9 @@ description: Spesifikasi OpenAPI di contracts/ menjadi sumber kebenaran tunggal 
 order: 56
 conflicts:
   - bridges/protocol/rest-code-first
+  - bridges/protocol/graphql
+  - bridges/protocol/trpc
+  - bridges/protocol/grpc-connect
 ---
 
 <!-- target: frontend -->
