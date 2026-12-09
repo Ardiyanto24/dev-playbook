@@ -9,6 +9,9 @@ requires:
   - lang:go
 conflicts:
   - database/access/go-sqlc
+  - database/access/go-gorm
+  - database/access/go-ent
+  - database/access/go-query-builder
   - database/access/node-prisma
 ---
 

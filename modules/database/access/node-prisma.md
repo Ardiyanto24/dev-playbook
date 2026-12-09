@@ -10,6 +10,9 @@ requires:
 conflicts:
   - database/access/go-sqlc
   - database/access/go-raw
+  - database/access/go-gorm
+  - database/access/go-ent
+  - database/access/go-query-builder
 ---
 
 <!-- target: database -->
