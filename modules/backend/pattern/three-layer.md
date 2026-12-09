@@ -5,6 +5,8 @@ group: pattern
 title: Controller/Handler - Service - Repository (3-Layer)
 description: Pola kode internal 3 lapis dengan pemisahan tegas transport HTTP, aturan bisnis/transaksi, dan akses data
 order: 40
+conflicts:
+  - backend/pattern/clean-architecture
 ---
 
 ## Pola Kode Internal: 3-Layer (Handler/Controller -> Service -> Repository)

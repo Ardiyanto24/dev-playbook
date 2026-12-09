@@ -7,6 +7,7 @@ description: Struktur satu aplikasi backend yang dikelompokkan berdasarkan lapis
 order: 30
 conflicts:
   - backend/topology/modular-monolith
+  - backend/topology/microservices
 ---
 
 ## Topologi Backend: Monolith Klasik (By-Layer)

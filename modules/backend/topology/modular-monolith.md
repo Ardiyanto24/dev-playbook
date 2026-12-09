@@ -7,6 +7,7 @@ description: Satu deployable backend (plus worker opsional) yang dipecah tegas p
 order: 31
 conflicts:
   - backend/topology/monolith-layered
+  - backend/topology/microservices
 ---
 
 ## Topologi Backend: Modular Monolith

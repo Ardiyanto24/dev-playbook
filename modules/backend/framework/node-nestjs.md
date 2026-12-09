@@ -10,6 +10,8 @@ provides:
 conflicts:
   - backend/framework/go-echo
   - backend/framework/go-chi
+  - backend/framework/go-nethttp
+  - backend/framework/go-gin
 ---
 
 ## Framework Backend: Node.js + NestJS (TypeScript)

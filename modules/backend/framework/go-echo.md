@@ -9,6 +9,8 @@ provides:
   - lang:go
 conflicts:
   - backend/framework/go-chi
+  - backend/framework/go-nethttp
+  - backend/framework/go-gin
   - backend/framework/node-nestjs
 ---
 
