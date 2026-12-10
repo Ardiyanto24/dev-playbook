@@ -13,24 +13,34 @@
 
 ---
 
-## Formulir Diskusi & Pemilih Kombinasi Awal (Disarankan untuk Proyek Baru)
+## Alur 2 Tahap untuk Proyek Baru (Diskusi Spec -> Kompilasi Aturan)
 
-Sebelum mengompilasi panduan, Anda atau tim (termasuk AI coding agent) bisa **mengunduh atau membuka formulir awal** yang memuat seluruh 114 opsi beserta syarat kompatibilitasnya sebagai bahan diskusi arsitektur:
+Agar arsitektur proyek matang sebelum menulis kode, mulai proyek baru dengan **2 tahap**:
 
-- **Web Form Interaktif (Visual & Real-Time Filter):** Buka [Web Form `dev-playbook`](https://ardiyanto24.github.io/dev-playbook/) (atau unduh file mandiri [docs/index.html](./docs/index.html) untuk dibuka offline), pilih kombinasi stack, lalu unduh `PLAYBOOK_FORM.md` / `playbook.form.yaml` atau salin perintah CLI-nya.
-- **Formulir Markdown Diskusi:** Unduh langsung [PLAYBOOK_FORM.md](./PLAYBOOK_FORM.md) atau buat di proyek lewat CLI, centang opsi `- [x]`, lalu pratinjau dan kompilasi:
-  ```bash
-  # 1. Buat formulir diskusi (opsional: pre-fill dari preset)
-  pnpm dlx github:Ardiyanto24/dev-playbook form
-  pnpm dlx github:Ardiyanto24/dev-playbook form --preset go-nextjs-pg-monolith
+### Tahap 1: Unduh Checklist Diskusi Spec untuk AI Agent
+Unduh [SPEC_CHECKLIST.md](./SPEC_CHECKLIST.md) (beserta `PLAYBOOK_FORM.md`) ke folder proyek baru lewat 1 perintah:
 
-  # 2. Pratinjau kombinasi & daftar file tanpa menulis file apa pun
-  pnpm dlx github:Ardiyanto24/dev-playbook init --config PLAYBOOK_FORM.md --dry-run
+```bash
+pnpm dlx github:Ardiyanto24/dev-playbook kickoff
+```
 
-  # 3. Kompilasi panduan sesuai formulir yang disepakati
-  pnpm dlx github:Ardiyanto24/dev-playbook init --config PLAYBOOK_FORM.md
-  ```
-- **Formulir YAML:** Tersedia juga [playbook.form.yaml](./playbook.form.yaml) (atau `dev-playbook form --format yaml`) dan didukung langsung oleh `--config playbook.form.yaml`.
+Lalu minta AI coding agent di proyek Anda:
+> *"Baca `SPEC_CHECKLIST.md` dan pandu saya berdiskusi bertahap per domain (Produk, Backend, Bridges, Frontend, Database, Ops, Git) untuk menyusun dokumen spec proyek ini."*
+
+`SPEC_CHECKLIST.md` sudah memuat seluruh topik spec yang wajib didefinisikan beserta **daftar lengkap opsi modul `dev-playbook` dan syarat kompatibilitasnya** (di-generate otomatis dari katalog 114 modul).
+
+### Tahap 2: Petakan Spec ke Form & Kompilasi Panduan Teknis
+Setelah seluruh keputusan di dokumen spec berstatus `[Putusan]`, AI atau Anda mencentang `- [x]` pada [PLAYBOOK_FORM.md](./PLAYBOOK_FORM.md) (atau pilih secara visual di [Web Form `dev-playbook`](https://ardiyanto24.github.io/dev-playbook/) / [docs/index.html](./docs/index.html)), lalu jalankan:
+
+```bash
+# Pratinjau kombinasi & daftar file tanpa menulis file apa pun
+pnpm dlx github:Ardiyanto24/dev-playbook init --config PLAYBOOK_FORM.md --dry-run
+
+# Kompilasi panduan teknis final (docs/guide/*_GUIDE.md + AGENTS.md + .guides.json)
+pnpm dlx github:Ardiyanto24/dev-playbook init --config PLAYBOOK_FORM.md
+```
+
+*(Tersedia juga format YAML di [playbook.form.yaml](./playbook.form.yaml) dan perintah `dev-playbook form --format yaml|web`.)*
 
 ---
 
@@ -70,7 +80,8 @@ pnpm dlx github:Ardiyanto24/dev-playbook list --domain bridge --json
 
 | Perintah | Deskripsi | Flag Utama |
 |---|---|---|
-| `form` | Membuat formulir awal `PLAYBOOK_FORM.md`, `playbook.form.yaml`, atau HTML mandiri untuk bahan diskusi kombinasi aturan | `--format <md\|yaml\|web>`, `--preset <id>`, `--out <path>`, `--guide-out <dir>`, `--prd <path>`, `--force` |
+| `kickoff` | Mengunduh `SPEC_CHECKLIST.md` dan `PLAYBOOK_FORM.md` ke proyek baru sebagai panduan diskusi spec Tahap 1 bersama AI agent | `--out-dir <dir>`, `--preset <id>`, `--checklist-only`, `--guide-out <dir>`, `--prd <path>`, `--force` |
+| `form` | Membuat formulir awal `PLAYBOOK_FORM.md`, `playbook.form.yaml`, atau HTML mandiri untuk memilih kombinasi aturan | `--format <md\|yaml\|web>`, `--preset <id>`, `--out <path>`, `--guide-out <dir>`, `--prd <path>`, `--force` |
 | `init` | Membuat `*_GUIDE.md`, `.guides.json`, dan `AGENTS.md` (hanya jika belum ada) | `--config <file>`, `--dry-run`, `--preset <id>`, `--domains <csv>`, `--modules <csv>`, `--out <dir>`, `--prd <path>`, `--yes`, `--force-agents` |
 | `update` | Mengompilasi ulang seluruh panduan aktif dari `.guides.json` menggunakan katalog terbaru (**tidak menyentuh `AGENTS.md`**) | `--catalog <dir>` |
 | `reconfigure` | Memuat pilihan dari `.guides.json`, mengubah domain/modul, lalu mengompilasi ulang panduan (**tidak menyentuh `AGENTS.md`**) | `--add <csv>`, `--remove <csv>`, `--domains <csv>`, `--out <dir>`, `--yes` |

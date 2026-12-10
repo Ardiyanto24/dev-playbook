@@ -40,4 +40,4 @@ jobs:
         run: pnpm generate-forms
 
       - name: Verify committed cli/dist and generated forms are up to date
-        run: git diff --exit-code cli/dist PLAYBOOK_FORM.md playbook.form.yaml docs/index.html
+        run: git diff --exit-code cli/dist SPEC_CHECKLIST.md PLAYBOOK_FORM.md playbook.form.yaml docs/index.html

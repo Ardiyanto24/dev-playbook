@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { Command } from "commander";
 import { runForm } from "./commands/form.js";
 import { runInit } from "./commands/init.js";
+import { runKickoff } from "./commands/kickoff.js";
 import { runList } from "./commands/list.js";
 import { runReconfigure } from "./commands/reconfigure.js";
 import { runUpdate } from "./commands/update.js";
@@ -51,6 +52,32 @@ export function createProgram(io: CommandIO = defaultIO): Command {
         yes: opts.yes,
         dryRun: opts.dryRun,
         forceAgents: opts.forceAgents,
+        catalogDir: opts.catalog,
+        io,
+      });
+      process.exitCode = code;
+    });
+
+  program
+    .command("kickoff")
+    .description(
+      "Download SPEC_CHECKLIST.md (and PLAYBOOK_FORM.md) to guide Stage 1 spec discussion with AI",
+    )
+    .option("-d, --out-dir <dir>", "Target folder for kickoff files (default: current directory)")
+    .option("-p, --preset <id>", "Pre-fill PLAYBOOK_FORM.md from a preset")
+    .option("--guide-out <dir>", "Default guide output folder written into PLAYBOOK_FORM.md", "docs/guide")
+    .option("--prd <path>", "Default PRD/Spec path written into PLAYBOOK_FORM.md", "docs/PRD.md")
+    .option("--checklist-only", "Only write SPEC_CHECKLIST.md without PLAYBOOK_FORM.md")
+    .option("--force", "Overwrite existing kickoff files")
+    .option("--catalog <dir>", "Override catalog root directory")
+    .action((opts) => {
+      const code = runKickoff({
+        outDir: opts.outDir,
+        preset: opts.preset,
+        guideOut: opts.guideOut,
+        prd: opts.prd,
+        checklistOnly: opts.checklistOnly,
+        force: opts.force,
         catalogDir: opts.catalog,
         io,
       });

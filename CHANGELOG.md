@@ -2,6 +2,16 @@
 
 Semua perubahan penting pada repositori `dev-playbook` dicatat di dokumen ini mengikuti format [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-10
+
+### Added
+- **Checklist Diskusi Spesifikasi Proyek (`SPEC_CHECKLIST.md`):**
+  - Panduan wawancara Tahap 1 untuk AI coding agent mencakup Produk/Kontrak, Backend, Bridges, Frontend, Database, Ops, dan Git.
+  - Dihasilkan otomatis dari katalog 114 modul (`generateSpecChecklist`) sehingga setiap topik keputusan teknis (mis. Topologi Backend, Engine DB, Jalur Akses FE/BE, Secret Management) selalu memuat daftar opsi nyata terbaru beserta syarat kompatibilitasnya.
+  - Terhubung langsung ke Tahap 2 (`PLAYBOOK_FORM.md` -> `init --config --dry-run` -> `init --config`).
+- **Perintah CLI `dev-playbook kickoff`:** mengunduh `SPEC_CHECKLIST.md` dan `PLAYBOOK_FORM.md` (atau `--checklist-only`) ke proyek baru dalam satu perintah.
+- **CI Drift Check:** `SPEC_CHECKLIST.md` ikut diperiksa sinkronisasinya di GitHub Actions CI.
+
 ## [1.1.0] - 2026-12-09
 
 ### Added

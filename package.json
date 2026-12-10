@@ -1,6 +1,6 @@
 {
   "name": "dev-playbook",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Modular multi-stack engineering playbook & CLI composer for AI coding agents. | Katalog panduan teknis modular lintas-stack & CLI composer untuk AI coding agent.",
   "repository": {
     "type": "git",
@@ -20,6 +20,7 @@
     "presets",
     "templates",
     "docs",
+    "SPEC_CHECKLIST.md",
     "PLAYBOOK_FORM.md",
     "playbook.form.yaml",
     "README.md",

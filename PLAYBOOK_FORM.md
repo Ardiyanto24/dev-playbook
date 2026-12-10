@@ -1,4 +1,4 @@
-<!-- dev-playbook-form:md | catalog v1.1.0 -->
+<!-- dev-playbook-form:md | catalog v1.2.0 -->
 <!-- Dihasilkan otomatis dari katalog dev-playbook (114 modul, 4 preset). -->
 
 # Formulir Pemilihan Standar Proyek (`dev-playbook`)
